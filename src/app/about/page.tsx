@@ -129,12 +129,7 @@ const MANAGEMENT_BOARD = [
     image: "/Rashmi A Kanchagar.jpeg", 
     bio: "Managing the development lifecycle of AI-driven prescription modules and cross-platform integration."
   },
-  {
-    name: "Dr. Naveen",
-    role: "Clinical AI Advisor",
-    image: "/Naveen.jpeg", 
-    bio: "Ensuring AI algorithms meet strict clinical standards and medical safety protocols for prescriptions."
-  },
+
   {
   name: "Ashwini Singh",
   role: "Backend Developer",
@@ -165,25 +160,14 @@ const MANAGEMENT_BOARD = [
     image: "/Chaitnya karale.jpg",
     bio: "Specializing in building high-performance AR and VR interfaces for next-gen medical visualization."
   },
-  {
+   {
     name: "Pareeneeta",
     role: "Cybersecurity Lead",
-    image: "/Pareeneeta.jpeg",
+    image: "/paree.jpeg",
     bio: "Implementing AI-based threat detection to protect the digital prescription ecosystem from breaches."
   },
-  {
-    name: "Priya Das",
-    role: "Software QA Engineer",
-    image: "/Priya Das.jpg",
-    bio: "Conducting rigorous testing on AR/VR modules to ensure glitch-free performance in surgical settings."
-  },
-  {
-    name: "Riya Singh",
-    role: "Backend Architect",
-    image: "/Karan Malhotra.jpg",
-    bio: "Developing the secure, high-speed API network that powers instant digital prescription transfers."
-  },
-  
+ 
+ 
 ];
 
 const ADVISORY_BOARD = [
@@ -206,7 +190,7 @@ const ADVISORY_BOARD = [
     bio: "Strategic advisor for VR-based cancer diagnostic and educational visualization modules."
   },
   {
-    name: "Dr. Naveen",
+    name: "Dr. Naveen Prakash",
     role: "AI Advisor",
     image: "/Naveen.jpeg",
     bio: "Evaluating the practical surgical application of AR Medico’s immersive technology suite."
@@ -220,11 +204,11 @@ const ADVISORY_BOARD = [
   {
     name: "Chaitanya Sharma",
     role: "IIT Rourkie, IIM Kolkata Management Consultant",
-    image: "/Chaitanya Sharma.jpeg",
+    image: "/Chaitanya Sharma.jpg",
     bio: "Strategic consulting on business scaling and technology adoption in healthcare markets."
   },
   {
-    name: "Nimisha Sharma",
+    name: "Nimisha",
     role: "Media Planning & Advertising Expert",
     image: "/Nimisha Sharma.jpeg",
     bio: "Leading brand awareness and digital outreach strategies for immersive medical platforms."

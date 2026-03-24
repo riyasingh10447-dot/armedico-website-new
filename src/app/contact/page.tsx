@@ -63,8 +63,9 @@ export default function Contact() {
       </section>
 
       {/* ==================== CONTACT GRID ==================== */}
-      <section className="pt-24 pb-12 container mx-auto px-6 relative z-20 -mt-24">
-        <div className="grid lg:grid-cols-3 gap-8">
+      {/* Added pt-32 and adjusted -mt-16 for perfect spacing */}
+      <section className="pt-32 pb-12 container mx-auto px-6 relative z-20 -mt-16">
+        <div className="grid lg:grid-cols-3 gap-8 items-start"> 
             
             {/* LEFT SIDE: Contact Information Card */}
             <motion.div 
@@ -74,10 +75,9 @@ export default function Contact() {
                 whileInView="visible"
                 viewport={{ once: true }}
             >
-                <motion.div variants={itemVariants} className="bg-white p-8 rounded-3xl shadow-2xl border border-slate-100 h-full flex flex-col">
+                <motion.div variants={itemVariants} className="bg-white p-8 rounded-3xl shadow-2xl border border-slate-100 flex flex-col">
                     <h3 className="text-2xl font-bold text-slate-900 mb-8">Contact Info</h3>
                     <div className="space-y-8">
-                        {/* Phone */}
                         <div className="flex items-start gap-4 group">
                             <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 shadow-sm">
                                 <Phone size={24} />
@@ -89,7 +89,6 @@ export default function Contact() {
                             </div>
                         </div>
                         
-                        {/* Email */}
                         <div className="flex items-start gap-4 group">
                             <div className="w-12 h-12 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300 shadow-sm">
                                 <Mail size={24} />
@@ -101,7 +100,6 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        {/* Address (UPDATED) */}
                         <div className="flex items-start gap-4 group">
                             <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shadow-sm">
                                 <MapPin size={24} />
@@ -137,41 +135,53 @@ export default function Contact() {
                 <form className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">First Name</label>
+                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">First Name *</label>
                             <input 
+                                required
                                 type="text" 
-                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal" 
+                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="e.g. Amit" 
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Last Name</label>
+                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Last Name *</label>
                             <input 
+                                required
                                 type="text" 
-                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal" 
+                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="e.g. Kumar" 
                             />
                         </div>
                     </div>
                     
-                    <div className="space-y-2">
-                        <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Email Address</label>
-                        <div className="relative">
-                            <Mail className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                    <div className="grid md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Email Address</label>
+                            {/* Icons and relative wrapper removed, padding reset to px-5 */}
                             <input 
                                 type="email" 
-                                className="w-full pl-12 pr-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal" 
+                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="name@example.com" 
+                            />
+                        </div>
+
+                        <div className="space-y-2">
+                            <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Phone Number *</label>
+                            <input 
+                                required
+                                type="tel" 
+                                className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
+                                placeholder="+91 00000 00000" 
                             />
                         </div>
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Project Details</label>
+                        <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Your Query</label>
                         <textarea 
                             rows={5} 
-                            className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 placeholder:font-normal resize-none" 
-                            placeholder="Tell us about your requirements (e.g., I need software for my Clinic)..."
+                            className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 resize-none" 
+                            placeholder="Describe your requirements or ask any question..."
                         ></textarea>
                     </div>
 
@@ -188,7 +198,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* ==================== GOOGLE MAP SECTION (NEW) ==================== */}
+      {/* ==================== GOOGLE MAP SECTION ==================== */}
       <section className="container mx-auto px-6 mb-24">
         <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -198,7 +208,7 @@ export default function Contact() {
             className="w-full h-[450px] bg-slate-200 rounded-3xl overflow-hidden shadow-xl border border-slate-100"
         >
             <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d30128.036830532463!2d72.876537!3d19.282166!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b0458cf7298b%3A0x468ed839e9df2b21!2sMira%20Road%20East%2C%20Mira%20Bhayandar%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sus!4v1769934550914!5m2!1sen!2sus" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.734608756934!2d72.8523035752109!3d19.29388148195449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b04961555555%3A0x66f7f89b9666060c!2sLaxmi%20Park%2C%20Mira%20Road%20East%2C%20Mira%20Bhayandar%2C%20Maharashtra%20401107!5e0!3m2!1sen!2sin!4v1711290000000!5m2!1sen!2sin" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
