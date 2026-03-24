@@ -210,7 +210,7 @@ const ADVISORY_BOARD = [
   {
     name: "Nimisha",
     role: "Media Planning & Advertising Expert",
-    image: "/Nimisha Sharma.jpeg",
+    image: "/Nimisha Sharma.jpg",
     bio: "Leading brand awareness and digital outreach strategies for immersive medical platforms."
   },
   {

@@ -128,88 +128,91 @@ export default function SmartPrescriptionPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* ================= HERO ================= */}
+     {/* ================= HERO ================= */}
       <section className="relative pt-20 pb-32 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <Image src="/herobg.jpg" alt="bg" fill className="object-cover" />
+  <div className="absolute inset-0 opacity-10">
+    <Image src="/herobg.jpg" alt="bg" fill className="object-cover" />
+  </div>
+
+  <div className="container mx-auto px-4 relative z-10">
+    <div className="flex flex-col lg:flex-row items-center gap-16">
+
+      {/* LEFT */}
+      <div className="lg:w-1/2 space-y-8">
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-100 rounded-full text-sm font-semibold text-teal-700">
+          <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
+          #1 Rated Smart Prescription Tool
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+        <h1 className="text-5xl lg:text-7xl font-extrabold leading-tight">
+          Prescribe Faster <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">
+            Diagnose Better — with Intelligent Assistance
+          </span>
+        </h1>
 
-            {/* LEFT */}
-            <div className="lg:w-1/2 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-100 rounded-full text-sm font-semibold text-teal-700">
-                <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
-                #1 Rated Smart Prescription Tool
-              </div>
+        <p className="text-xl text-slate-600 max-w-xl">
+          Create error-free digital prescriptions with AI assistance.
+          Designed for real-world clinics, not just theory.
+        </p>
 
-              <h1 className="text-5xl lg:text-7xl font-extrabold leading-tight">
-                Prescribe Faster <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">
-                  Diagnose Better — with Intelligent Assistance
-                </span>
-              </h1>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link
+            href="https://dashboard.armedico.com/signup"
+            className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 text-white font-bold rounded-xl hover:bg-teal-700 shadow-lg shadow-teal-500/30 transition"
+          >
+            Start Free Trial <ArrowRight className="ml-2 w-5 h-5" />
+          </Link>
 
-              <p className="text-xl text-slate-600 max-w-xl">
-                Create error-free digital prescriptions with AI assistance.
-                Designed for real-world clinics, not just theory.
-              </p>
+          {/* UPDATED: Changed <Link> to <a> tag for the video */}
+          <a
+            href="/medico.mp4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-8 py-4 bg-white border border-slate-200 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition-all active:scale-95"
+          >
+            <Play className="mr-2 w-5 h-5" /> Watch Demo
+          </a>
+        </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="https://dashboard.armedico.com/signup"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 text-white font-bold rounded-xl hover:bg-teal-700 shadow-lg shadow-teal-500/30 transition"
-                >
-                  Start Free Trial <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
+        <p className="text-sm text-slate-500">
+          No credit card required • Setup in under 5 minutes
+        </p>
 
-                <Link
-                  href="/demo"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-white border border-slate-200 rounded-xl font-bold text-slate-700 hover:bg-slate-50"
-                >
-                  <Play className="mr-2 w-5 h-5" /> Watch Demo
-                </Link>
-              </div>
+        <p className="text-sm text-slate-500">
+          ⭐⭐⭐⭐⭐ Trusted by <strong>10,000+</strong> doctors & clinics across India
+        </p>
+      </div>
 
-              <p className="text-sm text-slate-500">
-                No credit card required • Setup in under 5 minutes
-              </p>
+      {/* RIGHT IMAGE */}
+      <div className="lg:w-1/2 relative">
+        <div className="relative bg-white rounded-2xl shadow-2xl border overflow-hidden h-[420px] lg:h-[520px]">
 
-              <p className="text-sm text-slate-500">
-                ⭐⭐⭐⭐⭐ Trusted by <strong>10,000+</strong> doctors & clinics across India
-              </p>
+          <Image
+            src="/preshero.webp"
+            alt="Smart Prescription"
+            fill
+            priority
+            className="object-cover"
+          />
+
+          {/* STATUS BADGE */}
+          <div className="absolute bottom-4 left-4 bg-white p-4 rounded-xl shadow border flex items-center gap-3">
+            <div className="bg-green-100 p-2 rounded-full">
+              <CheckCircle2 className="w-5 h-5 text-green-600" />
             </div>
-
-            {/* RIGHT IMAGE */}
-            <div className="lg:w-1/2 relative">
-              <div className="relative bg-white rounded-2xl shadow-2xl border overflow-hidden h-[420px] lg:h-[520px]">
-
-                <Image
-                  src="/preshero.webp"
-                  alt="Smart Prescription"
-                  fill
-                  priority
-                  className="object-cover"
-                />
-
-                {/* STATUS BADGE */}
-                <div className="absolute bottom-4 left-4 bg-white p-4 rounded-xl shadow border flex items-center gap-3">
-                  <div className="bg-green-100 p-2 rounded-full">
-                    <CheckCircle2 className="w-5 h-5 text-green-text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase text-slate-500">Status</p>
-                    <p className="font-bold text-slate-800">Prescription Sent!</p>
-                  </div>
-                </div>
-
-              </div>
+            <div>
+              <p className="text-xs uppercase text-slate-500">Status</p>
+              <p className="font-bold text-slate-800">Prescription Sent!</p>
             </div>
-
           </div>
+
         </div>
-      </section>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* ================= STATISTICS SECTION ================= */}
       <section className="py-10 bg-teal-900 text-white">
