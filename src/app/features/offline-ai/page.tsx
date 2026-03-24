@@ -278,7 +278,7 @@ export default function OfflineFeaturePage() {
             ].map((item, idx) => (
               <div key={idx} className="relative z-10 flex-1 text-center space-y-4">
                 <div className="w-20 h-20 bg-white border-4 border-slate-50 shadow-lg rounded-full flex items-center justify-center mx-auto text-teal-600">
-                  {React.cloneElement(item.icon as React.ReactElement, { className: "w-8 h-8" })}
+                  {React.cloneElement(item.icon as React.ReactElement<any>, { className: "w-8 h-8" })}
                 </div>
                 <div className="bg-teal-600 text-white text-xs font-bold w-10 h-6 flex items-center justify-center rounded-full mx-auto">
                   {item.step}
