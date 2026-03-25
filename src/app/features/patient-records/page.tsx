@@ -29,19 +29,19 @@ export default function PatientRecordsPage() {
   const faqs = [
     {
       q: "How secure is the patient data stored on ARmedico?",
-      a: "We use bank-grade 256-bit AES encryption for all data. Your records are stored on secure cloud servers with role-based access, meaning only authorized staff can view sensitive patient information."
+      a: "We use bank-grade 256-bit AES encryption to protect all data. Records are stored securely in the cloud with role-based access, ensuring only authorized staff can view sensitive information."
     },
     {
       q: "Can I upload old physical reports and X-rays?",
-      a: "Yes! You can use our 'Digital Document Vault' to upload photos or PDFs of old prescriptions, lab reports, and X-rays directly from your phone or computer."
+      a: "Yes, you can upload photos or PDFs of prescriptions, lab reports, and X-rays directly using the Digital Document Vault from your phone or computer."
     },
     {
       q: "Is ARmedico compliant with India's ABDM mission?",
-      a: "Absolutely. ARmedico is built to support ABHA (Ayushman Bharat Health Account) integration, allowing you to create health IDs and share records securely."
+      a: "Yes, ARmedico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing."
     },
     {
       q: "Can I find a patient if they forget their ID?",
-      a: "Yes, our 'Lightning Fast Search' allows you to find any patient instantly using their Mobile Number, Name, or even a partial UHID."
+      a: "Yes, you can quickly find patients using their Mobile Number, Name, or even a partial UHID through the search system."
     }
   ];
 
@@ -68,21 +68,21 @@ export default function PatientRecordsPage() {
     {
       id: "timeline",
       title: "Visual Health Timeline",
-      desc: "See a patient's entire medical journey in a chronological, easy-to-read timeline.",
+      desc: "View a patient’s complete medical journey in a clear, chronological timeline.",
       icon: <Clock className="w-5 h-5" />,
       image: "/visual.webp"
     },
     {
       id: "documents",
       title: "Digital Document Vault",
-      desc: "Store X-Rays, Lab Reports, and past prescriptions securely in the cloud.",
+      desc: "Store X-rays, lab reports, and past prescriptions securely in one centralized record.",
       icon: <FolderOpen className="w-5 h-5" />,
       image: "/digital.webp"
     },
     {
       id: "vitals",
       title: "Vitals Tracking",
-      desc: "Graphically track BP, Sugar, Weight, and Pulse over months or years.",
+      desc: "Track BP, sugar levels, weight, and pulse with clear visual trends over time.",
       icon: <Activity className="w-5 h-5" />,
       image: "/vitals.webp"
     }
@@ -120,18 +120,18 @@ export default function PatientRecordsPage() {
                 </span>
               </h1>
               <p className="text-lg text-slate-500 leading-relaxed mb-8 max-w-xl">
-               Create intelligent prescriptions with AI assistance,
-visualize treatment using AR & VR,
-and manage complete patient records securely — all in one place.
+              Manage complete patient records, medical history, and treatment data securely, all in one centralized system.
               </p>
               
               <div className="flex flex-wrap items-center gap-4">
                 <Link href="/signup" className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all">
                     Start for Free
                 </Link>
+                {/*
                 <Link href="/demo" className="px-6 py-3 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all flex items-center gap-2">
                     <PlayCircle className="w-5 h-5"/> See it in Action
                 </Link>
+                */}
               </div>
             </div>
 
@@ -184,7 +184,7 @@ and manage complete patient records securely — all in one place.
                     </div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">Lightning Fast Search</h3>
                     <p className="text-slate-500 leading-relaxed mb-6">
-                        Find any patient by Name, Phone Number, or Patient ID in milliseconds. No more waiting at the reception.
+                        Find any patient instantly by Name, Phone Number, or Patient ID with no delays.
                     </p>
                     <ul className="space-y-2 text-sm text-slate-600">
                         <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-indigo-400"/> Search by Mobile No.</li>
@@ -200,7 +200,7 @@ and manage complete patient records securely — all in one place.
                     </div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">Bank-Grade Security</h3>
                     <p className="text-slate-500 leading-relaxed mb-6">
-                        Your data is encrypted and stored on secure cloud servers. Only you and authorized staff can access it.
+                        Your data is encrypted and securely stored in the cloud. Access is restricted to authorized users only.
                     </p>
                     <ul className="space-y-2 text-sm text-slate-600">
                         <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-emerald-400"/> 256-bit Encryption</li>
@@ -216,7 +216,7 @@ and manage complete patient records securely — all in one place.
                     </div>
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">Paperless Storage</h3>
                     <p className="text-slate-500 leading-relaxed mb-6">
-                        Upload photos of old prescriptions, lab reports, or X-rays directly from your phone to the patient's file.
+                       Upload prescriptions, lab reports, and X-rays directly to the patient’s record from any device.
                     </p>
                     <ul className="space-y-2 text-sm text-slate-600">
                         <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-orange-400"/> Unlimited Storage</li>
@@ -235,8 +235,8 @@ and manage complete patient records securely — all in one place.
                 
                 {/* Left Controls */}
                 <div className="lg:w-1/3 space-y-6">
-                    <h2 className="text-3xl font-bold text-slate-900">Patient Data at your fingertips</h2>
-                    <p className="text-slate-500">Switch views to understand how ARmedico organizes complex medical history.</p>
+                    <h2 className="text-3xl font-bold text-slate-900">Complete Patient Data at Your Fingertips</h2>
+                    <p className="text-slate-500">Easily view and understand a patient’s complete medical history through structured and intuitive formats.</p>
                     
                     <div className="space-y-3">
                         {recordFeatures.map((feat) => (
@@ -323,10 +323,10 @@ and manage complete patient records securely — all in one place.
                       </div>
                       <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready for India's Digital Health Mission</h2>
                       <p className="text-slate-300 text-lg leading-relaxed mb-8">
-                          ARmedico is built to support ABHA (Ayushman Bharat Health Account) integration. Create unique health IDs for patients and share records seamlessly with their consent.
+                         ARmedico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing with patient consent.
                       </p>
                       <Link href="/features/security" className="text-emerald-400 font-bold hover:text-emerald-300 flex items-center gap-2">
-                          Learn about Data Privacy <ChevronRight className="w-4 h-4"/>
+                          Learn more about Data Privacy <ChevronRight className="w-4 h-4"/>
                       </Link>
                   </div>
                   <div className="md:w-1/2 relative">
@@ -337,7 +337,7 @@ and manage complete patient records securely — all in one place.
                           </div>
                           <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 mt-8">
                               <h4 className="text-4xl font-bold text-blue-400 mb-2">HIPAA</h4>
-                              <p className="text-slate-400 text-sm">Standard Compliance</p>
+                              <p className="text-slate-400 text-sm">HIPAA-aligned Security Standards</p>
                           </div>
                       </div>
                   </div>
@@ -348,12 +348,12 @@ and manage complete patient records securely — all in one place.
       {/* ================= CTA SECTION ================= */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4 text-center">
-            <h2 className="text-4xl font-bold text-slate-900 mb-6">Organize your clinic today.</h2>
+            <h2 className="text-4xl font-bold text-slate-900 mb-6">Organize your clinic with smarter patient record management.</h2>
             <p className="text-xl text-slate-500 mb-10 max-w-2xl mx-auto">
                 Join the digital revolution. Safe, secure, and smart patient record management is just a click away.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Link href="/signup" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all">
+                <Link href="https://dashboard.armedico.com/signup" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all">
                     Start Managing Records
                 </Link>
                 <Link href="/contact" className="px-8 py-4 bg-white border border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 transition-all">
