@@ -7,7 +7,7 @@ import {
   FileText, Users, Database, ShieldCheck, 
   Activity, ArrowRight, Layout, 
   CreditCard, BarChart3, Stethoscope, Building2, UserPlus, CheckCircle2,
-  WifiOff, Watch, GraduationCap, Globe2, Megaphone, Glasses, Cpu, Lock
+  WifiOff, Watch, GraduationCap, Globe2, Megaphone, Glasses, Cpu, Lock,Brain,Mic,RefreshCw,Bell,MonitorSmartphone
 } from "lucide-react";
 
 // --- Animation Variants ---
@@ -74,20 +74,20 @@ export default function ServicesPage() {
                 Advanced Prescription Builder
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed">
-                The heart of our platform for doctors. Create professional, accurate digital prescriptions in seconds with patient history at a glance.
+                Create fast, accurate digital prescriptions with complete patient context, designed for modern clinical workflows.
               </p>
               
               <div className="space-y-6 pt-4">
                 <div className="bg-teal-50 p-6 rounded-2xl border border-teal-100">
                     <h4 className="font-bold text-teal-800 mb-3 flex items-center gap-2"><Layout size={18}/> 3 Custom Layouts</h4>
                     <ul className="space-y-2">
-                        <FeaturePoint text="Blank Canvas: Start from scratch." />
-                        <FeaturePoint text="Readymade Templates: Pre-filled for common treatments." />
-                        <FeaturePoint text="Custom Branding: Your clinic's header & footer automatically applied." />
+                        <FeaturePoint text="Blank Canvas: Build prescriptions your way from scratch." />
+                        <FeaturePoint text="Readymade Templates: Pre-built formats for common conditions and treatments." />
+                        <FeaturePoint text="Custom Branding: Automatically apply your header, footer, and identity." />
                     </ul>
                 </div>
-                <FeaturePoint text="Instant Preview & Print-Ready output." />
-                <FeaturePoint text="Select registered patients to auto-fill details." />
+                <FeaturePoint text="Instant Preview with Print-ready Output" />
+                <FeaturePoint text="Auto-fill Patient Details from Registered Records" />
               </div>
             </motion.div>
 
@@ -143,24 +143,24 @@ export default function ServicesPage() {
                 Hospital & Clinic Administration
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed">
-                Whether you are managing a single clinic or a large hospital, keep your operations organized with hierarchical management.
+                Manage your entire healthcare organization with structured roles, centralized control, and seamless coordination across teams.
               </p>
               
               <div className="grid md:grid-cols-2 gap-6 pt-4">
                   <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Stethoscope size={18} className="text-blue-500"/> For Hospitals</h4>
                       <ul className="space-y-2 text-sm">
-                          <FeaturePoint text="Manage multiple Departments." />
-                          <FeaturePoint text="Invite-based roles for Doctors." />
-                          <FeaturePoint text="Invite Receptionists per department." />
+                          <FeaturePoint text="Manage departments and staff" />
+                          <FeaturePoint text="Invite doctors with role-based access" />
+                          <FeaturePoint text="Assign receptionists per department" />
                       </ul>
                   </div>
                   <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Activity size={18} className="text-teal-500"/> For Clinics</h4>
                       <ul className="space-y-2 text-sm">
-                          <FeaturePoint text="Manage Clinic Profile & Details." />
-                          <FeaturePoint text="Single Role Receptionist invite." />
-                          <FeaturePoint text="Simplified Doctor Dashboard." />
+                          <FeaturePoint text="Manage clinic profile and details" />
+                          <FeaturePoint text="Invite receptionist with simple access control" />
+                          <FeaturePoint text="Use a clean and focused doctor dashboard" />
                       </ul>
                   </div>
               </div>
@@ -187,13 +187,13 @@ export default function ServicesPage() {
                 Patient Records & Appointments
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed">
-                Streamline the patient journey from registration to recovery. Accessible by doctors and receptionists based on their role permissions.
+                Manage patient journeys from registration to follow up with complete visibility and role based access for your team.
               </p>
               <ul className="space-y-4 pt-4">
-                <FeaturePoint text="Add New Patients & Edit existing details easily." />
-                <FeaturePoint text="Smart Dashboard displaying daily appointment details." />
-                <FeaturePoint text="Booking feature for Receptionists to manage queues." />
-                <FeaturePoint text="View registered details and treatment history instantly." />
+                <FeaturePoint text="Add and manage patient records with ease" />
+                <FeaturePoint text="Track daily appointments in a smart dashboard" />
+                <FeaturePoint text="Enable receptionists to handle bookings and queues" />
+                <FeaturePoint text="Access patient history and treatment details instantly" />
               </ul>
             </motion.div>
 
@@ -228,17 +228,17 @@ export default function ServicesPage() {
           >
             <SmallFeatureCard 
                 icon={<CreditCard />} 
-                title="Billing & Subscription Info" 
-                desc="Admins can track subscription status and view billing details transparently within the dashboard." 
+                title="Billing & Subscription" 
+                desc="Track plans, billing status, and payments with full transparency." 
             />
             <SmallFeatureCard 
                 icon={<BarChart3 />} 
-                title="Detailed Patient Reports" 
-                desc="Generate and view comprehensive reports on patient demographics and treatment trends." 
+                title="Patient Reports" 
+                desc="Access detailed insights on patient history, trends, and outcomes." 
             />
             <SmallFeatureCard 
                 icon={<Users />} 
-                title="Normal User (Patient) Portal" 
+                title="Patient Portal" 
                 desc="Patients get their own dashboard to manage profiles, view history, and order medicines online." 
             />
           </motion.div>
@@ -261,7 +261,7 @@ export default function ServicesPage() {
               Innovation & Ecosystem
             </motion.h2>
             <motion.p variants={fadeInUpScroll} initial="hidden" whileInView="visible" className="text-slate-400 text-lg">
-              Pushing the boundaries of healthcare with offline capabilities, edge AI, and global compliance.
+             Advancing healthcare with offline intelligence, edge AI, and globally scalable infrastructure.
             </motion.p>
           </div>
 
@@ -273,58 +273,60 @@ export default function ServicesPage() {
             <DarkFeatureCard 
               icon={<WifiOff size={24} />}
               title="Offline-First & Edge AI"
-              desc="Device-level intelligence capable of functioning without continuous internet connectivity."
+              desc="Run critical workflows directly on your device with zero dependency on continuous internet."
             />
 
             {/* 2. IoT Integration */}
-            <DarkFeatureCard 
-              icon={<Watch size={24} />}
-              title="IoT & Medical Devices"
-              desc="Integrate diagnostic equipment, IoT sensors, and wearables for remote health monitoring."
-            />
+           <DarkFeatureCard 
+  icon={<MonitorSmartphone size={24} />}
+  title="Multi Device Access"
+  desc="Access your clinic system across desktop, tablet, and mobile with a seamless and consistent experience."
+/>
 
             {/* 3. AR/VR */}
             <DarkFeatureCard 
-              icon={<Glasses size={24} />}
-              title="AR/VR & Surgical Planning"
-              desc="Extended Reality (XR) solutions for medical training, diagnostics, and patient education."
-            />
+  icon={<Brain size={24} />}
+  title="AI Clinical Decision Support"
+  desc="Get real time treatment suggestions, drug interaction alerts, and clinical insights powered by intelligent models."
+/>
+
 
             {/* 4. Research Data */}
             <DarkFeatureCard 
               icon={<Lock size={24} />}
               title="Ethical Data & Research"
-              desc="Anonymized benchmarking and population health studies compliant with data laws."
+              desc="Securely use anonymized data for insights, research, and population level analysis."
             />
 
             {/* 5. Education */}
-            <DarkFeatureCard 
-              icon={<GraduationCap size={24} />}
-              title="Education Platforms"
-              desc="Online/Offline certification programs and professional training for healthcare staff."
-            />
+          
+<DarkFeatureCard 
+  icon={<Mic size={24} />}
+  title="Voice to Prescription"
+  desc="Dictate prescriptions instantly with speech to text, reducing typing time and improving workflow efficiency."
+/>
+
+
+<DarkFeatureCard 
+  icon={<RefreshCw size={24} />}
+  title="Offline Sync & Data Recovery"
+  desc="Continue working without internet and automatically sync data securely once connectivity is restored."
+/>
 
             {/* 6. Global Export */}
             <DarkFeatureCard 
               icon={<Globe2 size={24} />}
               title="Global SaaS Export"
-              desc="Cross-border delivery of healthcare software compliant with international standards."
+              desc="Deploy across countries with infrastructure built for compliance and international scale."
             />
 
-            {/* 7. Digital Marketing - Spans 2 cols on large screens to balance grid */}
-            <div className="md:col-span-2 xl:col-span-2">
-              <motion.div variants={fadeInUpScroll} className="h-full bg-slate-800/50 hover:bg-slate-800 p-6 rounded-2xl border border-slate-700/50 hover:border-teal-500/50 transition-all group flex flex-col md:flex-row items-center md:items-start gap-6">
-                <div className="w-12 h-12 bg-teal-500/20 text-teal-400 rounded-xl flex items-center justify-center shrink-0">
-                   <Megaphone size={24} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-2">Healthcare Digital Marketing</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">
-                    Tech-enabled lead generation, promotion, and advertising services specifically tailored for hospitals, doctors, and diagnostic centers.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
+            {/* 10. Smart Notifications */}
+<DarkFeatureCard 
+  icon={<Bell size={24} />}
+  title="Smart Notifications & Reminders"
+  desc="Send automated appointment reminders, follow ups, and alerts to patients via SMS or WhatsApp."
+/>
+
 
           </motion.div>
         </div>
@@ -340,19 +342,17 @@ export default function ServicesPage() {
                 Ready to Modernize Your Practice?
               </h2>
               <p className="text-xl text-teal-100 mb-8">
-                Get access to all these premium features. No credit card needed for early access.
+                Start managing patients, prescriptions, and operations in one powerful platform with no setup hassle.
               </p>
-              <div className="inline-block bg-teal-500/20 border-2 border-teal-400 p-4 rounded-2xl mb-10 shadow-[0_0_30px_rgba(45,212,191,0.3)]">
-                 <span className="text-2xl font-bold text-teal-300 uppercase tracking-wider flex items-center gap-3">
-                    <CheckCircle2 size={28} /> Currently Free for Early Adopters!
-                 </span>
-              </div>
               
-              <div className="flex justify-center">
-                <button className="px-10 py-5 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full text-lg shadow-lg hover:shadow-teal-500/50 transition-all flex items-center gap-3 hover:scale-105 active:scale-95">
-                  Create Free Account Now <ArrowRight size={22} />
-                </button>
-              </div>
+              
+             <div className="flex justify-center">
+  <a href="https://dashboard.armedico.com/signup">
+    <button className="px-10 py-5 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full text-lg shadow-lg hover:shadow-teal-500/50 transition-all flex items-center gap-3 hover:scale-105 active:scale-95">
+      Create Free Account <ArrowRight size={22} />
+    </button>
+  </a>
+</div>
             </motion.div>
          </div>
       </section>
