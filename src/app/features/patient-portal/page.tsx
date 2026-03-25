@@ -24,25 +24,22 @@ export default function PatientPortalPage() {
   
   // --- FAQ DATA (Tailored for Patient App & Portal) ---
   const faqs = [
-    {
-      q: "Is the ARmedico app available for both Android and iOS?",
-      a: "Yes! The ARmedico Patient App is available for download on both the Google Play Store and Apple App Store, ensuring all your patients can stay connected regardless of their device."
-    },
+    
     {
       q: "How do patients log in to their account?",
-      a: "Patients can easily log in using their registered mobile number. A secure 6-digit OTP is sent to their phone, removing the need to remember complex passwords."
+      a: "Patients can easily log in using their registered email address. A secure login link or verification code is sent to their email, ensuring safe and hassle-free access without remembering passwords."
     },
     {
       q: "Can patients view their past prescriptions and lab reports?",
-      a: "Absolutely. Once you finalize a prescription or upload a report in your dashboard, it is instantly synced to the patient's 'Health Vault' in the app for them to view or download."
+      a: "Yes. All prescriptions and uploaded reports are automatically stored in the patient's Health Vault, where they can view or download them anytime."
     },
     {
       q: "Is the video consultation secure and private?",
-      a: "Yes, our tele-consultation feature uses end-to-end encrypted video channels. We comply with healthcare privacy standards to ensure that all doctor-patient conversations remain confidential."
+      a: "Yes. All video consultations are end-to-end encrypted and follow healthcare-grade privacy standards, ensuring complete confidentiality of doctor-patient interactions."
     },
     {
       q: "Can patients book follow-up appointments through the app?",
-      a: "Yes. Patients can see your live availability slots and book or reschedule follow-up appointments directly from the app without calling your reception."
+      a: "Yes. Patients can view available time slots and book, reschedule, or cancel follow-up appointments directly through the app—without needing to call the clinic."
     }
   ];
 
@@ -68,13 +65,13 @@ export default function PatientPortalPage() {
   const appFeatures = [
     {
       title: "Instant Appointments",
-      desc: "Patients can book, reschedule, or cancel slots based on your live availability. No more phone calls.",
+      desc: "Patients can book, reschedule, or cancel appointments based on real-time availability, reducing the need for phone calls.",
       icon: <Calendar className="w-6 h-6 text-pink-600"/>,
       color: "bg-pink-50"
     },
     {
       title: "Tele-Consultation",
-      desc: "Integrated HD video calling for follow-ups. Secure payment gateway built-in before the call starts.",
+      desc: "Integrated HD video consultations for follow-ups, with secure payments handled before the session.",
       icon: <Video className="w-6 h-6 text-violet-600"/>,
       color: "bg-violet-50"
     },
@@ -86,7 +83,7 @@ export default function PatientPortalPage() {
     },
     {
       title: "Medication Reminders",
-      desc: "Automated push notifications remind patients to take medicines on time, improving adherence.",
+      desc: "Automated reminders help patients take medicines on time, improving treatment adherence.",
       icon: <BellRing className="w-6 h-6 text-orange-600"/>,
       color: "bg-orange-50"
     }
@@ -111,11 +108,13 @@ export default function PatientPortalPage() {
           <div className="flex flex-col lg:flex-row items-center gap-16">
             
             {/* Left Content */}
+
             <div className="lg:w-1/2 space-y-8">
+             {/*
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-teal-300 text-sm font-bold tracking-wide backdrop-blur-sm">
                 <Smartphone className="w-4 h-4" /> Available on iOS & Android
               </div>
-
+*/}
               <h1 className="text-5xl lg:text-7xl font-black leading-tight">
                 Your Clinic in <br/>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-pink-400">
@@ -124,9 +123,9 @@ export default function PatientPortalPage() {
               </h1>
               
               <p className="text-xl text-slate-300 leading-relaxed max-w-xl">
-                Don't just treat patients; engage them. Give them a branded mobile app to book appointments, view records, and consult you online.
+               Go beyond treatment and stay connected with your patients. Offer a branded mobile app for booking appointments, accessing records, and consulting online.
               </p>
-
+{/*
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <button className="flex items-center gap-3 px-6 py-3 bg-white text-slate-900 rounded-xl font-bold hover:bg-slate-200 transition-colors">
                   <Image src="/herobg.jpg" alt="Play Store" width={24} height={24} className="object-contain" />
@@ -137,7 +136,7 @@ export default function PatientPortalPage() {
                   <span>App Store</span>
                 </button>
               </div>
-
+*/}
               <div className="pt-6 flex items-center gap-2 text-sm text-slate-400">
                 <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
                 <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
@@ -179,7 +178,7 @@ export default function PatientPortalPage() {
           <div className="container mx-auto px-4">
               <div className="text-center mb-16">
                   <h2 className="text-3xl font-bold text-slate-900">Seamless Onboarding</h2>
-                  <p className="text-slate-500 mt-2">How your patients connect with you.</p>
+                  <p className="text-slate-500 mt-2">A simple process that helps patients connect with your clinic in seconds.</p>
               </div>
 
               <div className="grid md:grid-cols-3 gap-8 relative">
@@ -190,8 +189,8 @@ export default function PatientPortalPage() {
                       <div className="w-24 h-24 bg-white border-2 border-teal-100 rounded-full flex items-center justify-center shadow-lg mb-6">
                           <QrCode className="w-10 h-10 text-teal-600" />
                       </div>
-                      <h4 className="text-xl font-bold text-slate-900 mb-2">1. Scan QR</h4>
-                      <p className="text-slate-500 text-sm px-4">Patient scans the QR code placed at your reception desk.</p>
+                      <h4 className="text-xl font-bold text-slate-900 mb-2">1. Receive Access</h4>
+                      <p className="text-slate-500 text-sm px-4">Patients receive login credentials via email or SMS after registration.</p>
                   </div>
 
                   <div className="relative z-10 flex flex-col items-center text-center">
@@ -199,7 +198,7 @@ export default function PatientPortalPage() {
                           <Download className="w-10 h-10 text-pink-600" />
                       </div>
                       <h4 className="text-xl font-bold text-slate-900 mb-2">2. Auto-Login</h4>
-                      <p className="text-slate-500 text-sm px-4">App installs and logs them in using their registered mobile number.</p>
+                      <p className="text-slate-500 text-sm px-4">Patients log in instantly using their registered mobile number.</p>
                   </div>
 
                   <div className="relative z-10 flex flex-col items-center text-center">
@@ -207,7 +206,7 @@ export default function PatientPortalPage() {
                           <MessageCircle className="w-10 h-10 text-violet-600" />
                       </div>
                       <h4 className="text-xl font-bold text-slate-900 mb-2">3. Connect</h4>
-                      <p className="text-slate-500 text-sm px-4">Patient sees their prescription and can chat or book follow-ups.</p>
+                      <p className="text-slate-500 text-sm px-4">Patients access prescriptions, chat with you, and book follow-ups with ease.</p>
                   </div>
               </div>
           </div>
@@ -220,11 +219,11 @@ export default function PatientPortalPage() {
                 <div className="md:w-1/2">
                     <h2 className="text-4xl font-bold text-slate-900 mb-6">Empower your patients. <br/> Reduce your workload.</h2>
                     <p className="text-lg text-slate-600">
-                        When patients can book appointments and download reports themselves, your reception staff saves hours of phone time daily.
+                       Let patients book appointments and access reports themselves, reducing reception workload and saving hours every day.
                     </p>
                 </div>
                 <div className="md:w-1/2 flex justify-end">
-                    <Link href="/demo" className="px-8 py-3 bg-teal-600 text-white font-bold rounded-lg shadow-lg hover:bg-teal-700 transition-all">
+                    <Link href="/medico.mp4" className="px-8 py-3 bg-teal-600 text-white font-bold rounded-lg shadow-lg hover:bg-teal-700 transition-all">
                         View Live Demo
                     </Link>
                 </div>
@@ -258,9 +257,9 @@ export default function PatientPortalPage() {
                       <div className="flex items-center gap-2 text-pink-400 font-bold mb-4 uppercase text-sm tracking-wider">
                           <Video className="w-5 h-5" /> Built-in Telemedicine
                       </div>
-                      <h2 className="text-4xl md:text-5xl font-bold mb-6">Consult from anywhere.</h2>
+                      <h2 className="text-4xl md:text-5xl font-bold mb-6">Consult Patients from Anywhere.</h2>
                       <p className="text-slate-300 text-lg mb-8">
-                          Expand your practice beyond your city. The Patient Portal includes secure, high-quality video calling with integrated payment collection.
+                          Expand your practice beyond your city with secure video consultations and seamless payment collection.
                       </p>
                       
                       <div className="space-y-4">
@@ -270,13 +269,18 @@ export default function PatientPortalPage() {
                           </div>
                           <div className="flex items-center gap-4">
                               <div className="p-2 bg-slate-800 rounded-lg"><MessageCircle className="w-5 h-5 text-blue-400"/></div>
-                              <p className="text-sm">In-call chat for sharing photos or reports.</p>
+                              <p className="text-sm">Share reports, images, and notes instantly during consultations.</p>
                           </div>
                       </div>
-
-                      <button className="mt-10 px-8 py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl transition-all">
-                          Enable Telemedicine
-                      </button>
+<a 
+  href="https://dashboard.armedico.com/signup" 
+  target="_blank" 
+  rel="noopener noreferrer"
+>
+  <button className="mt-10 px-8 py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl transition-all">
+    Start Online Consultations
+  </button>
+</a>
                   </div>
               </div>
           </div>
@@ -306,11 +310,9 @@ export default function PatientPortalPage() {
       {/* ================= CTA ================= */}
       <section className="py-20 bg-slate-200">
           <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">Give your patients the VIP experience.</h2>
-              <p className="text-slate-500 mb-8">Get the ARmedico Patient App included with your subscription.</p>
-              <Link href="/signup" className="text-teal-600 font-bold hover:underline flex items-center justify-center gap-2">
-                  Check Eligibility <Check className="w-4 h-4"/>
-              </Link>
+              <h2 className="text-3xl font-bold text-slate-900 mb-4">Modernize Your Patient Experience Today.</h2>
+              <p className="text-slate-500 mb-8">Offer your patients a seamless app experience for bookings, records, and communication—all included with your ARmedico plan.</p>
+            
           </div>
       </section>
     </div>

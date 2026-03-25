@@ -26,11 +26,7 @@ export default function AdminDashboardPage() {
   const faqs = [
     {
       q: "Can I limit what my staff can see in the dashboard?",
-      a: "Yes. Our Role-Based Access Control allows you to define specific permissions. For example, your receptionist can manage appointments but won't be able to view revenue reports or clinical data."
-    },
-    {
-      q: "How many clinics can I manage under one account?",
-      a: "ARmedico supports multi-clinic management. You can add unlimited clinic locations and switch between them instantly from the sidebar without needing to log out."
+      a: "Yes, role-based access control allows you to define specific permissions. For example, receptionists can manage appointments but cannot view revenue reports or clinical data."
     },
     {
       q: "Can I export data for my CA or tax filing?",
@@ -38,7 +34,7 @@ export default function AdminDashboardPage() {
     },
     {
       q: "Is there an activity log to track staff changes?",
-      a: "Yes, the Admin Dashboard includes a comprehensive Audit Trail. You can see exactly which staff member created a record, edited a bill, or deleted an appointment and at what time."
+      a: "Yes, the Admin Dashboard includes a comprehensive audit trail. You can track which staff member created, updated, or deleted records along with timestamps."
     }
   ];
 
@@ -86,18 +82,18 @@ export default function AdminDashboardPage() {
                         <Settings className="w-4 h-4" /> Super Admin Control
                     </div>
                     <h1 className="text-5xl lg:text-6xl font-black text-slate-900 leading-tight">
-                        Your Practice on <br/>
+                        Run Your Practice on  <br/>
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600">Autopilot.</span>
                     </h1>
                     <p className="text-lg text-slate-600 max-w-lg leading-relaxed">
-                        Manage multiple clinics, track revenue, control staff access, and analyze growth—all from a single powerful dashboard.
+                        Manage multiple clinics, track revenue, control staff access, and analyze performance from one centralized dashboard.
                     </p>
                     <div className="flex items-center gap-4 pt-4">
-                        <Link href="/signup" className="bg-slate-900 text-white px-8 py-3.5 rounded-lg font-bold hover:bg-slate-800 transition-colors">
-                            Access Dashboard
+                        <Link href="https://dashboard.armedico.com/signup" className="bg-slate-900 text-white px-8 py-3.5 rounded-lg font-bold hover:bg-slate-800 transition-colors">
+                            Get Started
                         </Link>
                         <Link href="#features" className="text-slate-600 font-semibold hover:text-teal-600 px-6 py-3.5">
-                            See Features
+                            Explore Features
                         </Link>
                     </div>
                 </div>
@@ -140,8 +136,8 @@ export default function AdminDashboardPage() {
       <section id="features" className="py-24 bg-slate-50">
         <div className="container mx-auto px-4">
             <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-slate-900">Total Control Over Your Clinic</h2>
-                <p className="text-slate-500 mt-2">Designed for individual practitioners and multi-specialty hospitals.</p>
+                <h2 className="text-3xl font-bold text-slate-900">Complete Control Over Your Clinic</h2>
+                <p className="text-slate-500 mt-2">Built for individual practitioners, clinics, and multi-specialty hospitals.</p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -152,7 +148,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Staff & Role Management</h3>
                     <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                        Create accounts for Receptionists, Nurses, and Assistant Doctors. Limit their access (e.g., Reception can't see revenue).
+                       Create accounts for receptionists, nurses, and assistant doctors, and control their access with role-based permissions.
                     </p>
                     <ul className="text-sm text-slate-600 space-y-2">
                         <li className="flex items-center gap-2"><div className="w-1 h-1 bg-blue-500 rounded-full"/> Custom Permissions</li>
@@ -167,7 +163,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Financial Reports</h3>
                     <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                        Know exactly how much you earned today, this week, or this month. Export GST-ready reports in one click.
+                        Track revenue daily, weekly, or monthly and export GST-ready financial reports in one click.
                     </p>
                     <ul className="text-sm text-slate-600 space-y-2">
                         <li className="flex items-center gap-2"><div className="w-1 h-1 bg-emerald-500 rounded-full"/> Daily/Monthly Settlement</li>
@@ -182,7 +178,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-2">Multi-Clinic Support</h3>
                     <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                        Do you visit multiple clinics? Manage all of them from one login. Switch profiles instantly without logging out.
+                        Manage multiple clinics from a single login and switch between them instantly without logging out.
                     </p>
                     <ul className="text-sm text-slate-600 space-y-2">
                         <li className="flex items-center gap-2"><div className="w-1 h-1 bg-purple-500 rounded-full"/> Unified Patient Database</li>
@@ -200,7 +196,7 @@ export default function AdminDashboardPage() {
                 <div className="lg:w-1/3">
                     <h2 className="text-3xl font-bold text-slate-900 mb-6">Data that drives decisions.</h2>
                     <p className="text-slate-500 mb-8">
-                        Stop guessing. Use ARmedico's advanced analytics to understand patient footfall trends, peak hours, and most popular treatments.
+                        Analyze patient footfall, peak hours, and treatment trends with real-time insights from your dashboard.
                     </p>
                     <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
                         <div className="flex items-center gap-4 mb-4">
@@ -209,7 +205,7 @@ export default function AdminDashboardPage() {
                             </div>
                             <div>
                                 <h4 className="font-bold text-slate-800">Export Data</h4>
-                                <p className="text-xs text-slate-500">Excel, PDF, or CSV formats.</p>
+                                <p className="text-xs text-slate-500">Export reports in Excel, PDF, or CSV formats for easy analysis and sharing.</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-4">
@@ -218,7 +214,7 @@ export default function AdminDashboardPage() {
                             </div>
                             <div>
                                 <h4 className="font-bold text-slate-800">Smart Alerts</h4>
-                                <p className="text-xs text-slate-500">Get notified for low stock or cancellations.</p>
+                                <p className="text-xs text-slate-500">Get real-time alerts for low stock, cancellations, and important updates.</p>
                             </div>
                         </div>
                     </div>
@@ -268,10 +264,13 @@ export default function AdminDashboardPage() {
       {/* ================= FINAL CTA ================= */}
       <section className="py-20 bg-slate-900">
           <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl font-bold text-white mb-6">Take charge of your clinic.</h2>
+              <h2 className="text-3xl font-bold text-white mb-2">Take charge of your clinic.</h2>
+              <p className="text-gray-300 text-lg mb-6 max-w-2xl mx-auto">
+  Manage operations, staff, and performance from one powerful dashboard.
+</p>
               <div className="flex justify-center gap-4">
-                  <Link href="/signup" className="px-8 py-3 bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold rounded-lg transition-colors">
-                      Get Admin Access
+                  <Link href="https://dashboard.armedico.com/signup" className="px-8 py-3 bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold rounded-lg transition-colors">
+                    Start for Free
                   </Link>
               </div>
           </div>
