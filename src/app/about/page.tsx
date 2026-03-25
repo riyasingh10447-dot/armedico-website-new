@@ -150,9 +150,9 @@ const MANAGEMENT_BOARD = [
   },
   {
     name: "Sakshi Singh",
-    role: "Immersive UI Designer",
-    image: "/Sakshi Singh.jpg", 
-    bio: "Designing 3D user interfaces for AR glasses and VR headsets to simplify complex medical workflows."
+  role: "Full Stack Developer & Immersive UI Designer",
+  image: "/Sakshi Singh.jpg", 
+  bio: "Building robust full-stack architectures and 3D interfaces for AR/VR, dedicated to streamlining complex medical workflows and healthcare solutions."
   },
   {
     name: "Chaitanya Karale",
@@ -172,54 +172,53 @@ const MANAGEMENT_BOARD = [
 
 const ADVISORY_BOARD = [
   {
-    name: "Uday Pratap Singh",
-    role: "Senior Advocate Patna High Court",
-    image: "/Uday Pratap Singh.jpeg",
-    bio: "Advising on legal frameworks for AI healthcare and digital medical data regulations."
+    name: "Dr. Shashikant P Chaudhary",
+    role: "Senior Consultant – Dermatology",
+    image: "/Dr. Shashikant P Chaudhary.jpeg",
+    bio: "Professor & HOD, Dermatology at N S Medical College & Hospital, Patna. Expert in advanced skin care, clinical dermatology, and medical education."
   },
   {
     name: "Dr. Shashidhar Shreeniwas",
-    role: "Clinical Director | Nephrology",
-    image: "/Dr. Shashidhar Shreeniwas.jpg",
-    bio: "Guiding the integration of AR tools in complex renal and transplant surgical training."
+    role: "Clinical Director – Nephrology & Transplant Medicine",
+    image: "/Dr. Shashidhar Shreeniwas.jpeg",
+    bio: "Clinical Director & HOD, Nephrology at Marengo Asia Hospitals, Gurugram. Specialist in renal care, dialysis, and transplant medicine."
   },
   {
     name: "Dr. Srinjeeta Garg",
-    role: "Consultant Head Neck Oncology",
-    image: "/Dr. Srinjeeta Garg.jpg",
-    bio: "Strategic advisor for VR-based cancer diagnostic and educational visualization modules."
+    role: "Clinical Oncology Advisor", 
+    image: "/Dr. Srinjeeta Garg.jpeg",
+    bio: "Assistant Professor at Homi Bhabha Cancer Hospital. Providing expert clinical insights for AI-driven oncology care and surgical precision."
   },
   {
-    name: "Dr. Naveen Prakash",
-    role: "AI Advisor",
+    name: "Dr. Shashank Shourabh",
+    role: "Consultant – General Surgery",
+    image: "/Dr. Shashank Shourabh.jpeg",
+    bio: "Qualified General Surgeon (MBBS, DNB) with expertise in surgical procedures and patient care management."
+  },
+  {
+    name: "Chaitanya Sharma",
+    role: "Strategic Management Consultant", 
+    image: "/Chaitanya Sharma.jpg",
+    bio: "IIT Roorkee & IIM Calcutta Alumnus. Advising on business scaling and technology adoption in healthcare markets."
+  },
+  {
+    name: "Naveen Prakash",
+    role: "AI Advisor", 
     image: "/Naveen.jpeg",
-    bio: "Evaluating the practical surgical application of AR Medico’s immersive technology suite."
+    bio: "Providing strategic guidance on implementing AI-driven workflows, machine learning models, and smart prescription intelligence for the platform."
   },
   {
     name: "Shashi Mohan Sharma",
     role: "Pharmaceutical Quality & Compliance",
     image: "/Shashi Mohan Sharma.png",
-    bio: "Seasoned industry leader with 30+ years of expertise in pharmaceutical quality systems, regulatory compliance, and audit excellence, driving world-class standards and operational integrity"
+    bio: "Ensuring all AI and AR medical solutions comply with strict pharmaceutical regulations and healthcare quality standards."
   },
   {
-    name: "Chaitanya Sharma",
-    role: "IIT Rourkie, IIM Kolkata Management Consultant",
-    image: "/Chaitanya Sharma.jpg",
-    bio: "Strategic consulting on business scaling and technology adoption in healthcare markets."
+    name: "Uday Pratap Sing",
+    role: "Senior Advocate, Patna High Court",
+    image: "/Uday Pratap Singh.jpeg",
+    bio: "Advising on legal frameworks for AI healthcare and digital medical data regulations."
   },
-  {
-    name: "Nimisha",
-    role: "Media Planning & Advertising Expert",
-    image: "/Nimisha Sharma.jpg",
-    bio: "Leading brand awareness and digital outreach strategies for immersive medical platforms."
-  },
-  {
-    name: "Dr. Vikram Seth",
-    role: "Neurosurgeon",
-    image: "/Dr-Vikram-Seth.jpg",
-    bio: "Advising on high-precision Mixed Reality tools for complex neurosurgical navigation."
-  },
-  
 ];
 
 
@@ -401,6 +400,7 @@ AI Safety Enabled System</p>
       </section>
 
      {/* ==================== ADVISORY BOARD ==================== */}
+    {/* ==================== ADVISORY BOARD ==================== */}
       <section className="pt-24 pb-12 container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
             <motion.div

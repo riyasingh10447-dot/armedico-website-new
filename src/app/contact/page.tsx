@@ -1,17 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion, Variants } from "framer-motion";
-import { Mail, Phone, MapPin, Send, MessageSquare } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, AlertCircle } from "lucide-react";
+import { sendContactEmail } from "./actions";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
+  visible: { 
+    opacity: 1, 
+    transition: { staggerChildren: 0.15 } 
   },
 };
 
@@ -25,6 +24,28 @@ const itemVariants: Variants = {
 };
 
 export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("loading");
+    
+    // Capture all form data automatically using standard HTML FormData
+    const formData = new FormData(e.currentTarget);
+    
+    // Call the server action directly from the client component
+    const result = await sendContactEmail(formData);
+
+    if (result.success) {
+      setStatus("success");
+      (e.target as HTMLFormElement).reset(); // Clear the form fields
+      setTimeout(() => setStatus("idle"), 5000); // Hide success message after 5 seconds
+    } else {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000); // Hide error message after 5 seconds
+    }
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-800">
       
@@ -42,11 +63,7 @@ export default function Contact() {
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto -mt-10">
-          <motion.div 
-             initial="hidden" 
-             animate="visible" 
-             variants={containerVariants}
-          >
+          <motion.div initial="hidden" animate="visible" variants={containerVariants}>
             <motion.span variants={itemVariants} className="inline-block py-1 px-4 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-sm font-bold tracking-widest mb-6">
               GET IN TOUCH
             </motion.span>
@@ -63,7 +80,6 @@ export default function Contact() {
       </section>
 
       {/* ==================== CONTACT GRID ==================== */}
-      {/* Added pt-32 and adjusted -mt-16 for perfect spacing */}
       <section className="pt-32 pb-12 container mx-auto px-6 relative z-20 -mt-16">
         <div className="grid lg:grid-cols-3 gap-8 items-start"> 
             
@@ -132,12 +148,13 @@ export default function Contact() {
                     <p className="text-slate-500 mt-2 text-lg">Fill out the form below and our team will get back to you within 24 hours.</p>
                 </div>
 
-                <form className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">First Name *</label>
                             <input 
                                 required
+                                name="firstName"
                                 type="text" 
                                 className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="e.g. Amit" 
@@ -147,6 +164,7 @@ export default function Contact() {
                             <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Last Name *</label>
                             <input 
                                 required
+                                name="lastName"
                                 type="text" 
                                 className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="e.g. Kumar" 
@@ -157,8 +175,8 @@ export default function Contact() {
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Email Address</label>
-                            {/* Icons and relative wrapper removed, padding reset to px-5 */}
                             <input 
+                                name="email"
                                 type="email" 
                                 className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="name@example.com" 
@@ -169,6 +187,7 @@ export default function Contact() {
                             <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Phone Number *</label>
                             <input 
                                 required
+                                name="phone"
                                 type="tel" 
                                 className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
                                 placeholder="+91 00000 00000" 
@@ -179,19 +198,39 @@ export default function Contact() {
                     <div className="space-y-2">
                         <label className="text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">Your Query</label>
                         <textarea 
+                            name="query"
                             rows={5} 
                             className="w-full px-5 py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 resize-none" 
                             placeholder="Describe your requirements or ask any question..."
                         ></textarea>
                     </div>
 
+                    {/* Status Feedback Messages */}
+                    {status === "success" && (
+                        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-teal-50 text-teal-700 rounded-xl flex items-center gap-2 border border-teal-200">
+                            <CheckCircle size={20} /> Message sent successfully! We will get back to you soon.
+                        </motion.div>
+                    )}
+                    
+                    {status === "error" && (
+                        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-red-50 text-red-700 rounded-xl flex items-center gap-2 border border-red-200">
+                            <AlertCircle size={20} /> Failed to send message. Please check your connection and try again.
+                        </motion.div>
+                    )}
+
                     <motion.button 
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         type="submit" 
-                        className="w-full py-4 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-xl shadow-lg shadow-teal-500/30 transition-all flex items-center justify-center gap-2 text-lg"
+                        disabled={status === "loading"}
+                        className={`w-full py-4 font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-lg ${
+                            status === "loading" 
+                                ? "bg-slate-400 text-white cursor-not-allowed" 
+                                : "bg-teal-600 hover:bg-teal-500 text-white shadow-teal-500/30"
+                        }`}
                     >
-                        Send Message <Send size={20} />
+                        {status === "loading" ? "Sending..." : "Send Message"} 
+                        {status !== "loading" && <Send size={20} />}
                     </motion.button>
                 </form>
             </motion.div>
