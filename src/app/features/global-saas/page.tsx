@@ -62,11 +62,11 @@ export default function GlobalSaaSExportPage() {
               </span>
             </h1>
             <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto">
-              Scale your medical software across continents. With built-in localization, multi-region compliance (GDPR, HIPAA), and enterprise-grade cloud infrastructure, we make global deployment seamless.
+              Scale your medical software across continents with built in localization, global compliance including GDPR and HIPAA, and enterprise grade cloud infrastructure designed for seamless international deployment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <button className="px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white rounded-full font-semibold transition-all shadow-lg shadow-cyan-500/30 flex items-center gap-2 group">
-                Deploy Globally
+                Go Global with ARmedico
                 <Rocket className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
               </button>
               <button className="px-8 py-4 bg-transparent border-2 border-slate-500 hover:border-white text-white rounded-full font-semibold transition-all flex items-center gap-2">
@@ -106,9 +106,9 @@ export default function GlobalSaaSExportPage() {
       <section className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Engineered for International Scale</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Engineered for Global Healthcare Scale</h2>
             <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-              Breaking geographical barriers requires more than just translating text. Our SaaS architecture is built from the ground up for global healthcare ecosystems.
+            Expanding across countries requires more than translation. ARmedico is built for global healthcare with compliance ready infrastructure, localized data control, and intelligent adaptability for every region.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function GlobalSaaSExportPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Multi-Region Compliance</h3>
               <p className="text-gray-600 leading-relaxed">
-                Stay legally compliant everywhere. Built-in regulatory adherence for HIPAA (USA), GDPR (Europe), DHA (Dubai), and other regional healthcare data laws.
+                Stay compliant across borders with built in adherence to global healthcare regulations including HIPAA, GDPR, DHA, and other regional standards ensuring your platform is always audit ready.
               </p>
             </motion.div>
 
@@ -137,7 +137,7 @@ export default function GlobalSaaSExportPage() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Data Residency & Sovereignty</h3>
               <p className="text-gray-600 leading-relaxed">
-                Route patient data to specific localized cloud servers (AWS/Azure) ensuring that sensitive medical records never leave the host country's borders.
+               Ensure patient data stays within national boundaries with region specific cloud deployment using AWS and Azure, giving you full control over data privacy and legal requirements.
               </p>
             </motion.div>
 
@@ -146,13 +146,13 @@ export default function GlobalSaaSExportPage() {
               <div className="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center mb-6">
                 <Languages className="w-8 h-8 text-amber-500 group-hover:scale-110 transition-transform" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Deep Localization (i18n)</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Deep Localization</h3>
               <p className="text-gray-600 leading-relaxed">
-                Not just translation. Our platform adapts to local date formats, medical coding standards (ICD-10 vs SNOMED CT), and Right-to-Left (RTL) languages like Arabic.
+                Go beyond translation with full localization support including regional date formats, medical coding standards like ICD 10 and SNOMED CT, and support for RTL languages such as Arabic.
               </p>
             </motion.div>
 
-            {/* Feature 4 */}
+            {/* Feature 4 
             <motion.div variants={fadeInUp} className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group md:col-span-2 lg:col-span-3 flex flex-col md:flex-row gap-8 items-center mt-4">
               <div className="w-full md:w-1/2 order-2 md:order-1">
                 <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
@@ -162,14 +162,17 @@ export default function GlobalSaaSExportPage() {
                 <p className="text-gray-600 text-lg mb-6 leading-relaxed">
                   Exporting to a new country means integrating with completely different hospital networks. Our unified API layer seamlessly connects with legacy international EHRs, local lab systems, and government health registries using standard FHIR protocols.
                 </p>
+                
                 <button className="text-cyan-600 font-bold hover:text-cyan-700 flex items-center gap-2 group-hover:gap-3 transition-all">
                   Read Integration Docs <ArrowRight className="w-5 h-5" />
                 </button>
+                
               </div>
               <div className="w-full md:w-1/2 order-1 md:order-2 rounded-xl overflow-hidden shadow-md border-4 border-slate-100">
                 <img src="/herobg.jpg" alt="API Interoperability" className="w-full h-64 object-cover hover:scale-105 transition-transform duration-700" />
               </div>
             </motion.div>
+            */}
           </motion.div>
         </div>
       </section>
@@ -213,14 +216,14 @@ export default function GlobalSaaSExportPage() {
               <span className="text-blue-600">Architecture</span>
             </h2>
             <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-              Whether you are an international hospital chain or a HealthTech vendor licensing your product overseas, our multi-tenant cloud setup allows you to manage thousands of clinics from a single central master dashboard.
+             Whether you are an international hospital chain or a healthtech platform expanding globally, ARmedico’s multi tenant architecture enables you to manage multiple clinics, partners, and regions seamlessly from one centralized system.
             </p>
             
             <div className="space-y-4">
               {[
-                "White-labeling for different international partners.",
-                "Centralized updates with zero downtime globally.",
-                "Automated currency conversion for billing modules.",
+                "White label your platform for international partners and regions",
+                "Centralized updates deployed instantly with zero operational downtime",
+                "Built in multi currency billing for global scalability",
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
                   <div className="flex-shrink-0">
@@ -249,14 +252,16 @@ export default function GlobalSaaSExportPage() {
             <div className="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
               <Building2 className="w-8 h-8 text-cyan-400" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Cross Borders?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Scale Beyond Borders?</h2>
             <p className="text-xl text-gray-300 mb-10">
-              Join leading HealthTech companies who have successfully exported their SaaS solutions using our enterprise deployment frameworks.
+              Join forward thinking HealthTech companies already expanding globally with ARmedico. Launch faster, stay compliant, and operate seamlessly across regions with our enterprise ready platform.
             </p>
-            <button className="px-10 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-full font-bold text-lg transition-colors shadow-xl shadow-cyan-500/20 flex items-center gap-2 mx-auto">
-              Schedule Architecture Review
-              <ArrowRight className="w-6 h-6" />
-            </button>
+           <a href="/contact">
+  <button className="px-10 py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-full font-bold text-lg transition-colors shadow-xl shadow-cyan-500/20 flex items-center gap-2 mx-auto">
+    Start Your Global Expansion
+    <ArrowRight className="w-6 h-6" />
+  </button>
+</a>
           </motion.div>
         </div>
       </section>

@@ -17,6 +17,7 @@ const Header = () => {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
   ];
 
   // --- Services Menu Data (Formerly Features) ---
@@ -36,8 +37,8 @@ const Header = () => {
       icon: <Sparkles className="w-4 h-4 text-purple-600"/>,
       items: [
         { name: "Offline Mode & AI", href: "/features/offline-ai" },
-        { name: "IoT & Wearables", href: "/features/iot-devices" },
-        { name: "AR/VR Surgery", href: "/features/ar-vr" },
+       // { name: "IoT & Wearables", href: "/features/iot-devices" },
+       // { name: "AR/VR Surgery", href: "/features/ar-vr" },
         { name: "Global SaaS Export", href: "/features/global-saas" },
       ]
     },
@@ -46,9 +47,9 @@ const Header = () => {
       icon: <BarChart3 className="w-4 h-4 text-blue-600"/>,
       items: [
         { name: "Analytics & Reports", href: "/features/analytics" },
-        { name: "Billing & Finance", href: "/features/billing" },
-        { name: "Digital Marketing", href: "/features/digital-marketing" },
-        { name: "Education Hub", href: "/features/education" },
+      //  { name: "Billing & Finance", href: "/features/billing" },
+      //  { name: "Digital Marketing", href: "/features/digital-marketing" },
+      //  { name: "Education Hub", href: "/features/education" },
       ]
     }
   ];
@@ -98,7 +99,7 @@ const Header = () => {
               onMouseLeave={() => setIsServicesOpen(false)}
             >
               <button className={`flex items-center gap-1 text-sm font-medium transition-colors ${pathname.startsWith('/features') ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
-                Services
+               Features
                 <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? "rotate-180" : ""}`} />
               </button>
 
@@ -123,12 +124,13 @@ const Header = () => {
                         </div>
                       </div>
                     ))}
-                    {/* View All Link */}
+                    {/* View All Link 
                     <div className="col-span-3 border-t border-gray-100 pt-3 mt-1 text-center">
                         <Link href="/features" className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center justify-center gap-1">
                             Explore All Services <ChevronRight className="w-3 h-3"/>
                         </Link>
                     </div>
+                    */}
                   </div>
                 </div>
               )}

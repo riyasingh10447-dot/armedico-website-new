@@ -33,35 +33,35 @@ export default function OfflineFeaturePage() {
 
   const problemSolution = {
     oldWay: [
-      "Clinic operations grind to a halt during internet outages.",
-      "Frustrating loading spinners interrupt patient consultations.",
-      "High risk of data loss during intermittent connectivity.",
-      "Total dependency on expensive high-speed fiber or 5G."
+      "Your clinic stops working during internet outages.",
+      "Slow loading interrupts patient consultations.",
+      "Risk of data loss with unstable connectivity.",
+      "Fully dependent on high-speed internet to function."
     ],
     newWay: [
-      "Uninterrupted Practice: Generate prescriptions 24/7 without lag.",
-      "Local-First Storage: Patient data is saved to your device instantly.",
-      "Edge AI Processing: AI suggestions work without cloud dependency.",
-      "Auto-Conflict Resolution: Your data stays consistent across devices automatically."
+      "Practice without interruptions, generate prescriptions anytime.",
+      "Patient data is stored instantly on your device for offline access.",
+      "AI-powered assistance works even without internet.",
+      "Data automatically syncs and stays consistent across devices."
     ]
   };
 
   const faqs = [
     {
-      q: "Does the AI engine really work without an active internet connection?",
-      a: "Yes. ARmedico’s AI runs locally on your device using Edge Intelligence. You can generate prescriptions, receive clinical suggestions, and complete consultations even when there is no internet connection."
+      q: "Does ARmedico work without internet?",
+      a: "Yes. ARmedico runs directly on your device, so you can write prescriptions, access patient records, and continue consultations even without an internet connection."
     },
     {
       q: "How secure is my patient data when stored locally?",
-      a: "All patient data is encrypted using AES-256 standards and stored securely on your device. Data never leaves your system without encryption, ensuring maximum privacy and compliance."
+      a: "Your patient data is protected with bank-level AES-256 encryption and stored securely on your device. It never leaves your system without proper security, ensuring complete privacy."
     },
     {
       q: "How does the cloud synchronization process work?",
-      a: "When internet connectivity is restored, ARmedico automatically and securely syncs all changes to the cloud in the background—no manual action required."
+      a: "All your data automatically syncs to the cloud in the background, keeping everything updated across devices without any manual effort."
     },
     {
-      q: "Is Vocal Prescribing available in offline mode?",
-      a: "Yes. Vocal prescribing works offline using on-device speech recognition. Certain advanced language enhancements may activate when internet is available."
+      q: "Is voice prescribing available in offline mode?",
+      a: "Yes. You can dictate prescriptions even without internet, allowing you to work faster without typing."
     }
   ];
 
@@ -115,7 +115,7 @@ export default function OfflineFeaturePage() {
               <h1 className="text-5xl lg:text-7xl font-extrabold leading-tight text-slate-900 tracking-tight">
                 No Internet? <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">
-                  Zero Interruptions.
+                 Zero Interruptions. Always.
                 </span>
               </h1>
 
@@ -123,24 +123,24 @@ export default function OfflineFeaturePage() {
                 Experience the world's most resilient prescription platform. ARmedico’s Edge Intelligence allows you to manage patient records, write smart prescriptions, and handle billing entirely offline.
                 
                 <span className="block font-semibold text-slate-800 mt-2">
-                  No Spinners. No Downtime. Just Care.
+                  No loading. No downtime. Just uninterrupted care.
                 </span>
 
                 <span className="block text-sm text-slate-500 mt-3">
-                  🔒 All data is encrypted locally and securely auto-syncs when internet is available.
+                 All data is securely stored locally and automatically syncs when the internet is restored.
                 </span>
               </p>
 
               <div className="flex flex-col sm:flex-row gap-5 pt-4">
                 <Link
-                  href="/signup"
+                  href="https://dashboard.armedico.com/signup"
                   aria-label="Deploy Offline Mode"
                   className="inline-flex justify-center items-center px-8 py-4 text-base font-bold text-white bg-teal-600 rounded-xl hover:bg-teal-700 transition-all shadow-lg shadow-teal-500/30 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >
                   Deploy Offline Mode
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
-
+{/*
                 <Link
                   href="/demo"
                   aria-label="View Offline Sync Technology Demo"
@@ -149,6 +149,7 @@ export default function OfflineFeaturePage() {
                   <Play className="mr-2 w-5 h-5 fill-slate-700" />
                   View Technology Demo
                 </Link>
+                */}
               </div>
             </div>
 
@@ -171,58 +172,71 @@ export default function OfflineFeaturePage() {
       </section>
 
       {/* ================= STATISTICS SECTION ================= */}
-      <section className="py-12 bg-teal-900 text-white">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="p-4 border-r border-teal-800 last:border-0">
-              <h3 className="text-4xl font-bold mb-1">0ms</h3>
-              <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">Input Latency</p>
-            </div>
-            <div className="p-4 border-r border-teal-800 last:border-0">
-              <h3 className="text-4xl font-bold mb-1">AES-256</h3>
-              <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">Hardware Encryption</p>
-            </div>
-            <div className="p-4 border-r border-teal-800 last:border-0">
-              <h3 className="text-4xl font-bold mb-1">Instant</h3>
-              <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">Background Sync</p>
-            </div>
-            <div className="p-4 border-r border-teal-800 last:border-0">
-              <h3 className="text-4xl font-bold mb-1">100%</h3>
-              <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">Availability</p>
-            </div>
-          </div>
-        </div>
-      </section>
+     <section className="py-12 bg-teal-900 text-white">
+  <div className="container mx-auto px-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      
+      <div className="p-4 border-r border-teal-800 last:border-0">
+        <h3 className="text-4xl font-bold mb-1">Instant</h3>
+        <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">
+          Response Time
+        </p>
+      </div>
+
+      <div className="p-4 border-r border-teal-800 last:border-0">
+        <h3 className="text-4xl font-bold mb-1">AES-256</h3>
+        <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">
+          Bank-Level Security
+        </p>
+      </div>
+
+      <div className="p-4 border-r border-teal-800 last:border-0">
+        <h3 className="text-4xl font-bold mb-1">Auto</h3>
+        <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">
+          Sync When Online
+        </p>
+      </div>
+
+      <div className="p-4 border-r border-teal-800 last:border-0">
+        <h3 className="text-4xl font-bold mb-1">Always</h3>
+        <p className="text-teal-300 text-sm font-medium uppercase tracking-wider">
+          Available
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* ================= CORE OFFLINE AI FEATURES ================= */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-teal-600 font-bold tracking-[0.2em] uppercase text-sm mb-4">The Next Frontier</h2>
-            <h3 className="text-4xl font-extrabold text-slate-900 mb-6">Unrivaled Edge Intelligence</h3>
-            <p className="text-slate-600 text-lg leading-relaxed">Most software stops working when the cloud goes down. ARmedico moves the cloud to your browser, ensuring your clinic never pauses for a single second.</p>
+            <h3 className="text-4xl font-extrabold text-slate-900 mb-6">Power That Works — Even Without Internet</h3>
+            <p className="text-slate-600 text-lg leading-relaxed">Most software stops when the internet fails. ARmedico continues running—handling patients, prescriptions, and billing without interruption.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                title: "AI Prescription Engine",
-                desc: "Real-time medication suggestions and contraindication alerts powered by local ML models.",
+                title: "Smart Prescription Assistance",
+                desc: "Get real-time medicine suggestions and safety alerts while prescribing.",
                 icon: <BrainCircuit className="w-8 h-8" />
               },
               {
-                title: "Vocal Prescribing (NLP)",
-                desc: "Enterprise-grade Speech-to-Text conversion for dictating prescriptions with zero cloud delay.",
+                title: "Voice-to-Prescription",
+                desc: "Dictate prescriptions instantly, no typing, no delays.",
                 icon: <Mic className="w-8 h-8" />
               },
               {
-                title: "Edge Computing",
-                desc: "Harnessing client-side processing via TensorFlow.js for lightning-fast computational performance.",
+                title: "Runs Even Without Internet",
+                desc: "Your clinic keeps working smoothly even during network issues.",
                 icon: <Zap className="w-8 h-8" />
               },
               {
-                title: "Predictive Health Alerts",
-                desc: "Advanced pattern recognition models that analyze patient history to flag potential clinical risks.",
+                title: "Early Risk Alerts",
+                desc: "Identify potential health risks early using patient history insights.",
                 icon: <Activity className="w-8 h-8" />
               }
             ].map((item, idx) => (
@@ -249,12 +263,12 @@ export default function OfflineFeaturePage() {
               </div>
             </div>
             <div className="md:w-2/3 space-y-6 text-white">
-              <h3 className="text-3xl font-bold">Clinical Privacy, Redefined</h3>
+              <h3 className="text-3xl font-bold">Your Patient Data Never Leaves Your Clinic</h3>
               <p className="text-teal-50 text-lg leading-relaxed">
-                Because all AI processing happens locally, sensitive patient data never traverses the public internet. This ensures superior security and effortless HIPAA compliance for your practice.
+                All processing happens directly on your device, ensuring sensitive patient data stays private, secure, and protected at all times. No external exposure, no unnecessary risks, just complete control.
               </p>
               <div className="flex flex-wrap gap-4">
-                <span className="px-4 py-2 bg-teal-500/40 rounded-full text-xs font-bold border border-teal-400">100% CLIENT-SIDE PROCESSING</span>
+                <span className="px-4 py-2 bg-teal-500/40 rounded-full text-xs font-bold border border-teal-400 uppercase">No Internet Data Exposure</span>
                 <span className="px-4 py-2 bg-teal-500/40 rounded-full text-xs font-bold border border-teal-400">AES-256 ENCRYPTED STORAGE</span>
               </div>
             </div>
@@ -266,18 +280,18 @@ export default function OfflineFeaturePage() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900">Seamless Synchronization Workflow</h2>
+            <h2 className="text-3xl font-bold text-slate-900">Seamless Sync. Zero Interruptions.</h2>
           </div>
           
           <div className="relative flex flex-col md:flex-row justify-between items-start gap-12">
             <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-100 z-0"></div>
             {[
-              { step: "01", title: "Local Sync", desc: "On first login, your clinic data is securely synced to your device for offline use.", icon: <RefreshCw /> },
-              { step: "02", title: "Work Offline", desc: "Continue consultations, AI prescriptions, and billing seamlessly — even with no internet.", icon: <WifiOff /> },
-              { step: "03", title: "Cloud Backup", desc: "All changes automatically and securely sync to the cloud once internet is restored.", icon: <CloudLightning /> }
+              { step: "01", title: "Secure Local Setup", desc: "On first login, your clinic data is securely stored on your device, so you are always ready to work, even without internet.", icon: <RefreshCw /> },
+              { step: "02", title: "Work Offline", desc: "Continue consultations, write prescriptions, and manage billing smoothly even when your internet is down.", icon: <WifiOff /> },
+              { step: "03", title: "Cloud Backup", desc: "Once internet is back, all your data automatically syncs securely to the cloud without any manual effort.", icon: <CloudLightning /> }
             ].map((item, idx) => (
               <div key={idx} className="relative z-10 flex-1 text-center space-y-4">
-                <div className="w-20 h-20 bg-white border-4 border-slate-50 shadow-lg rounded-full flex items-center justify-center mx-auto text-teal-600">
+                <div className="w-20 h-20 bg-white bosrder-4 border-slate-50 shadow-lg rounded-full flex items-center justify-center mx-auto text-teal-600">
                   {React.cloneElement(item.icon as React.ReactElement<any>, { className: "w-8 h-8" })}
                 </div>
                 <div className="bg-teal-600 text-white text-xs font-bold w-10 h-6 flex items-center justify-center rounded-full mx-auto">
@@ -297,7 +311,7 @@ export default function OfflineFeaturePage() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="bg-white p-10 rounded-3xl border border-slate-200">
               <h4 className="text-2xl font-bold text-red-600 mb-6 flex items-center gap-3">
-                <AlertTriangle className="w-8 h-8"/> Traditional Cloud Platforms
+                <AlertTriangle className="w-8 h-8"/> Traditional Cloud Software
               </h4>
               <ul className="space-y-6">
                 {problemSolution.oldWay.map((item, i) => (
@@ -377,14 +391,16 @@ export default function OfflineFeaturePage() {
           <div className="bg-gradient-to-r from-teal-600 to-blue-700 rounded-[3rem] p-16 md:p-24 text-center relative overflow-hidden shadow-2xl">
             <div className="relative z-10 max-w-3xl mx-auto space-y-8">
               <h2 className="text-4xl md:text-6xl font-bold text-white">Upgrade to India’s Fastest Offline-Ready Clinical Platform.</h2>
-              <p className="text-teal-50 text-xl leading-relaxed">Join 500+ clinics scaling their practice with ARmedico’s Hybrid-Core, even without internet.</p>
+              <p className="text-teal-50 text-xl leading-relaxed">Join 500+ clinics already managing patients, prescriptions, and billing seamlessly with ARmedico anytime, anywhere.</p>
               <div className="flex flex-col sm:flex-row justify-center gap-6">
-                <Link href="/signup" className="px-12 py-5 bg-white text-teal-700 font-extrabold rounded-2xl text-xl hover:bg-teal-50 shadow-xl transition-all hover:scale-105">
+                <Link href="https://dashboard.armedico.com/signup" className="px-12 py-5 bg-white text-teal-700 font-extrabold rounded-2xl text-xl hover:bg-teal-50 shadow-xl transition-all hover:scale-105">
                   Get Started for Free
                 </Link>
+                {/*
                 <Link href="/contact" className="px-12 py-5 bg-teal-800/40 text-white border border-teal-300/30 font-extrabold rounded-2xl text-xl hover:bg-teal-800/60 backdrop-blur-md transition-all">
                   Request Private Demo
                 </Link>
+                */}
               </div>
             </div>
           </div>

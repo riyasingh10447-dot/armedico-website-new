@@ -58,15 +58,14 @@ export default function AnalyticsReportsPage() {
             <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
               Healthcare Analytics <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-300">
-                That Drives Action
+                That Drives Decisions
               </span>
             </h1>
 
             <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-              Track outcomes, optimize resources, and export compliance-ready reports—fast, secure, and
-              built for hospitals & clinics.
+             Track outcomes, optimize operations, and generate compliance ready reports with speed, security, and precision for hospitals and clinics.
             </p>
-
+{/*
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <button className="px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-all shadow-lg shadow-teal-500/30 flex items-center gap-2 group">
                 Explore Analytics Dashboard
@@ -78,14 +77,14 @@ export default function AnalyticsReportsPage() {
                 View Sample Hospital Report
               </button>
             </div>
-
+*/}
             {/* Trust Chips */}
             <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-gray-200">
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
                 Secure & Encrypted
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                Role-based Access
+                Role-based Access Control
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
                 Export PDF/CSV
@@ -109,10 +108,10 @@ export default function AnalyticsReportsPage() {
             className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
           >
             {[
-              { label: "Prescriptions / Records Processed", value: "10M+", icon: <Database className="w-5 h-5" /> },
-              { label: "Average Report Export Time", value: "< 2 sec", icon: <Timer className="w-5 h-5" /> },
-              { label: "Stakeholder-ready Reports", value: "100+", icon: <FileDown className="w-5 h-5" /> },
-              { label: "Teams & Facilities Supported", value: "500+", icon: <Users className="w-5 h-5" /> },
+              { label: "Clinical Records Processed", value: "10M+", icon: <Database className="w-5 h-5" /> },
+              { label: "Average Report Generation Time", value: "< 2 sec", icon: <Timer className="w-5 h-5" /> },
+              { label: "Ready to Use Report Templates", value: "100+", icon: <FileDown className="w-5 h-5" /> },
+              { label: "Healthcare Teams Using ARmedico", value: "500+", icon: <Users className="w-5 h-5" /> },
             ].map((stat, idx) => (
               <motion.div
                 key={idx}
@@ -130,9 +129,7 @@ export default function AnalyticsReportsPage() {
             ))}
           </motion.div>
 
-          <p className="mt-6 text-center text-xs text-gray-400">
-            *Metrics may vary by configuration, usage, and data sources.
-          </p>
+          
         </div>
       </section>
 
@@ -150,8 +147,7 @@ export default function AnalyticsReportsPage() {
             </h2>
 
             <p className="text-gray-600 text-lg mb-6 leading-relaxed">
-              Dashboards consolidate information from clinical workflows and administrative systems. Spot
-              trends instantly, reduce bottlenecks, and make decisions faster.
+            Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
             </p>
 
             <ul className="space-y-4 mb-8">
@@ -165,15 +161,13 @@ export default function AnalyticsReportsPage() {
               <li className="flex items-start gap-3 text-gray-700">
                 <Activity className="w-6 h-6 text-teal-500 flex-shrink-0" />
                 <span>
-                  <strong className="text-gray-900">Real-time Monitoring:</strong> Track OPD flow, waiting
-                  time, and daily load with clear visuals.
+                  <strong className="text-gray-900">Real-time Monitoring:</strong> Track OPD flow, patient wait times, and daily workload with live dashboards.
                 </span>
               </li>
               <li className="flex items-start gap-3 text-gray-700">
                 <ShieldCheck className="w-6 h-6 text-teal-500 flex-shrink-0" />
                 <span>
-                  <strong className="text-gray-900">Privacy & Security:</strong> Encryption, access control,
-                  and audit-friendly report sharing.
+                  <strong className="text-gray-900">Privacy & Security:</strong> Built with encryption, role-based access, and audit-ready reporting for complete data protection.
                 </span>
               </li>
             </ul>
@@ -181,7 +175,7 @@ export default function AnalyticsReportsPage() {
             {/* Small use-cases line */}
             <div className="inline-flex items-center gap-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-full px-4 py-2">
               <span className="font-semibold text-gray-900">Best for:</span>
-              OPD, IPD, Billing, Management Reviews
+           OPD, IPD, billing management, and operational decision making.
             </div>
           </motion.div>
 
@@ -223,10 +217,10 @@ export default function AnalyticsReportsPage() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Comprehensive Reporting Tools</h2>
             <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-              Generate reports for clinicians, admins, and managers—clear, printable, and shareable.
+              Generate actionable, real time reports for doctors, administrators, and management that are clear, structured, and ready to share or export instantly.
             </p>
 
-            {/* small audience chips */}
+            {/* small audience chips 
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
               <span className="px-3 py-1 rounded-full bg-white/70 border border-gray-200 text-gray-700">
                 Doctors
@@ -238,6 +232,7 @@ export default function AnalyticsReportsPage() {
                 Operations Team
               </span>
             </div>
+            */}
           </div>
 
           <motion.div
@@ -255,26 +250,24 @@ export default function AnalyticsReportsPage() {
               <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-2 transition-transform">
                 <FileText className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Clinical Outcomes</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Clinical Insights</h3>
 
               <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                  Recovery timeline & follow-ups
+                 Track recovery timelines and follow up trends
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                  Repeat visit & adherence patterns
+                  Identify repeat visits and adherence patterns
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                  Treatment success indicators
+                  Measure treatment effectiveness with real data
                 </li>
               </ul>
 
-              <button className="text-sm font-semibold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1">
-                View sample <ChevronRight className="w-4 h-4" />
-              </button>
+              
             </motion.div>
 
             {/* Feature 2 */}
@@ -285,26 +278,24 @@ export default function AnalyticsReportsPage() {
               <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-2 transition-transform">
                 <PieChart className="w-8 h-8 text-emerald-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Resource Allocation</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Operational Efficiency</h3>
 
               <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  OPD/IPD load & peak hours
+                  Monitor OPD and IPD load with peak hour insights
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  Staff workload distribution
+                  Balance staff workload and improve efficiency
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  Equipment & room utilization
+                  Optimize equipment and room utilization
                 </li>
               </ul>
 
-              <button className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
-                View sample <ChevronRight className="w-4 h-4" />
-              </button>
+              
             </motion.div>
 
             {/* Feature 3 */}
@@ -320,25 +311,24 @@ export default function AnalyticsReportsPage() {
               <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                  Billing cycle & collections
+                 Track billing cycles and payment collections
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                  Revenue trends & summary
+                  Analyze revenue trends with clear breakdowns
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                  Operational cost snapshot
+                  Monitor operational costs and profitability
                 </li>
               </ul>
 
-              <button className="text-sm font-semibold text-purple-700 hover:text-purple-800 inline-flex items-center gap-1">
-                View sample <ChevronRight className="w-4 h-4" />
-              </button>
+              
             </motion.div>
           </motion.div>
 
           {/* ================= HOW IT WORKS (New) ================= */}
+          {/*
           <div className="mt-16">
             <div className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 md:p-10">
               <div className="text-center mb-10">
@@ -395,6 +385,7 @@ export default function AnalyticsReportsPage() {
               </motion.div>
             </div>
           </div>
+          */}
         </div>
       </section>
 
@@ -417,19 +408,23 @@ export default function AnalyticsReportsPage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Stop Guessing, Start Measuring
+              Stop Guessing. Start Making Data Driven Decisions.
             </h2>
 
             <p className="text-xl text-gray-400 mb-10">
-              Bring AR Medico analytics into your workflow and make decisions backed by real insights.
+             Bring AR Medico analytics into your daily workflow and make faster, smarter decisions backed by real data and insights.
             </p>
 
-            <div className="flex flex-col items-center gap-3">
-              <button className="px-10 py-4 bg-teal-500 hover:bg-teal-400 text-gray-900 rounded-full font-bold text-lg transition-colors shadow-xl shadow-teal-500/20">
-                Book a Free Demo
-              </button>
-              <p className="text-sm text-gray-400">No spam. Quick 15-minute walkthrough.</p>
-            </div>
+           <a href="/medico.mp4">
+  <div className="flex flex-col items-center gap-3">
+    <button className="px-10 py-4 bg-teal-500 hover:bg-teal-400 text-gray-900 rounded-full font-bold text-lg transition-colors shadow-xl shadow-teal-500/20">
+      See AR Medico in Action
+    </button>
+    <p className="text-sm text-gray-400">
+      No spam. Quick 10-minute walkthrough.
+    </p>
+  </div>
+</a>
           </motion.div>
         </div>
       </section>
