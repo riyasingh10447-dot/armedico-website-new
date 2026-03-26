@@ -12,22 +12,22 @@ import {
 
 // --- Animation Variants ---
 const fadeInUpScroll: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
 };
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
 };
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-slate-50 font-sans text-slate-800 overflow-x-hidden">
+    <main className="min-h-screen font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
       
       {/* ==================== HERO SECTION ==================== */}
-      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 w-full h-full">
+      <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0 w-full h-full">
           <Image 
             src="/herobg.jpg" 
             alt="AR Medico Software Dashboard" 
@@ -35,22 +35,22 @@ export default function ServicesPage() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-slate-900/80 bg-gradient-to-b from-slate-900/50 to-slate-900/95" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/40" />
         </div>
         
-        <div className="container mx-auto px-6 relative z-10 text-center mt-10">
+        <div className="container mx-auto px-6 relative z-10 text-center text-white mt-10">
           <motion.div 
             initial="hidden" animate="visible" variants={staggerContainer}
-            className="max-w-4xl mx-auto"
+            className="max-w-4xl mx-auto space-y-6"
           >
-            <motion.span variants={fadeInUpScroll} className="inline-block py-1 px-4 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-sm font-bold tracking-widest mb-6">
+            <motion.span variants={fadeInUpScroll} className="inline-block py-1 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-teal-300 text-xs font-bold uppercase tracking-widest">
               ALL IN ONE HEALTHCARE PLATFORM
             </motion.span>
-            <motion.h1 variants={fadeInUpScroll} className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <motion.h1 variants={fadeInUpScroll} className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
              The Complete Digital <br />
               <span className="text-teal-400">Operating System</span> for Modern Healthcare
             </motion.h1>
-            <motion.p variants={fadeInUpScroll} className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            <motion.p variants={fadeInUpScroll} className="text-base md:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
               From hospitals to clinics, AR Medico unifies patient management, prescriptions, billing, and analytics in one platform.
             </motion.p>
           </motion.div>
@@ -58,27 +58,27 @@ export default function ServicesPage() {
       </section>
 
       {/* ==================== FEATURE PILLAR 1: THE PRESCRIPTION ENGINE ==================== */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-12 md:py-20 bg-slate-50 overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+          <div className="flex flex-col md:flex-row items-center gap-10">
             
             {/* Text Side */}
             <motion.div 
-               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll}
-               className="lg:w-1/2 space-y-8 order-2 lg:order-1"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full space-y-4 order-2 md:order-1"
             >
-              <div className="w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center shadow-sm">
-                <FileText size={30} />
+              <div className="w-14 h-14 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center shadow-sm mb-4">
+                <FileText size={28} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
                 Advanced Prescription Builder
               </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
+              <p className="text-slate-600 text-base leading-relaxed">
                 Create fast, accurate digital prescriptions with complete patient context, designed for modern clinical workflows.
               </p>
               
               <div className="space-y-6 pt-4">
-                <div className="bg-teal-50 p-6 rounded-2xl border border-teal-100">
+                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-md">
                     <h4 className="font-bold text-teal-800 mb-3 flex items-center gap-2"><Layout size={18}/> 3 Custom Layouts</h4>
                     <ul className="space-y-2">
                         <FeaturePoint text="Blank Canvas: Build prescriptions your way from scratch." />
@@ -86,24 +86,26 @@ export default function ServicesPage() {
                         <FeaturePoint text="Custom Branding: Automatically apply your header, footer, and identity." />
                     </ul>
                 </div>
-                <FeaturePoint text="Instant Preview with Print-ready Output" />
-                <FeaturePoint text="Auto-fill Patient Details from Registered Records" />
+                <div className="space-y-3">
+                  <FeaturePoint text="Instant Preview with Print-ready Output" />
+                  <FeaturePoint text="Auto-fill Patient Details from Registered Records" />
+                </div>
               </div>
             </motion.div>
 
             {/* Image Side */}
             <motion.div 
-               initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-               className="lg:w-1/2 order-1 lg:order-2 relative"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full order-1 md:order-2"
             >
-               <div className="relative h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-50 group">
+               <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white group">
                   <Image 
                     src="/Prescription Interface.jpeg" 
                     alt="Prescription Interface" 
                     fill 
-                    className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                    className="object-cover transition-transform duration-700 hover:scale-105" 
                   />
-                  <div className="absolute inset-0 bg-teal-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-teal-900/20"></div>
                </div>
             </motion.div>
           </div>
@@ -111,43 +113,43 @@ export default function ServicesPage() {
       </section>
 
       {/* ==================== FEATURE PILLAR 2: ADMINISTRATION & ROLES ==================== */}
-      <section className="py-24 bg-slate-50 overflow-hidden border-y border-slate-200">
+      <section className="py-12 md:py-20 bg-white overflow-hidden border-y border-slate-100">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+          <div className="flex flex-col md:flex-row items-center gap-10">
             
             {/* Image Side */}
             <motion.div 
-               initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-               className="lg:w-1/2 relative"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full"
             >
-               <div className="relative h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
+               <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-slate-50 group">
                   <Image 
                     src="/Admin Dashboard.jpeg" 
                     alt="Admin Dashboard" 
                     fill 
-                    className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                    className="object-cover transition-transform duration-700 hover:scale-105" 
                   />
-                  <div className="absolute inset-0 bg-blue-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="absolute inset-0 bg-blue-900/10 opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
                </div>
             </motion.div>
 
              {/* Text Side Right */}
             <motion.div 
-               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll}
-               className="lg:w-1/2 space-y-8"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full space-y-4"
             >
-              <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center shadow-sm">
-                <Building2 size={30} />
+              <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shadow-sm mb-4">
+                <Building2 size={28} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
                 Hospital & Clinic Administration
               </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
+              <p className="text-slate-600 text-base leading-relaxed">
                 Manage your entire healthcare organization with structured roles, centralized control, and seamless coordination across teams.
               </p>
               
-              <div className="grid md:grid-cols-2 gap-6 pt-4">
-                  <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+              <div className="grid sm:grid-cols-2 gap-4 pt-4">
+                  <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Stethoscope size={18} className="text-blue-500"/> For Hospitals</h4>
                       <ul className="space-y-2 text-sm">
                           <FeaturePoint text="Manage departments and staff" />
@@ -155,7 +157,7 @@ export default function ServicesPage() {
                           <FeaturePoint text="Assign receptionists per department" />
                       </ul>
                   </div>
-                  <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                  <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Activity size={18} className="text-teal-500"/> For Clinics</h4>
                       <ul className="space-y-2 text-sm">
                           <FeaturePoint text="Manage clinic profile and details" />
@@ -171,25 +173,25 @@ export default function ServicesPage() {
       </section>
 
       {/* ==================== FEATURE PILLAR 3: PATIENT CARE & RECORDS ==================== */}
-      <section className="py-24 bg-white overflow-hidden">
+      <section className="py-12 md:py-20 bg-slate-50 overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
+          <div className="flex flex-col md:flex-row items-center gap-10">
             
             {/* Text Side */}
             <motion.div 
-               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll}
-               className="lg:w-1/2 space-y-8 order-2 lg:order-1"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full space-y-4 order-2 md:order-1"
             >
-              <div className="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center shadow-sm">
-                <UserPlus size={30} />
+              <div className="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center shadow-sm mb-4">
+                <UserPlus size={28} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
                 Patient Records & Appointments
               </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
+              <p className="text-slate-600 text-base leading-relaxed">
                 Manage patient journeys from registration to follow up with complete visibility and role based access for your team.
               </p>
-              <ul className="space-y-4 pt-4">
+              <ul className="space-y-3 pt-4">
                 <FeaturePoint text="Add and manage patient records with ease" />
                 <FeaturePoint text="Track daily appointments in a smart dashboard" />
                 <FeaturePoint text="Enable receptionists to handle bookings and queues" />
@@ -199,53 +201,26 @@ export default function ServicesPage() {
 
             {/* Image Side */}
             <motion.div 
-               initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-               className="lg:w-1/2 order-1 lg:order-2 relative h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-50 group"
+               initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={fadeInUpScroll}
+               className="md:w-1/2 w-full order-1 md:order-2"
             >
-               <Image 
-                  src="/Patient Care.jpeg" 
-                  alt="Patient Care" 
-                  fill 
-                  className="object-cover transition-transform duration-700 group-hover:scale-105" 
-               />
-               <div className="absolute inset-0 bg-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+               <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white group">
+                  <Image 
+                    src="/Patient Care.jpeg" 
+                    alt="Patient Care" 
+                    fill 
+                    className="object-cover transition-transform duration-700 hover:scale-105" 
+                  />
+                  <div className="absolute inset-0 bg-purple-900/10 opacity-0 hover:opacity-100 transition-opacity duration-500"></div>
+               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-       {/* ==================== BASIC TOOLS GRID ==================== */}
-       <section className="py-24 bg-slate-50 border-t border-slate-200">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Essentials</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-4">Business & Patient Insights</h2>
-          </div>
-
-          <motion.div 
-            variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-8 lg:gap-12"
-          >
-            <SmallFeatureCard 
-                icon={<CreditCard />} 
-                title="Billing & Subscription" 
-                desc="Track plans, billing status, and payments with full transparency." 
-            />
-            <SmallFeatureCard 
-                icon={<BarChart3 />} 
-                title="Patient Reports" 
-                desc="Access detailed insights on patient history, trends, and outcomes." 
-            />
-            <SmallFeatureCard 
-                icon={<Users />} 
-                title="Patient Portal" 
-                desc="Patients get their own dashboard to manage profiles, view history, and order medicines online." 
-            />
-          </motion.div>
-        </div>
-       </section>
-
-       {/* ==================== NEW SECTION: INNOVATION & ECOSYSTEM ==================== */}
+      
+    
+        {/* ==================== NEW SECTION: INNOVATION & ECOSYSTEM ==================== */}
        <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
         {/* Decorative background elements */}
         <div className="absolute top-0 left-0 w-full h-full bg-[url('/grid-pattern.png')] opacity-5"></div>
@@ -332,27 +307,65 @@ export default function ServicesPage() {
         </div>
        </section>
 
+ <section className="py-12 md:py-20 bg-white relative overflow-hidden border-t border-slate-100">
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div 
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll}
+            className="text-center max-w-2xl mx-auto mb-10"
+          >
+            <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-50 px-3 py-1 rounded-full">Essentials</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3">Business & Patient Insights</h2>
+          </motion.div>
+
+          <motion.div 
+            variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }}
+            className="grid md:grid-cols-3 gap-6"
+          >
+            <SmallFeatureCard 
+                icon={<CreditCard size={28} />} 
+                title="Billing & Subscription" 
+                desc="Track plans, billing status, and payments with full transparency." 
+                color="teal"
+            />
+            <SmallFeatureCard 
+                icon={<BarChart3 size={28} />} 
+                title="Patient Reports" 
+                desc="Access detailed insights on patient history, trends, and outcomes." 
+                color="blue"
+            />
+            <SmallFeatureCard 
+                icon={<Users size={28} />} 
+                title="Patient Portal" 
+                desc="Patients get their own dashboard to manage profiles, view history, and order medicines online." 
+                color="purple"
+            />
+          </motion.div>
+        </div>
+       </section>
+
       {/* ==================== CTA SECTION ==================== */}
-      <section className="py-24 bg-slate-900 relative overflow-hidden border-t border-slate-800">
-         <div className="absolute inset-0 bg-teal-600/10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-teal-900/50 to-slate-900" />
+      <section className="py-20 relative overflow-hidden border-t border-slate-200">
+        <div className="absolute inset-0 z-0">
+          <Image src="/herobg.jpg" alt="CTA" fill className="object-cover opacity-20" />
+          <div className="absolute inset-0 bg-slate-900/90" />
+        </div>
          
          <div className="container mx-auto px-6 relative z-10 text-center text-white">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll} className="max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 Ready to Modernize Your Practice?
               </h2>
-              <p className="text-xl text-teal-100 mb-8">
+              <p className="text-lg text-slate-300 mb-8">
                 Start managing patients, prescriptions, and operations in one powerful platform with no setup hassle.
               </p>
               
-              
              <div className="flex justify-center">
-  <a href="https://dashboard.armedico.com/signup">
-    <button className="px-10 py-5 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full text-lg shadow-lg hover:shadow-teal-500/50 transition-all flex items-center gap-3 hover:scale-105 active:scale-95">
-      Create Free Account <ArrowRight size={22} />
-    </button>
-  </a>
-</div>
+                <a href="https://dashboard.armedico.com/signup">
+                  <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 transition-all shadow-lg active:scale-95">
+                    Create Free Account <ArrowRight size={20} />
+                  </button>
+                </a>
+              </div>
             </motion.div>
          </div>
       </section>
@@ -364,21 +377,30 @@ export default function ServicesPage() {
 // --- Helper Components ---
 function FeaturePoint({ text }: { text: string }) {
   return (
-    <li className="flex items-start gap-3 text-slate-700 font-medium">
-      <CheckCircle2 className="text-teal-500 flex-shrink-0 mt-1" size={20} />
+    <li className="flex items-start gap-2 text-slate-600 text-sm">
+      <CheckCircle2 className="text-teal-500 flex-shrink-0 mt-0.5" size={16} />
       {text}
     </li>
   )
 }
 
-function SmallFeatureCard({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
+function SmallFeatureCard({ icon, title, desc, color }: any) {
+  const colors: any = {
+    teal: `text-teal-600 bg-teal-50 group-hover:bg-teal-500 group-hover:text-white`,
+    blue: `text-blue-600 bg-blue-50 group-hover:bg-blue-500 group-hover:text-white`,
+    purple: `text-purple-600 bg-purple-50 group-hover:bg-purple-500 group-hover:text-white`
+  };
+
   return (
-    <motion.div variants={fadeInUpScroll} className="bg-white p-8 rounded-3xl border border-slate-100 hover:shadow-xl transition-all hover:-translate-y-2 group">
-      <div className="w-14 h-14 bg-slate-50 text-slate-600 rounded-2xl flex items-center justify-center shadow-sm mb-6 group-hover:text-teal-600 group-hover:bg-teal-50 transition-all">
+    <motion.div 
+      variants={fadeInUpScroll} 
+      className="p-6 bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl transition-all group active:scale-[0.98]"
+    >
+      <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${colors[color] || colors.teal}`}>
         {icon}
       </div>
-      <h3 className="text-xl font-bold text-slate-900 mb-3">{title}</h3>
-      <p className="text-slate-600 leading-relaxed text-sm">{desc}</p>
+      <h3 className="text-xl font-bold mb-2 text-slate-900">{title}</h3>
+      <p className="text-slate-600 text-sm leading-relaxed">{desc}</p>
     </motion.div>
   )
 }
@@ -395,12 +417,3 @@ function DarkFeatureCard({ icon, title, desc }: { icon: React.ReactNode, title: 
     </motion.div>
   )
 }
-{/*
-import { redirect } from 'next/navigation';
-
-export default function ServicesPage() {
-  // Ye user ko automatically healthcare page par bhej dega
-  redirect('/services/healthcare-provider');
-}
-
-*/}
