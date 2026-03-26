@@ -129,7 +129,8 @@ export default function OfflineFeaturePage() {
 
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link href="https://dashboard.armedico.com/signup">
-                  <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
+                  {/* MOBILE RESPONSIVE BUTTON SIZE APPLIED HERE */}
+                  <button className="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
                     Deploy Offline Mode <ArrowRight size={18} />
                   </button>
                 </Link>
@@ -148,13 +149,13 @@ export default function OfflineFeaturePage() {
                     priority
                   />
                   {/* Floating Notification */}
-                  <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 bg-white p-3 rounded-xl shadow-xl flex gap-3 items-center border border-slate-100 animate-slide-in-left">
+                  <div className="absolute bottom-6 left-6 bg-white p-3 rounded-xl shadow-xl flex gap-3 items-center border border-slate-100 animate-slide-in-left">
                       <div className="p-2 bg-green-100 rounded-full text-green-600 shrink-0">
                           <RefreshCw className="w-4 h-4" />
                       </div>
                       <div>
                           <p className="text-[10px] uppercase tracking-wider font-bold text-slate-500">Sync Status</p>
-                          <p className="text-xs md:text-sm font-extrabold text-slate-900">Stored Locally</p>
+                          <p className="text-sm font-extrabold text-slate-900">Stored Locally</p>
                       </div>
                   </div>
                 </div>
@@ -170,7 +171,7 @@ export default function OfflineFeaturePage() {
         <div className="container mx-auto px-6">
           <motion.div 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:divide-x divide-teal-700/50"
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-teal-700/50"
           >
             {[
               { stat: "Instant", desc: "Response Time" },
@@ -297,7 +298,7 @@ export default function OfflineFeaturePage() {
                     </h4>
                     <ul className="space-y-6">
                       {problemSolution.oldWay.map((item, i) => (
-                        <li key={i} className="flex items-start gap-4 text-slate-700 font-medium">
+                        <li key={i} className="flex items-start gap-4 text-slate-600 font-medium">
                           <span className="text-red-500 text-xl font-bold mt-[-2px]">×</span> {item}
                         </li>
                       ))}
@@ -307,15 +308,13 @@ export default function OfflineFeaturePage() {
                 {/* ARmedico Edge-Core */}
                 <motion.div variants={fadeInRight} className="bg-gradient-to-br from-[#023b35] to-[#041d24] p-8 md:p-10 rounded-[2rem] shadow-xl relative overflow-hidden h-full text-white">
                     <h4 className="text-xl md:text-2xl font-bold text-teal-400 mb-8 flex items-center gap-3">
-                        <CheckCircle2 className="w-8 h-8 text-teal-400"/> ARmedico Edge-Core
+                        <span className="p-2 bg-teal-500 text-white rounded-lg shadow-sm"><CheckCircle2 className="w-6 h-6"/></span>
+                        ARmedico Edge-Core
                     </h4>
                     <ul className="space-y-6">
                         {problemSolution.newWay.map((item, i) => (
-                          <li key={i} className="flex items-start gap-4 text-white font-medium">
-                            <div className="p-1 rounded-full border border-teal-400 mt-0.5 shrink-0">
-                                <CheckCircle2 className="w-4 h-4 text-teal-400" /> 
-                            </div>
-                            {item}
+                          <li key={i} className="flex items-start gap-4 text-teal-800 font-medium">
+                            <CheckCircle2 className="w-5 h-5 text-teal-600 mt-0.5 flex-shrink-0" /> {item}
                           </li>
                         ))}
                     </ul>
@@ -366,8 +365,8 @@ export default function OfflineFeaturePage() {
           
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="https://dashboard.armedico.com/signup">
-              <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 transition-all shadow-lg">
-                Get Started for Free <ArrowRight size={20} />
+              <button className="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 transition-all shadow-lg">
+                Get Started for Free <ArrowRight size={20} className="w-4 h-4 md:w-5 md:h-5" />
               </button>
             </Link>
           </div>
