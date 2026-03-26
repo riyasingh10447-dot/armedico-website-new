@@ -1,433 +1,360 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import {
-  BarChart3,
-  TrendingUp,
-  PieChart,
-  FileText,
-  Activity,
-  ShieldCheck,
-  Download,
-  ChevronRight,
-  Users,
-  Timer,
-  Database,
-  FileDown,
+ BarChart3,
+ TrendingUp,
+ PieChart,
+ FileText,
+ Activity,
+ ShieldCheck,
+ Users,
+ Timer,
+ Database,
+ FileDown,
+ ArrowRight
 } from "lucide-react";
 
+// Applied exact Animation Variants from the source theme
+const fadeInLeft: Variants = {
+ hidden: { opacity: 0, x: -40 },
+ visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const fadeInRight: Variants = {
+ hidden: { opacity: 0, x: 40 },
+ visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const fadeInUpScroll: Variants = {
+ hidden: { opacity: 0, y: 30 },
+ visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+};
+
+const staggerContainer: Variants = {
+ hidden: { opacity: 0 },
+ visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+};
+
 export default function AnalyticsReportsPage() {
-  // ✅ Animation Variants (TS-safe)
-  const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  };
+ return (
+ <main className="min-h-screen font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
+ 
+ {/* ================= HERO SECTION ================= */}
+ <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+ <div className="absolute inset-0 z-0">
+ <Image
+ src="/herobg.jpg"
+ alt="Medical Analytics Background"
+ fill
+ className="object-cover"
+ priority
+ />
+ <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/40" />
+ </div>
 
-  const staggerContainer: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.16 } },
-  };
+ <div className="container relative z-10 mx-auto px-6 text-center mt-16">
+ <motion.div
+ initial="hidden"
+ animate="visible"
+ variants={fadeInUpScroll}
+ className="max-w-4xl mx-auto flex flex-col items-center"
+ >
+ <span className="inline-block py-1 px-4 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold mb-6 tracking-widest uppercase flex items-center gap-2">
+  Analytics & Reports
+ </span>
 
-  return (
-    <div className="min-h-screen bg-gray-100 text-gray-800 font-sans selection:bg-teal-500 selection:text-white">
-      {/* ================= HERO SECTION ================= */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay (image change later) */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/herobg.jpg"
-            alt="Medical Analytics Background"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gray-900/80 backdrop-blur-sm" />
-          {/* subtle gradient for premium depth */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
-        </div>
+ <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-white mb-6">
+ Healthcare Analytics <br className="hidden md:block" />
+ <span className="text-teal-400">
+  That Drives Decisions
+ </span>
+ </h1>
 
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9 }}
-          >
-            <span className="inline-block py-1 px-3 rounded-full bg-teal-500/15 text-teal-200 border border-teal-500/25 text-sm font-semibold mb-6 tracking-wider uppercase">
-              Analytics & Reports
-            </span>
+ <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto mb-10 border-l-4 border-teal-500 pl-4 text-left md:text-center md:border-l-0 md:border-t-4 md:pt-4">
+ Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
+ </p>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
-              Healthcare Analytics <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-300">
-                That Drives Decisions
-              </span>
-            </h1>
+ {/* Trust Chips - Themed to match */}
+ <div className="flex flex-wrap justify-center gap-3 text-[10px] md:text-xs font-bold uppercase tracking-wider text-teal-200 mt-4">
+ <span className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+  Secure & Encrypted
+ </span>
+ <span className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+  Role-based Access Control
+ </span>
+ <span className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+  Export PDF/CSV
+ </span>
+ <span className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+  Offline-ready Sync
+ </span>
+ </div>
+ </motion.div>
+ </div>
+ </section>
 
-            <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-             Track outcomes, optimize operations, and generate compliance ready reports with speed, security, and precision for hospitals and clinics.
-            </p>
-{/*
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button className="px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold transition-all shadow-lg shadow-teal-500/30 flex items-center gap-2 group">
-                Explore Analytics Dashboard
-                <BarChart3 className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              </button>
-
-              <button className="px-8 py-4 bg-transparent border-2 border-gray-300/70 hover:border-white text-white rounded-full font-semibold transition-all flex items-center gap-2">
-                <Download className="w-5 h-5" />
-                View Sample Hospital Report
-              </button>
-            </div>
-*/}
-            {/* Trust Chips */}
-            <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-gray-200">
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                Secure & Encrypted
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                Role-based Access Control
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                Export PDF/CSV
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                Offline-ready Sync
-              </span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ================= QUICK STATS SECTION ================= */}
-      <section className="py-12 bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
-          >
-            {[
-              { label: "Clinical Records Processed", value: "10M+", icon: <Database className="w-5 h-5" /> },
-              { label: "Average Report Generation Time", value: "< 2 sec", icon: <Timer className="w-5 h-5" /> },
-              { label: "Ready to Use Report Templates", value: "100+", icon: <FileDown className="w-5 h-5" /> },
-              { label: "Healthcare Teams Using ARmedico", value: "500+", icon: <Users className="w-5 h-5" /> },
-            ].map((stat, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeInUp}
-                className="p-4 rounded-2xl hover:bg-gray-50 transition-colors"
-              >
-                <div className="flex items-center justify-center gap-2 mb-2 text-teal-600">
-                  {stat.icon}
-                  <h4 className="text-4xl font-extrabold">{stat.value}</h4>
-                </div>
-                <p className="text-gray-500 font-medium uppercase tracking-wide text-xs md:text-sm">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          
-        </div>
-      </section>
-
-      {/* ================= DASHBOARD PREVIEW SECTION ================= */}
-      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={fadeInUp}
-          >
-            <h2 className="text-4xl font-bold mb-6 text-gray-900">
-              A Complete View of Your Healthcare Operations
-            </h2>
-
-            <p className="text-gray-600 text-lg mb-6 leading-relaxed">
-            Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
-            </p>
-
-            <ul className="space-y-4 mb-8">
-              <li className="flex items-start gap-3 text-gray-700">
-                <TrendingUp className="w-6 h-6 text-teal-500 flex-shrink-0" />
-                <span>
-                  <strong className="text-gray-900">Predictive Insights:</strong> Identify patterns like
-                  repeat visits, high-risk cases, and follow-up needs.
-                </span>
-              </li>
-              <li className="flex items-start gap-3 text-gray-700">
-                <Activity className="w-6 h-6 text-teal-500 flex-shrink-0" />
-                <span>
-                  <strong className="text-gray-900">Real-time Monitoring:</strong> Track OPD flow, patient wait times, and daily workload with live dashboards.
-                </span>
-              </li>
-              <li className="flex items-start gap-3 text-gray-700">
-                <ShieldCheck className="w-6 h-6 text-teal-500 flex-shrink-0" />
-                <span>
-                  <strong className="text-gray-900">Privacy & Security:</strong> Built with encryption, role-based access, and audit-ready reporting for complete data protection.
-                </span>
-              </li>
-            </ul>
-
-            {/* Small use-cases line */}
-            <div className="inline-flex items-center gap-2 text-sm text-gray-600 bg-white border border-gray-200 rounded-full px-4 py-2">
-              <span className="font-semibold text-gray-900">Best for:</span>
-           OPD, IPD, billing management, and operational decision making.
-            </div>
-          </motion.div>
-
-          {/* Dashboard Preview (image change later) */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-800 bg-gray-800 group"
-          >
-            {/* Top bar */}
-            <div className="w-full h-8 bg-gray-900 flex items-center px-4 gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
-              <div className="ml-3 text-xs text-gray-400">Analytics Preview</div>
-            </div>
-
-            <img
-              src="/herobg.jpg"
-              alt="Analytics Dashboard Preview"
-              className="w-full h-[420px] object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
-            />
-
-            {/* Bottom label */}
-            <div className="absolute bottom-4 right-4 bg-gray-900/80 backdrop-blur px-4 py-2 rounded-lg border border-gray-700">
-              <p className="text-teal-300 font-semibold text-sm flex items-center gap-2">
-                <BarChart3 className="w-4 h-4" /> Dashboard Snapshot
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ================= REPORTING FEATURES GRID ================= */}
-      <section className="py-24 bg-gray-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Comprehensive Reporting Tools</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-              Generate actionable, real time reports for doctors, administrators, and management that are clear, structured, and ready to share or export instantly.
-            </p>
-
-            {/* small audience chips 
-            <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-              <span className="px-3 py-1 rounded-full bg-white/70 border border-gray-200 text-gray-700">
-                Doctors
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/70 border border-gray-200 text-gray-700">
-                Hospital Admin
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/70 border border-gray-200 text-gray-700">
-                Operations Team
-              </span>
-            </div>
-            */}
-          </div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            {/* Feature 1 */}
-            <motion.div
-              variants={fadeInUp}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 group"
-            >
-              <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-2 transition-transform">
-                <FileText className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Clinical Insights</h3>
-
-              <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                 Track recovery timelines and follow up trends
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                  Identify repeat visits and adherence patterns
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-blue-600/70" />
-                  Measure treatment effectiveness with real data
-                </li>
-              </ul>
-
-              
-            </motion.div>
-
-            {/* Feature 2 */}
-            <motion.div
-              variants={fadeInUp}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 group"
-            >
-              <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-2 transition-transform">
-                <PieChart className="w-8 h-8 text-emerald-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Operational Efficiency</h3>
-
-              <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  Monitor OPD and IPD load with peak hour insights
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  Balance staff workload and improve efficiency
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-600/70" />
-                  Optimize equipment and room utilization
-                </li>
-              </ul>
-
-              
-            </motion.div>
-
-            {/* Feature 3 */}
-            <motion.div
-              variants={fadeInUp}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 group"
-            >
-              <div className="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-2 transition-transform">
-                <BarChart3 className="w-8 h-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Financial Analytics</h3>
-
-              <ul className="text-gray-600 leading-relaxed space-y-2 mb-6">
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                 Track billing cycles and payment collections
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                  Analyze revenue trends with clear breakdowns
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-purple-600/70" />
-                  Monitor operational costs and profitability
-                </li>
-              </ul>
-
-              
-            </motion.div>
-          </motion.div>
-
-          {/* ================= HOW IT WORKS (New) ================= */}
-          {/*
-          <div className="mt-16">
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-lg p-8 md:p-10">
-              <div className="text-center mb-10">
-                <h3 className="text-3xl font-bold text-gray-900">How Reports Work</h3>
-                <p className="text-gray-600 mt-2">
-                  Simple workflow—from data capture to export-ready reports.
-                </p>
-              </div>
-
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                className="grid grid-cols-1 md:grid-cols-4 gap-6"
-              >
-                {[
-                  {
-                    title: "Collect Data",
-                    desc: "Appointments, prescriptions, billing & operations.",
-                    icon: <Database className="w-6 h-6 text-teal-600" />,
-                  },
-                  {
-                    title: "Organize",
-                    desc: "Clean dashboards with filters & role views.",
-                    icon: <BarChart3 className="w-6 h-6 text-teal-600" />,
-                  },
-                  {
-                    title: "Generate",
-                    desc: "Smart summaries for doctors & administrators.",
-                    icon: <FileText className="w-6 h-6 text-teal-600" />,
-                  },
-                  {
-                    title: "Export & Share",
-                    desc: "PDF/CSV exports with controlled access.",
-                    icon: <Download className="w-6 h-6 text-teal-600" />,
-                  },
-                ].map((step, idx) => (
-                  <motion.div
-                    key={idx}
-                    variants={fadeInUp}
-                    className="rounded-2xl border border-gray-200 bg-gray-50 p-6 hover:bg-white transition-colors"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center mb-4">
-                      {step.icon}
-                    </div>
-                    <p className="text-sm font-semibold text-teal-700 mb-1">
-                      Step {idx + 1}
-                    </p>
-                    <h4 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h4>
-                    <p className="text-gray-600 text-sm leading-relaxed">{step.desc}</p>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </div>
-          */}
-        </div>
-      </section>
-
-      {/* ================= CTA SECTION ================= */}
-      <section className="relative py-24 bg-gray-900 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-10">
-          {/* image change later */}
-          <img
-            src="/herobg.jpg"
-            alt="CTA Background"
-            className="w-full h-full object-cover blur-sm"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Stop Guessing. Start Making Data Driven Decisions.
-            </h2>
-
-            <p className="text-xl text-gray-400 mb-10">
-             Bring AR Medico analytics into your daily workflow and make faster, smarter decisions backed by real data and insights.
-            </p>
-
-           <a href="/medico.mp4">
-  <div className="flex flex-col items-center gap-3">
-    <button className="px-10 py-4 bg-teal-500 hover:bg-teal-400 text-gray-900 rounded-full font-bold text-lg transition-colors shadow-xl shadow-teal-500/20">
-      See AR Medico in Action
-    </button>
-    <p className="text-sm text-gray-400">
-      No spam. Quick 10-minute walkthrough.
-    </p>
+ {/* ================= QUICK STATS SECTION ================= */}
+ <section className="py-12 md:py-20 bg-slate-50">
+ <div className="container mx-auto px-6">
+ <motion.div
+ variants={staggerContainer}
+ initial="hidden"
+ whileInView="visible"
+ viewport={{ once: true, amount: 0.2 }}
+ className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+ >
+ {[
+  { label: "Records Processed", value: "10M+", icon: <Database className="w-6 h-6" /> },
+  { label: "Report Generation", value: "< 2 sec", icon: <Timer className="w-6 h-6" /> },
+  { label: "Ready Templates", value: "100+", icon: <FileDown className="w-6 h-6" /> },
+  { label: "Healthcare Teams", value: "500+", icon: <Users className="w-6 h-6" /> },
+ ].map((stat, idx) => (
+  <motion.div
+  key={idx}
+  variants={fadeInUpScroll}
+  className="p-4"
+  >
+  <div className="flex items-center justify-center gap-2 mb-2 text-teal-600">
+  {stat.icon}
+  <h4 className="text-4xl font-bold">{stat.value}</h4>
   </div>
-</a>
-          </motion.div>
-        </div>
-      </section>
-    </div>
-  );
+  <p className="text-slate-400 font-bold uppercase tracking-wider text-xs">
+  {stat.label}
+  </p>
+  </motion.div>
+ ))}
+ </motion.div>
+ </div>
+ </section>
+
+ {/* ================= DASHBOARD PREVIEW SECTION ================= */}
+ <section className="py-12 md:py-20 bg-white">
+ <div className="container mx-auto px-6">
+ <div className="flex flex-col md:flex-row items-center gap-10">
+ <motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  variants={fadeInLeft}
+  className="md:w-1/2 w-full space-y-4"
+ >
+  <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-100 px-3 py-1 rounded-full w-fit">Data & Analytics</span>
+  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">
+  A Complete View of Your <br/> Healthcare Operations
+  </h2>
+
+  <p className="text-slate-600 text-base leading-relaxed mb-6">
+  Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
+  </p>
+
+  <ul className="space-y-4 mt-6">
+  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+  <TrendingUp className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
+  <span className="text-sm text-slate-700">
+  <strong className="text-slate-900 block mb-1">Predictive Insights</strong>
+  Identify patterns like repeat visits, high-risk cases, and follow-up needs.
+  </span>
+  </li>
+  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+  <Activity className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
+  <span className="text-sm text-slate-700">
+  <strong className="text-slate-900 block mb-1">Real-time Monitoring</strong>
+  Track OPD flow, patient wait times, and daily workload with live dashboards.
+  </span>
+  </li>
+  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+  <ShieldCheck className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
+  <span className="text-sm text-slate-700">
+  <strong className="text-slate-900 block mb-1">Privacy & Security</strong>
+  Built with encryption, role-based access, and audit-ready reporting.
+  </span>
+  </li>
+  </ul>
+  {/* White box insertion from image_1.png */}
+  <div className="mt-8 bg-white border border-slate-100 rounded-full px-6 py-4 shadow-sm inline-flex gap-2 items-center text-sm">
+  <p className="font-semibold text-slate-900 shrink-0">Best for:</p>
+  <p className="text-slate-600">OPD, IPD, billing management, and operational decision making.</p>
+  </div>
+ </motion.div>
+
+ <motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  variants={fadeInRight}
+  className="md:w-1/2 w-full"
+ >
+  <div className="relative h-[450px] lg:h-[550px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-900">
+  {/* Top bar */}
+  <div className="absolute top-0 w-full h-8 bg-slate-800 flex items-center px-4 gap-2 z-20">
+  <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+  <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+  <div className="ml-3 text-[10px] text-slate-400 font-mono">Analytics Preview</div>
+  </div>
+
+  <Image
+  src="/herobg.jpg"
+  alt="Analytics Dashboard Preview"
+  fill
+  className="object-cover opacity-80 mix-blend-overlay hover:scale-105 transition-transform duration-700 pt-8"
+  />
+  <div className="absolute inset-0 bg-teal-900/10"></div>
+  
+  {/* Bottom label overlay */}
+  <div className="absolute bottom-6 right-6 z-20">
+  <div className="bg-slate-900/80 backdrop-blur-md rounded-xl p-3 border border-white/10 shadow-lg flex items-center gap-2">
+  <BarChart3 className="w-4 h-4 text-teal-400" />
+  <p className="text-white font-bold text-xs uppercase tracking-wider">Dashboard Snapshot</p>
+  </div>
+  </div>
+  </div>
+ </motion.div>
+ </div>
+ </div>
+ </section>
+
+ {/* ================= REPORTING FEATURES GRID ================= */}
+ <section className="py-12 md:py-20 bg-slate-50 relative overflow-hidden">
+ <div className="container mx-auto px-6 relative z-10">
+ <motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeInUpScroll}
+  className="text-center max-w-2xl mx-auto mb-12"
+ >
+  <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-50 px-3 py-1 rounded-full">Reporting</span>
+  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3">Comprehensive Tools</h2>
+  <p className="text-slate-600 text-base leading-relaxed mt-4">
+  Generate actionable, real-time reports for doctors, administrators, and management that are clear, structured, and ready to share or export instantly.
+  </p>
+ </motion.div>
+
+ <motion.div
+  variants={staggerContainer}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.1 }}
+  className="grid md:grid-cols-3 gap-6"
+ >
+  {/* Feature 1 - Blue Theme */}
+  <motion.div variants={fadeInUpScroll} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl transition-all group cursor-pointer active:scale-[0.98]">
+  <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 text-blue-600 bg-blue-50 group-hover:bg-blue-500 group-hover:text-white">
+  <FileText size={28} />
+  </div>
+  <h3 className="text-xl font-bold mb-1">Clinical Insights</h3>
+  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-4">FOR DOCTORS</p>
+  <ul className="text-slate-600 text-sm space-y-3 mb-4 leading-relaxed">
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
+  Track recovery timelines and follow up trends
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
+  Identify repeat visits and adherence patterns
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />
+  Measure treatment effectiveness with real data
+  </li>
+  </ul>
+  </motion.div>
+
+  {/* Feature 2 - Teal Theme */}
+  <motion.div variants={fadeInUpScroll} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl transition-all group cursor-pointer active:scale-[0.98]">
+  <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 text-teal-600 bg-teal-50 group-hover:bg-teal-500 group-hover:text-white">
+  <PieChart size={28} />
+  </div>
+  <h3 className="text-xl font-bold mb-1">Operational Efficiency</h3>
+  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-4">FOR ADMINS</p>
+  <ul className="text-slate-600 text-sm space-y-3 mb-4 leading-relaxed">
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0" />
+  Monitor OPD and IPD load with peak hour insights
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0" />
+  Balance staff workload and improve efficiency
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0" />
+  Optimize equipment and room utilization
+  </li>
+  </ul>
+  </motion.div>
+
+  {/* Feature 3 - Purple Theme */}
+  <motion.div variants={fadeInUpScroll} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl transition-all group cursor-pointer active:scale-[0.98]">
+  <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 text-purple-600 bg-purple-50 group-hover:bg-purple-500 group-hover:text-white">
+  <BarChart3 size={28} />
+  </div>
+  <h3 className="text-xl font-bold mb-1">Financial Analytics</h3>
+  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-4">FOR MANAGEMENT</p>
+  <ul className="text-slate-600 text-sm space-y-3 mb-4 leading-relaxed">
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
+  Track billing cycles and payment collections
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
+  Analyze revenue trends with clear breakdowns
+  </li>
+  <li className="flex items-start gap-2">
+  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
+  Monitor operational costs and profitability
+  </li>
+  </ul>
+  </motion.div>
+ </motion.div>
+ </div>
+ </section>
+
+ {/* ================= CTA SECTION ================= */}
+ <section className="py-20 relative overflow-hidden">
+ <div className="absolute inset-0 z-0">
+ <Image src="/herobg.jpg" alt="CTA" fill className="object-cover opacity-20" />
+ <div className="absolute inset-0 bg-slate-900" />
+ </div>
+
+ <div className="container mx-auto px-6 relative z-10 text-center text-white">
+ <motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  variants={fadeInUpScroll}
+  className="max-w-3xl mx-auto"
+ >
+  <div className="w-16 h-16 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+  <Activity className="w-8 h-8 text-teal-400" />
+  </div>
+  
+  <h2 className="text-3xl md:text-4xl font-bold mb-4">
+  Stop Guessing. <span className="text-teal-400">Start Making Data Driven Decisions.</span>
+  </h2>
+  
+  <p className="text-lg text-slate-300 mb-8">
+  Bring AR Medico analytics into your daily workflow and make faster, smarter decisions backed by real data and insights.
+  </p>
+  
+  <div className="flex flex-col items-center gap-4">
+  <Link href="/medico.mp4">
+  <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 transition-all shadow-lg">
+  See AR Medico in Action <ArrowRight size={20} />
+  </button>
+  </Link>
+  <p className="text-xs text-slate-400 font-medium tracking-wide">
+  NO SPAM. QUICK 10-MINUTE WALKTHROUGH.
+  </p>
+  </div>
+ </motion.div>
+ </div>
+ </section>
+
+ </main>
+ );
 }
