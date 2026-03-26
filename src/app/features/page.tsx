@@ -30,7 +30,7 @@ export default function FeaturesPage() {
         <div className="absolute inset-0 w-full h-full">
           <Image 
             src="/herobg.jpg" 
-            alt="AR Medico Software Dashboard" 
+            alt="ARmedico Software Dashboard" 
             fill
             className="object-cover"
             priority

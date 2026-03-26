@@ -62,7 +62,7 @@ const itemVariants: Variants = {
 const CORE_OBJECTIVES = [
   {
     title: "Smart Prescription Engine",
-    description: "Create digital prescriptions with built-in safety checks, including drug–drug and drug–food interaction alerts.",
+    description: "Create digital prescriptions with built-in safety checks, including drug-drug and drug–food interaction alerts.",
     icon: <BrainCircuit size={32} />, 
    
   },
@@ -92,19 +92,19 @@ const CORE_OBJECTIVES = [
   },
   {
     title: "Smart Prescription Intelligence",
-    description: "Detect drug–drug and drug–food interactions in real-time to improve patient safety.",
+    description: "Detect drug-drug interaction, contraindication, drug hypersensitivity, food interaction related issues in real-time to improve patient safety.",
     icon: <Network size={32} />, 
     source_ref: "Interoperability"
   },
   {
     title: "Secure & Scalable Architecture",
-    description: "Built with modern backend systems ensuring data integrity and performance.",
+    description: "Built with modern backend systems ensuring confidentiality, data security, encryption data integrity and performance.",
     icon: <GraduationCap size={32} />, 
     source_ref: "Education & XR"
   },
   {
     title: "Voice-to-Prescription",
-    description: "Advanced Natural Language Processing (NLP) that converts doctor-patient dialogue into structured prescriptions.",
+    description: "Converts dictations of patient-related data and info into structured prescriptions with minimal typing.",
     icon: <Video size={32} />, 
     source_ref: "AI Voice Interface"
   },
@@ -233,7 +233,7 @@ export default function About() {
         <div className="absolute inset-0">
           <Image 
             src="/herobg.jpg" 
-            alt="AI & AR Medico Lab" 
+            alt="AI & ARmedico Lab" 
             fill 
             className="object-cover scale-105" 
             priority 
@@ -252,8 +252,8 @@ export default function About() {
             </motion.span>
             
             <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-             Smart Prescription. <br className="hidden md:block" />
-              <span className="text-teal-400">AI-Driven Care.</span>
+             Smart Prescription <br className="hidden md:block" />
+              <span className="text-teal-400">AI-Driven Care</span>
             </motion.h1>
           </motion.div>
         </div>
@@ -268,10 +268,10 @@ export default function About() {
           className="bg-white rounded-3xl shadow-2xl border border-slate-100 p-8 grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-100 text-center"
         >
           {[
-            { label: "AI Accuracy", value: "98.5%" },
-            { label: "VR Latency", value: "<15ms" },
-            { label: "Digital Rxs", value: "1M+" },
-            { label: "Data Security", value: "AES-256" },
+            { label: "Access Control", value: "Multi-Role" },
+            { label: "Prescription System", value: "Real-Time" },
+            { label: "Interaction Checks", value: "AI-Based" },
+            { label: "Access Control", value: "Secure" },
           ].map((stat, idx) => (
             <div key={idx} className="p-2">
               <h3 className="text-3xl md:text-4xl font-extrabold text-teal-600 mb-2">{stat.value}</h3>
@@ -301,18 +301,7 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-teal-900/20 group-hover:bg-teal-900/10 transition-colors duration-500"></div>
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden md:block z-10">
-              <div className="flex items-center gap-4">
-                <div className="bg-teal-100 p-3 rounded-full text-teal-600">
-                  <Award size={32} />
-                </div>
-                <div>
-                  <p className="text-slate-900 font-bold text-lg">Next-Gen Healthcare</p>
-                  <p className="text-slate-500 text-sm">
-AI Safety Enabled System</p>
-                </div>
-              </div>
-            </div>
+           
           </motion.div>
 
           <motion.div 
@@ -332,15 +321,15 @@ AI Safety Enabled System</p>
             </div>
             
             <p className="text-slate-600 text-lg leading-relaxed">
-             At AR Medico, we are building a smarter way to manage healthcare through digital prescriptions and intelligent safety checks. Our platform helps doctors and clinics streamline patient records, prescriptions, and daily workflows while ensuring safer treatments with AI-based drug interaction analysis.
+             At ARmedico, we are building a smarter way to manage healthcare through digital prescriptions and intelligent safety checks. Our platform helps hospitals and clinics streamline patient records, prescriptions, and daily workflows while ensuring safer treatments with AI-based drug safety analysis.
             </p>
             <p className="text-slate-600 text-lg leading-relaxed">
-              Our mission is to empower medical professionals with a reliable digital prescription system that enhances efficiency, accuracy, and patient care. We focus on simplifying clinical workflows while maintaining secure and structured healthcare data.
+              Our mission is to empower medical professionals with a reliable digital prescription system that enhances efficiency and accuracy in overall patient care. We focus on simplifying clinical workflows while maintaining secure and structured healthcare data.
             </p>
 
             <ul className="space-y-3 pt-2">
               {[
-                "AI-based drug interaction checks.",
+                "AI-based drug safety checks.",
                 "Secure digital prescription system",
                 "Structured patient record management"
               ].map((item, idx) => (
@@ -367,7 +356,7 @@ AI Safety Enabled System</p>
                     <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Our Ecosystem</span>
                     <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6">Core Platform Capabilities</h2>
                     <p className="text-slate-500 text-lg">
-                    We specialize in high-impact medical technologies designed for the next generation of hospitals.
+                    We specialize in high-impact medical technologies designed for the Next-gen healthcare facilities.
                     </p>
                 </motion.div>
             </div>
@@ -554,7 +543,7 @@ AI Safety Enabled System</p>
                <ul className="space-y-4">
                  <li className="flex gap-4 text-teal-900/80">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
-                  Smart prescription systems with interaction safety checks 
+                  Smart prescription systems with precise safety checks 
                  </li>
                  <li className="flex gap-4 text-teal-900/80">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
@@ -592,7 +581,7 @@ AI Safety Enabled System</p>
 where doctors are supported by AI insights and AR-assisted visualization helps 
 simplify complex medical understanding.
 
-Our goal is to bridge clinical decision-making with next-generation technology.
+Our goal is to bridge clinical decision-making with next-generation technology, creating a collaborative environment that enhances precision, clarity in patient care.
               </p>
             </motion.div>
 

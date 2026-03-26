@@ -67,14 +67,14 @@ export default function AnalyticsReportsPage() {
   Analytics & Reports
  </span>
 
- <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-white mb-6">
+ <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
  Healthcare Analytics <br className="hidden md:block" />
  <span className="text-teal-400">
   That Drives Decisions
  </span>
  </h1>
 
- <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto mb-10 border-l-4 border-teal-500 pl-4 text-left md:text-center md:border-l-0 md:border-t-4 md:pt-4">
+ <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto mb-10 text-center">
  Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
  </p>
 
@@ -98,7 +98,7 @@ export default function AnalyticsReportsPage() {
  </section>
 
  {/* ================= QUICK STATS SECTION ================= */}
- <section className="py-12 md:py-20 bg-slate-50">
+ <section className="pt-6 pb-2 bg-slate-50">
  <div className="container mx-auto px-6">
  <motion.div
  variants={staggerContainer}
@@ -116,11 +116,11 @@ export default function AnalyticsReportsPage() {
   <motion.div
   key={idx}
   variants={fadeInUpScroll}
-  className="p-4"
+  className="p-0"
   >
-  <div className="flex items-center justify-center gap-2 mb-2 text-teal-600">
+  <div className="flex items-center justify-center gap-2 mb-1 text-teal-600">
   {stat.icon}
-  <h4 className="text-4xl font-bold">{stat.value}</h4>
+  <h4 className="text-2xl font-bold">{stat.value}</h4>
   </div>
   <p className="text-slate-400 font-bold uppercase tracking-wider text-xs">
   {stat.label}
@@ -143,7 +143,7 @@ export default function AnalyticsReportsPage() {
   className="md:w-1/2 w-full space-y-4"
  >
   <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-100 px-3 py-1 rounded-full w-fit">Data & Analytics</span>
-  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">
+  <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
   A Complete View of Your <br/> Healthcare Operations
   </h2>
 
@@ -151,29 +151,30 @@ export default function AnalyticsReportsPage() {
   Get a unified, real-time view of your entire clinic or hospital operations. Track performance, identify bottlenecks instantly, and make faster, data-driven decisions with powerful analytics dashboards.
   </p>
 
-  <ul className="space-y-4 mt-6">
-  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
-  <TrendingUp className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
-  <span className="text-sm text-slate-700">
-  <strong className="text-slate-900 block mb-1">Predictive Insights</strong>
+  <ul className="space-y-3 mt-6 flex flex-col">
+  <li className="flex w-fit max-w-md items-start gap-3 px-4 py-3 bg-slate-50 rounded-xl border border-slate-100">
+  <TrendingUp className="w-[18px] h-[18px] text-teal-500 shrink-0 mt-0.5" />
+  <span className="text-xs text-slate-700 leading-relaxed">
+  <strong className="text-slate-900 mr-2">Predictive Insights</strong>
   Identify patterns like repeat visits, high-risk cases, and follow-up needs.
   </span>
   </li>
-  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
-  <Activity className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
-  <span className="text-sm text-slate-700">
-  <strong className="text-slate-900 block mb-1">Real-time Monitoring</strong>
+  <li className="flex w-fit max-w-md items-start gap-3 px-4 py-3 bg-slate-50 rounded-xl border border-slate-100">
+  <Activity className="w-[18px] h-[18px] text-teal-500 shrink-0 mt-0.5" />
+  <span className="text-xs text-slate-700 leading-relaxed">
+  <strong className="text-slate-900 mr-2">Real-time Monitoring</strong>
   Track OPD flow, patient wait times, and daily workload with live dashboards.
   </span>
   </li>
-  <li className="flex items-start gap-3 p-4 bg-slate-50 rounded-xl border border-slate-100">
-  <ShieldCheck className="w-6 h-6 text-teal-500 flex-shrink-0 mt-1" />
-  <span className="text-sm text-slate-700">
-  <strong className="text-slate-900 block mb-1">Privacy & Security</strong>
+  <li className="flex w-fit max-w-md items-start gap-3 px-4 py-3 bg-slate-50 rounded-xl border border-slate-100">
+  <ShieldCheck className="w-[18px] h-[18px] text-teal-500 shrink-0 mt-0.5" />
+  <span className="text-xs text-slate-700 leading-relaxed">
+  <strong className="text-slate-900 mr-2">Privacy & Security</strong>
   Built with encryption, role-based access, and audit-ready reporting.
   </span>
   </li>
   </ul>
+  
   {/* White box insertion from image_1.png */}
   <div className="mt-8 bg-white border border-slate-100 rounded-full px-6 py-4 shadow-sm inline-flex gap-2 items-center text-sm">
   <p className="font-semibold text-slate-900 shrink-0">Best for:</p>
@@ -329,22 +330,18 @@ export default function AnalyticsReportsPage() {
   variants={fadeInUpScroll}
   className="max-w-3xl mx-auto"
  >
-  <div className="w-16 h-16 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
-  <Activity className="w-8 h-8 text-teal-400" />
-  </div>
-  
   <h2 className="text-3xl md:text-4xl font-bold mb-4">
   Stop Guessing. <span className="text-teal-400">Start Making Data Driven Decisions.</span>
   </h2>
   
   <p className="text-lg text-slate-300 mb-8">
-  Bring AR Medico analytics into your daily workflow and make faster, smarter decisions backed by real data and insights.
+  Bring ARmedico analytics into your daily workflow and make faster, smarter decisions backed by real data and insights.
   </p>
   
   <div className="flex flex-col items-center gap-4">
   <Link href="/medico.mp4">
-  <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 transition-all shadow-lg">
-  See AR Medico in Action <ArrowRight size={20} />
+  <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-semibold text-sm rounded-full flex items-center gap-2 transition-all shadow-lg">
+  See ARmedico in Action <ArrowRight size={18} />
   </button>
   </Link>
   <p className="text-xs text-slate-400 font-medium tracking-wide">

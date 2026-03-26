@@ -143,7 +143,7 @@ export default function SmartPrescriptionPage() {
       {/* ================= HERO SECTION ================= */}
       <section className="relative flex items-center overflow-hidden py-12 md:py-20 bg-slate-900">
         <div className="absolute inset-0 z-0">
-          <Image src="/herobg.jpg" alt="AR Medico Background" fill className="object-cover" priority />
+          <Image src="/herobg.jpg" alt="ARmedico Background" fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-900" />
         </div>
         <div className="container relative z-10 mx-auto px-2 md:px-6 text-white">
@@ -240,65 +240,76 @@ export default function SmartPrescriptionPage() {
       </section>
 
       {/* ================= PROBLEM vs SOLUTION ================= */}
-      <section className="py-12 md:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-8 md:mb-16">
-            <h2 className="text-xs md:text-sm font-bold text-teal-600 uppercase tracking-widest mb-2 md:mb-3">Why Upgrade?</h2>
-            <h3 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4 md:mb-6">Upgrade from Paper to Smart Prescriptions</h3>
-            <p className="text-slate-600 text-sm md:text-lg">Manual prescriptions are hard to track, easy to misread, and time-consuming.
-              AR Medico brings clarity, speed, and built-in safety to your workflow.</p>
-          </div>
+<section className="py-12 md:py-24 bg-white">
+  <div className="container mx-auto px-4">
+    <div className="text-center max-w-3xl mx-auto mb-10 md:mb-20">
+      <h2 className="text-xs md:text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">Why Upgrade?</h2>
+      <h3 className="text-2xl md:text-4xl font-bold text-slate-900 mb-6">Upgrade from Paper to Smart Prescriptions</h3>
+      <p className="text-slate-600 text-sm md:text-lg">Manual prescriptions are hard to track, easy to misread, and time-consuming. ARmedico brings clarity, speed, and built-in safety to your workflow.</p>
+    </div>
 
-          <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center">
-            {/* Traditional Way */}
-            <div className="bg-slate-50 p-6 md:p-8 rounded-2xl md:rounded-3xl border border-slate-100 relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <History className="w-24 h-24 md:w-32 md:h-32 text-slate-400" />
-              </div>
-              <h4 className="text-xl md:text-2xl font-bold text-slate-800 mb-4 md:mb-6 flex items-center gap-3">
-                <span className="p-2 bg-red-100 text-red-600 rounded-lg"><Activity className="w-5 h-5 md:w-6 md:h-6" /></span>
-                The Old Way
-              </h4>
-              <ul className="space-y-3 md:space-y-4">
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                  <span className="text-red-500 text-lg md:text-xl">×</span> Hand-written errors increase patient risk. Handwritten prescriptions can be unclear or misinterpreted
-                </li>
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                  <span className="text-red-500 text-lg md:text-xl">×</span> No structured access to patient medication history
-                </li>
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                  <span className="text-red-500 text-lg md:text-xl">×</span> Time wasted on repetitive manual writing
-                </li>
-              </ul>
-            </div>
-
-            {/* ARmedico Way */}
-            <div className="bg-gradient-to-br from-teal-50 to-white p-6 md:p-8 rounded-2xl md:rounded-3xl border border-teal-100 shadow-lg md:shadow-xl relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Zap className="w-24 h-24 md:w-32 md:h-32 text-teal-600" />
-              </div>
-              <h4 className="text-xl md:text-2xl font-bold text-teal-900 mb-4 md:mb-6 flex items-center gap-3">
-                <span className="p-2 bg-teal-100 text-teal-600 rounded-lg"><ShieldCheck className="w-5 h-5 md:w-6 md:h-6" /></span>
-                The ARmedico Way
-              </h4>
-              <ul className="space-y-3 md:space-y-4">
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
-                  <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                  Digital patient records with prescription history
-                </li>
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
-                  <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                  Built-in drug–drug and drug–food interaction alerts
-                </li>
-                <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
-                  <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                  Professional, structured, and branded prescriptions
-                </li>
-              </ul>
-            </div>
-          </div>
+    {/* Ensure grid items stretch to match the tallest sibling */}
+    <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+      
+      {/* The Old Way Box */}
+      <div className="bg-slate-50 p-8 md:p-12 rounded-2xl md:rounded-3xl border border-slate-100 relative group overflow-hidden flex flex-col h-full">
+        <div className="absolute top-0 right-0 p-4 opacity-10">
+          <History className="w-24 h-24 md:w-32 md:h-32 text-slate-400" />
         </div>
-      </section>
+        <div className="relative z-10 flex flex-col h-full">
+          <h4 className="text-xl md:text-2xl font-bold text-slate-800 mb-8 flex items-center gap-3">
+            <span className="p-2 bg-red-100 text-red-600 rounded-lg"><Activity className="w-5 h-5 md:w-6 md:h-6" /></span>
+            The Old Way
+          </h4>
+          
+          <ul className="space-y-5 flex-grow">
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
+              <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+              <span>Hand-written errors increase patient risk. Handwritten prescriptions can be unclear or misinterpreted.</span>
+            </li>
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
+              <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+              <span>No structured access to patient medication history.</span>
+            </li>
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
+              <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+              <span>Time wasted on repetitive manual writing.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* The ARmedico Way Box */}
+      <div className="bg-gradient-to-br from-teal-50 to-white p-8 md:p-12 rounded-2xl md:rounded-3xl border border-teal-100 shadow-xl relative group overflow-hidden flex flex-col h-full">
+        <div className="absolute top-0 right-0 p-4 opacity-10">
+          <Zap className="w-24 h-24 md:w-32 md:h-32 text-teal-600" />
+        </div>
+        <div className="relative z-10 flex flex-col h-full">
+          <h4 className="text-xl md:text-2xl font-bold text-teal-900 mb-8 flex items-center gap-3">
+            <span className="p-2 bg-teal-100 text-teal-600 rounded-lg"><ShieldCheck className="w-5 h-5 md:w-6 md:h-6" /></span>
+            The ARmedico Way
+          </h4>
+          
+          <ul className="space-y-5 flex-grow">
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
+              <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+              <span>Digital patient records with prescription history.</span>
+            </li>
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
+              <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+              <span>Built-in drug–drug and drug–food interaction alerts.</span>
+            </li>
+            <li className="flex items-start gap-3 text-sm md:text-base text-slate-700 font-medium">
+              <CheckCircle2 className="w-5 h-5 text-teal-500 mt-0.5 flex-shrink-0" />
+              <span>Professional, structured, and branded prescriptions.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* ================= KEY FEATURES BENTO GRID ================= */}
       <section className="py-12 md:py-24 bg-slate-50">

@@ -30,7 +30,7 @@ export default function ServicesPage() {
         <div className="absolute inset-0 z-0 w-full h-full">
           <Image 
             src="/herobg.jpg" 
-            alt="AR Medico Software Dashboard" 
+            alt="ARmedico Software Dashboard" 
             fill
             className="object-cover"
             priority
@@ -48,10 +48,10 @@ export default function ServicesPage() {
             </motion.span>
             <motion.h1 variants={fadeInUpScroll} className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
              The Complete Digital <br />
-              <span className="text-teal-400">Operating System</span> for Modern Healthcare
+              <span className="text-teal-400">Digital Platform</span> for Modern Healthcare
             </motion.h1>
             <motion.p variants={fadeInUpScroll} className="text-base md:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
-              From hospitals to clinics, AR Medico unifies patient management, prescriptions, billing, and analytics in one platform.
+              From hospitals to clinics, ARmedico unifies patient management, prescriptions, billing, and analytics in one platform.
             </motion.p>
           </motion.div>
         </div>
@@ -82,8 +82,8 @@ export default function ServicesPage() {
                     <h4 className="font-bold text-teal-800 mb-3 flex items-center gap-2"><Layout size={18}/> 3 Custom Layouts</h4>
                     <ul className="space-y-2">
                         <FeaturePoint text="Blank Canvas: Build prescriptions your way from scratch." />
-                        <FeaturePoint text="Readymade Templates: Pre-built formats for common conditions and treatments." />
-                        <FeaturePoint text="Custom Branding: Automatically apply your header, footer, and identity." />
+                        <FeaturePoint text="Readymade Templates: Pre-designed multiple formats for selection of individual choice." />
+                        <FeaturePoint text="Custom Branding: Option of self-customization of prescription design" />
                     </ul>
                 </div>
                 <div className="space-y-3">
@@ -142,27 +142,27 @@ export default function ServicesPage() {
                 <Building2 size={28} />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight">
-                Hospital & Clinic Administration
+                Patient Care & Prescription Management
               </h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                Manage your entire healthcare organization with structured roles, centralized control, and seamless coordination across teams.
+               Streamline patient care with digital prescriptions, structured workflows, and role-based access for doctors and staff.
               </p>
               
               <div className="grid sm:grid-cols-2 gap-4 pt-4">
                   <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Stethoscope size={18} className="text-blue-500"/> For Hospitals</h4>
                       <ul className="space-y-2 text-sm">
-                          <FeaturePoint text="Manage departments and staff" />
-                          <FeaturePoint text="Invite doctors with role-based access" />
-                          <FeaturePoint text="Assign receptionists per department" />
+                          <FeaturePoint text="Manage patient records & prescriptions" />
+                          <FeaturePoint text="Doctor workflow & treatment tracking" />
+                          <FeaturePoint text="Role-based access for clinical staff" />
                       </ul>
                   </div>
                   <div className="bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
                       <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2"><Activity size={18} className="text-teal-500"/> For Clinics</h4>
                       <ul className="space-y-2 text-sm">
-                          <FeaturePoint text="Manage clinic profile and details" />
-                          <FeaturePoint text="Invite receptionist with simple access control" />
-                          <FeaturePoint text="Use a clean and focused doctor dashboard" />
+                          <FeaturePoint text="Simple patient & prescription management  " />
+                          <FeaturePoint text="Fast digital prescription workflows " />
+                          <FeaturePoint text="Clean doctor-focused dashboard  " />
                       </ul>
                   </div>
               </div>
@@ -189,7 +189,7 @@ export default function ServicesPage() {
                 Patient Records & Appointments
               </h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                Manage patient journeys from registration to follow up with complete visibility and role based access for your team.
+                Manage patient journeys from registration to follow up with role-based visibility and access for your team.
               </p>
               <ul className="space-y-3 pt-4">
                 <FeaturePoint text="Add and manage patient records with ease" />

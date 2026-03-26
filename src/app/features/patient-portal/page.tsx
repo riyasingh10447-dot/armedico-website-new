@@ -111,7 +111,7 @@ export default function PatientPortalPage() {
       {/* ================= HERO SECTION (Home Page Theme) ================= */}
       <section className="relative min-h-[600px] lg:h-[85vh] flex items-center overflow-hidden py-20 lg:py-0">
         <div className="absolute inset-0 z-0">
-          <Image src="/herobg.jpg" alt="AR Medico Background" fill className="object-cover" priority />
+          <Image src="/herobg.jpg" alt="ARmedico Background" fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/40" />
         </div>
 

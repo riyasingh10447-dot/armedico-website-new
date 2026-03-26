@@ -153,7 +153,7 @@ export default function DigitalMarketingPage() {
               A Unified Healthcare Growth Engine
             </h2>
             <p className="text-slate-300 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mt-4">
-              AR Medico brings visibility, reputation, and conversion tracking into one integrated growth workflow —
+              ARmedico brings visibility, reputation, and conversion tracking into one integrated growth workflow —
               designed for clinics and hospitals.
             </p>
           </div>
@@ -251,7 +251,7 @@ export default function DigitalMarketingPage() {
         What’s Included
       </h2>
       <p className="text-slate-600 max-w-3xl mx-auto text-lg">
-        These modules work together inside AR Medico — ensuring your growth
+        These modules work together inside ARmedico — ensuring your growth
         activities connect directly with appointments, patients, and reporting.
       </p>
     </div>
@@ -472,7 +472,7 @@ export default function DigitalMarketingPage() {
            Start Building Predictable Patient Growth
           </h2>
           <p className="text-slate-600 text-base md:text-lg leading-relaxed mb-8">
-          Activate this module inside your AR Medico dashboard and configure it for your specialty and city.
+          Activate this module inside your ARmedico dashboard and configure it for your specialty and city.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">

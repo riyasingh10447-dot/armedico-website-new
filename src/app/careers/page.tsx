@@ -232,7 +232,7 @@ export default function Careers() {
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Need Staff? Post a Job.</h2>
                 <p className="text-slate-300 text-lg mb-8 leading-relaxed">
                     Are you a hospital administrator looking for <span className="font-bold text-white">specialist doctors, nursing staff, or receptionists</span>? 
-                    Post your requirements on AR Medico and get connected with verified professionals instantly.
+                    Post your requirements on ARmedico and get connected with verified professionals instantly.
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4">

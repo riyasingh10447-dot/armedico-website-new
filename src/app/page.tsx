@@ -45,7 +45,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/herobg.jpg"
-            alt="AR Medico Background"
+            alt="ARmedico Background"
             fill
             className="object-cover"
             priority
@@ -123,7 +123,7 @@ export default function Home() {
               <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white">
                 <Image
                   src="/aboutus.png"
-                  alt="About AR Medico"
+                  alt="About ARmedico"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
                 />
@@ -137,7 +137,7 @@ export default function Home() {
                 Bridging Care with <br /> Intelligence
               </h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                AR Medico is an all-in-one health-tech platform designed to simplify clinical workflows and digital prescription management. Whether you are a large hospital, a private clinic, or a patient seeking care, our system streamlines patient records, prescriptions, and day-to-day healthcare operations.
+                ARmedico is an all-in-one health-tech platform designed to simplify clinical workflows and digital prescription management. Whether you are a large hospital, a private clinic, or a patient seeking care, our system streamlines patient records, prescriptions, and day-to-day healthcare operations.
               </p>
               <div className="pt-2">
                 <Link href="/about" className="text-teal-600 font-bold flex items-center gap-2 hover:gap-4 transition-all group w-fit">
@@ -223,14 +223,14 @@ View and manage medical history easily."
               icon={<Activity className="text-white" size={24} />}
               color="bg-teal-600"
               title="Smart Healthcare Operations"
-              items={["Smart Prescription", "Role-based Dashboard ", "Admin Dashboard", "Patient Portal"]}
+              items={["Centralized Patient Management", "Multi-Role Access (Doctor, Receptionist, Admin)", "Custom Prescription Designs", "Appointment & Queue Management"]}
               link="/features"
             />
              <FeatureCategoryCard
               icon={<BarChart3 className="text-white" size={24} />}
               color="bg-blue-600"
               title="Smart Prescription"
-              items={["AI-assisted Prescription Suggestions", "Drug–Drug & Drug–Food Interaction Alerts", "Usage Tracking", "Digital, Printable & Shareable Rx  "]}
+              items={["AI-assisted Prescription Suggestions", "Drug–Drug & Drug–Food Interaction Alerts", "Medicines Database (Brands & Generics)", "Digital, Printable & Shareable Rx  "]}
               link="/features"
             />
             <FeatureCategoryCard
@@ -254,7 +254,7 @@ View and manage medical history easily."
 
         <div className="container mx-auto px-6 relative z-10 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to <span className="text-teal-400">Digitize Your Practice?</span></h2>
-          <p className="text-lg text-slate-300 mb-8">Start creating digital prescriptions and managing patients seamlessly with AR Medico.</p>
+          <p className="text-lg text-slate-300 mb-8">Start creating digital prescriptions and managing patients seamlessly with ARmedico.</p>
           
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="https://dashboard.armedico.com/">

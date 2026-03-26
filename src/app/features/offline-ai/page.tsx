@@ -361,7 +361,7 @@ export default function OfflineFeaturePage() {
 
         <div className="container mx-auto px-6 relative z-10 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Upgrade to India’s Fastest <span className="text-teal-400">Offline-Ready Platform.</span></h2>
-          <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">Join 500+ clinics already managing patients, prescriptions, and billing seamlessly with AR Medico anytime, anywhere.</p>
+          <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">Join 500+ clinics already managing patients, prescriptions, and billing seamlessly with ARmedico anytime, anywhere.</p>
           
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="https://dashboard.armedico.com/signup">
