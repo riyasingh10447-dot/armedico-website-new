@@ -78,7 +78,7 @@ export default function Home() {
                     Get Started
                   </button>
                 </Link>
-
+{/*
                 <button
                   onClick={handleComingSoon}
                   className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold rounded-full transition-all flex items-center gap-2"
@@ -86,6 +86,7 @@ export default function Home() {
                   <Smartphone size={18} />
                   Download App
                 </button>
+                */}
               </div>
             </motion.div>
 
@@ -221,8 +222,15 @@ View and manage medical history easily."
             <FeatureCategoryCard
               icon={<Activity className="text-white" size={24} />}
               color="bg-teal-600"
-              title="Clinical & Admin"
-              items={["Smart Prescription", "EMR", "Admin Dashboard", "Patient Portal"]}
+              title="Smart Healthcare Operations"
+              items={["Smart Prescription", "Role-based Dashboard ", "Admin Dashboard", "Patient Portal"]}
+              link="/features"
+            />
+             <FeatureCategoryCard
+              icon={<BarChart3 className="text-white" size={24} />}
+              color="bg-blue-600"
+              title="Smart Prescription"
+              items={["AI-assisted Prescription Suggestions", "Drug–Drug & Drug–Food Interaction Alerts", "Usage Tracking", "Digital, Printable & Shareable Rx  "]}
               link="/features"
             />
             <FeatureCategoryCard
@@ -232,13 +240,7 @@ View and manage medical history easily."
               items={["Offline Mode & AI", "IoT Connectivity", "AR/VR Assistance", "SaaS Ready"]}
               link="/features"
             />
-            <FeatureCategoryCard
-              icon={<BarChart3 className="text-white" size={24} />}
-              color="bg-blue-600"
-              title="Growth & Business"
-              items={["Billing & Subscription", "Clinic Insights", "Usage Tracking", "Performance Overview"]}
-              link="/features"
-            />
+           
           </div>
         </div>
       </section>
@@ -260,9 +262,11 @@ View and manage medical history easily."
                 <Layout size={20} /> Get Started on Web
               </button>
             </Link>
+            {/*
             <button onClick={handleComingSoon} className="px-8 py-4 border border-slate-600 hover:border-white text-white rounded-full flex items-center gap-2">
               <Smartphone size={18} /> Mobile App
             </button>
+            */}
           </div>
         </div>
       </section>
@@ -319,13 +323,14 @@ function ServiceCard({ icon, title, category, desc, link, color }: any) {
       <p className="text-slate-600 text-sm mb-4 leading-relaxed">
         {desc}
       </p>
-
+{/*
       <Link
         href={link}
         className="flex items-center gap-2 text-sm font-bold text-teal-600"
       >
         Explore <ArrowRight size={14} />
       </Link>
+      */}
     </motion.div>
   );
 }
@@ -342,9 +347,11 @@ function FeatureCategoryCard({ icon, color, title, items, link }: any) {
           </li>
         ))}
       </ul>
+      {/*
       <Link href={link} className={`text-sm font-bold ${textClass} flex items-center gap-1`}>
         Details <ArrowRight size={14} />
       </Link>
+      */}
     </motion.div>
   );
 }
