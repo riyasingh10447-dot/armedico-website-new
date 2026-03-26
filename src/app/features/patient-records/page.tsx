@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { LucideIcon } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { 
   Search, Lock, Clock, UploadCloud, Activity, UserCheck,
@@ -278,7 +279,7 @@ export default function PatientRecordsPage() {
                                 }`}
                             >
                                 <div className={`mt-1 p-2 rounded-lg shrink-0 ${activeFeature === feat.id ? "bg-teal-500 text-white" : "bg-slate-100 text-slate-400"}`}>
-                                    {React.cloneElement(feat.icon as React.ReactElement, { size: 18 })}
+                                    {React.cloneElement(feat.icon as React.ReactElement)}
                                 </div>
                                 <div>
                                     <h4 className={`font-bold text-xs md:text-sm mb-1 ${activeFeature === feat.id ? "text-teal-800" : "text-slate-700"}`}>{feat.title}</h4>
