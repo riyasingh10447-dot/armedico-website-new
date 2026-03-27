@@ -388,107 +388,114 @@ export default function About() {
         </div>
       </section>
 
+
      {/* ==================== ADVISORY BOARD ==================== */}
     {/* ==================== ADVISORY BOARD ==================== */}
-      <section className="pt-24 pb-12 container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-            >
-                <span className="text-blue-600 font-bold uppercase tracking-widest text-sm">Strategic Insight</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3 mb-6">Members of Honorary Advisory Panel</h2>
-                <p className="text-slate-500 text-lg">
-                Renowned medical experts ensuring our AI and AR tools align with clinical reality.
-                </p>
-            </motion.div>
+    {/* ==================== ADVISORY PANEL (Blue Theme) ==================== */}
+{/* ==================== ADVISORY PANEL ==================== */}
+<section className="pt-24 pb-12 container mx-auto px-6">
+  <div className="text-center max-w-3xl mx-auto mb-20">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+    >
+      <span className="text-emerald-500 font-bold uppercase tracking-[0.3em] text-[10px]">Strategic Insight</span>
+      <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 mb-4 tracking-tighter">Honorary Advisory Panel</h2>
+      <p className="text-slate-500 text-base max-w-xl mx-auto">
+        Renowned medical experts ensuring our clinical tools align with reality.
+      </p>
+    </motion.div>
+  </div>
+
+  <motion.div 
+    variants={containerVariants}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-16 gap-x-12"
+  >
+    {ADVISORY_BOARD.map((member, idx) => (
+      <motion.div 
+        key={idx} 
+        variants={itemVariants}
+        className="group flex flex-col items-center text-center"
+      >
+        <div className="relative w-32 h-32 md:w-40 md:h-40 mb-6">
+          <div className="w-full h-full rounded-full overflow-hidden bg-slate-100 transition-all duration-500 group-hover:shadow-2xl">
+            <MemberPhoto 
+              src={member.image} 
+              fallback="/doctorplaceholder.png" 
+              alt={member.name}
+              className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            />
+          </div>
         </div>
 
-        <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
-        >
-            {ADVISORY_BOARD.map((member, idx) => (
-            <motion.div 
-                key={idx} 
-                variants={itemVariants}
-                className="group relative bg-white/50 rounded-3xl p-6 text-center border border-slate-200 hover:bg-white hover:border-blue-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-            >
-                <div className="relative w-32 h-32 mx-auto mb-6">
-                    <div className="absolute inset-0 rounded-full border-4 border-slate-200 group-hover:border-blue-500 transition-colors duration-300 transform group-hover:scale-105"></div>
-                    <div className="w-full h-full rounded-full overflow-hidden relative shadow-md bg-slate-200">
-                        <MemberPhoto 
-                            src={member.image} 
-                            fallback="/doctorplaceholder.png" 
-                            alt={member.name}
-                            className="object-cover"
-                        />
-                    </div>
-                </div>
+        <h3 className="text-lg font-bold text-slate-900 transition-colors duration-300">
+          {member.name}
+        </h3>
+        <p className="text-emerald-600 font-bold uppercase tracking-widest text-[10px] mt-1">
+          {member.role}
+        </p>
+      </motion.div>
+    ))}
+  </motion.div>
+</section>
 
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-tight">{member.name}</h3>
-                <p className="text-blue-500 font-bold uppercase tracking-wide text-[10px] mt-2 mb-4">{member.role}</p>
-                <p className="text-slate-500 text-xs leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">{member.bio}</p>
-            </motion.div>
-            ))}
-        </motion.div>
-      </section>
+{/* ==================== INNOVATION TEAM ==================== */}
+<section className="py-24 container mx-auto px-6 border-t border-slate-100">
+  <div className="text-center max-w-3xl mx-auto mb-20">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+    >
 
-      {/* ==================== MANAGEMENT BOARD ==================== */}
-      <section className="pb-24 container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16 mt-12 border-t border-slate-200 pt-12">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-            >
-                <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Tech Leadership</span>
-                <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6">Innovation Team</h2>
-                <p className="text-slate-500 text-lg">
-                The developers and visionaries building the next frontier of AR/VR medicine.
-                </p>
-            </motion.div>
-        </div>
+        <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Tech Leadership</span>
+                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6">Innovation Team</h2>
+      <p className="text-slate-500 text-base max-w-xl mx-auto">
+        The visionaries building the next frontier of digital medicine.
+      </p>
+    </motion.div>
+  </div>
 
-        <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 lg:gap-10"
-        >
-            {MANAGEMENT_BOARD.map((member, idx) => (
-            <motion.div 
-                key={idx} 
-                variants={itemVariants}
-                className="group relative bg-white rounded-3xl p-6 text-center border border-slate-200 hover:border-teal-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 flex flex-col items-center"
-            >
-                <div className="relative w-40 h-40 md:w-44 md:h-44 mx-auto mb-6">
-                    <div className="absolute inset-0 rounded-full border-4 border-teal-500/20 group-hover:border-teal-500 transition-colors duration-300 transform group-hover:scale-105 z-10"></div>
-                    <div className="w-full h-full rounded-full overflow-hidden relative shadow-lg bg-slate-100">
-                        <MemberPhoto 
-                            src={member.image} 
-                            fallback="/teamplaceholder.jpeg"
-                            alt={member.name}
-                            className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                        />
-                    </div>
-                </div>
+  <motion.div 
+    variants={containerVariants}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    className="grid grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-12"
+  >
+    {MANAGEMENT_BOARD.map((member, idx) => (
+      <motion.div 
+        key={idx} 
+        variants={itemVariants}
+        className="group flex flex-col items-center text-center"
+      >
+        <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg bg-slate-100">
 
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition-colors">{member.name}</h3>
-                <p className="text-teal-500 font-bold uppercase tracking-wide text-[10px] mt-2 mb-4">{member.role}</p>
-                <p className="text-slate-500 text-xs leading-relaxed max-w-[220px]">{member.bio}</p>
-            </motion.div>
-            ))}
-        </motion.div>
-      </section>
+  <MemberPhoto 
+    src={member.image}
+    fallback="/teamplaceholder.jpeg"
+    alt={member.name}
+    className="w-full h-full object-cover object-center"
+  />
 
+</div>
+
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+          {member.name}
+        </h3>
+        <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors">
+          {member.role}
+        </p>
+      </motion.div>
+    ))}
+  </motion.div>
+</section>
 
 
       {/* ==================== WHY WE STARTED ==================== */}

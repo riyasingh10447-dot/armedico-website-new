@@ -263,11 +263,7 @@ View and manage medical history easily."
                     Get Started on Web <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
                   </button>
                 </Link>
-            {/*
-            <button onClick={handleComingSoon} className="px-8 py-4 border border-slate-600 hover:border-white text-white rounded-full flex items-center gap-2">
-              <Smartphone size={18} /> Mobile App
-            </button>
-            */}
+            
           </div>
         </div>
       </section>

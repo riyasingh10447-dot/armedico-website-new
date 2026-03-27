@@ -25,9 +25,67 @@ const itemVariants: Variants = {
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [fieldErrors, setFieldErrors] = useState({ email: "", phone: "" });
+
+  // ==================== AGGRESSIVE REAL-TIME VALIDATION ====================
+  
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const email = e.target.value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    // If empty, clear error. Otherwise, continuously validate on EVERY keystroke.
+    if (email === "") {
+      setFieldErrors(prev => ({ ...prev, email: "" }));
+    } else if (!emailRegex.test(email)) {
+      setFieldErrors(prev => ({ ...prev, email: "Please enter a valid email address." }));
+    } else {
+      setFieldErrors(prev => ({ ...prev, email: "" }));
+    }
+  };
+
+  const handleEmailBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const email = e.target.value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email && !emailRegex.test(email)) {
+      setFieldErrors(prev => ({ ...prev, email: "Please enter a valid email address." }));
+    }
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // 1. Instantly strip any non-digit characters (letters, spaces, symbols)
+    let cleanedPhone = e.target.value.replace(/\D/g, '');
+    
+    // 2. Force the input field to display only the cleaned digits
+    e.target.value = cleanedPhone;
+
+    // 3. Exactly 10 digits regex
+    const phoneRegex = /^[0-9]{10}$/;
+    
+    if (cleanedPhone === "") {
+      setFieldErrors(prev => ({ ...prev, phone: "" }));
+    } else if (!phoneRegex.test(cleanedPhone)) {
+      setFieldErrors(prev => ({ ...prev, phone: "Please enter a valid 10-digit phone number." }));
+    } else {
+      setFieldErrors(prev => ({ ...prev, phone: "" }));
+    }
+  };
+
+  const handlePhoneBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const cleanedPhone = e.target.value.replace(/\D/g, '');
+    const phoneRegex = /^[0-9]{10}$/;
+    if (cleanedPhone && !phoneRegex.test(cleanedPhone)) {
+      setFieldErrors(prev => ({ ...prev, phone: "Please enter a valid 10-digit phone number." }));
+    }
+  };
+
+  // ==================== FORM SUBMISSION LOGIC ====================
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    // Final safety check to prevent submission if errors exist
+    if (fieldErrors.email || fieldErrors.phone) return;
+
     setStatus("loading");
     
     // Capture all form data automatically using standard HTML FormData
@@ -39,12 +97,15 @@ export default function Contact() {
     if (result.success) {
       setStatus("success");
       (e.target as HTMLFormElement).reset(); // Clear the form fields
+      setFieldErrors({ email: "", phone: "" }); // Clear errors
       setTimeout(() => setStatus("idle"), 5000); // Hide success message after 5 seconds
     } else {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 5000); // Hide error message after 5 seconds
     }
   };
+
+  const hasActiveErrors = !!fieldErrors.email || !!fieldErrors.phone;
 
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-800 overflow-x-hidden">
@@ -80,7 +141,6 @@ export default function Contact() {
       </section>
 
       {/* ==================== CONTACT GRID ==================== */}
-      {/* Adjusted padding and negative margin for mobile screens */}
       <section className="pt-24 md:pt-32 pb-12 container mx-auto px-4 md:px-6 relative z-20 -mt-12 md:-mt-16">
         <div className="grid lg:grid-cols-3 gap-8 items-start"> 
             
@@ -110,7 +170,7 @@ export default function Contact() {
                             <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 bg-teal-50 text-teal-600 rounded-xl md:rounded-2xl flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300 shadow-sm">
                                 <Mail className="w-5 h-5 md:w-6 md:h-6" />
                             </div>
-                            <div className="min-w-0"> {/* min-w-0 prevents text overflow */}
+                            <div className="min-w-0">
                                 <h4 className="font-bold text-slate-900 text-base md:text-lg">Email</h4>
                                 <p className="text-sm md:text-base text-slate-600 mb-1 break-all sm:break-normal">armedico.official@gmail.com</p>
                                 <p className="text-[10px] md:text-xs text-slate-400 font-medium uppercase tracking-wide">Online 24/7 Support</p>
@@ -179,9 +239,14 @@ export default function Contact() {
                             <input 
                                 name="email"
                                 type="email" 
-                                className="w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
+                                onBlur={handleEmailBlur}
+                                onChange={handleEmailChange}
+                                className={`w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-0 ${fieldErrors.email ? 'border-red-400 focus:border-red-500' : 'border-slate-100 focus:border-teal-500'}`} 
                                 placeholder="name@example.com" 
                             />
+                            {fieldErrors.email && (
+                                <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{fieldErrors.email}</p>
+                            )}
                         </div>
 
                         <div className="space-y-2">
@@ -190,9 +255,15 @@ export default function Contact() {
                                 required
                                 name="phone"
                                 type="tel" 
-                                className="w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-teal-500 focus:bg-white focus:ring-0 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400" 
-                                placeholder="+91 00000 00000" 
+                                maxLength={10}
+                                onBlur={handlePhoneBlur}
+                                onChange={handlePhoneChange}
+                                className={`w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-0 ${fieldErrors.phone ? 'border-red-400 focus:border-red-500' : 'border-slate-100 focus:border-teal-500'}`} 
+                                placeholder="9876543210" 
                             />
+                            {fieldErrors.phone && (
+                                <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{fieldErrors.phone}</p>
+                            )}
                         </div>
                     </div>
 
@@ -220,13 +291,13 @@ export default function Contact() {
                     )}
 
                     <motion.button 
-                        whileHover={status !== "loading" ? { scale: 1.02 } : {}}
-                        whileTap={status !== "loading" ? { scale: 0.98 } : {}}
+                        whileHover={status !== "loading" && !hasActiveErrors ? { scale: 1.02 } : {}}
+                        whileTap={status !== "loading" && !hasActiveErrors ? { scale: 0.98 } : {}}
                         type="submit" 
-                        disabled={status === "loading"}
+                        disabled={status === "loading" || hasActiveErrors}
                         className={`w-full py-3 md:py-4 font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base md:text-lg mt-2 ${
-                            status === "loading" 
-                                ? "bg-slate-400 text-white cursor-not-allowed" 
+                            status === "loading" || hasActiveErrors
+                                ? "bg-slate-400 text-white cursor-not-allowed shadow-none" 
                                 : "bg-teal-600 hover:bg-teal-500 text-white shadow-teal-500/30"
                         }`}
                     >
