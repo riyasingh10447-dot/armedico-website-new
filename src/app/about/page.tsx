@@ -129,7 +129,11 @@ const MANAGEMENT_BOARD = [
   },
    {
     name: "Rashmi A Kanchagar",
-    role: "Project Manager",
+    role: [
+  "Project Manager Advisor",
+  "Certified Scrum Master",
+  "15+ Years Industry Experience"
+],
     image: "/Rashmi A Kanchagar.jpeg", 
     bio: "Managing the development lifecycle of AI-driven prescription modules and cross-platform integration."
   },
