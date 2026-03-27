@@ -81,6 +81,7 @@ export default function GlobalSaaSExportPage() {
                 <Rocket className="w-[18px] h-[18px] group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
               </button>
               
+              
               {/* UPDATED: Secondary Hero Button */}
               <button className="px-6 py-3 bg-white/10 hover:bg-white/20 active:scale-95 text-white backdrop-blur-md border border-white/30 font-bold text-base rounded-full transition-all flex items-center justify-center gap-2 whitespace-nowrap">
                 Explore Infrastructure
@@ -263,13 +264,17 @@ export default function GlobalSaaSExportPage() {
             </p>
             
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact">
-                {/* UPDATED: CTA Button */}
-                <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 active:scale-95 text-white font-bold text-base md:text-lg rounded-full flex items-center justify-center gap-2 transition-all shadow-lg whitespace-nowrap max-w-full overflow-hidden">
-                  <span className="truncate">Start Your Global Expansion</span> 
-                  <ArrowRight size={18} className="shrink-0" />
-                </button>
-              </Link>
+              
+
+                <Link 
+    href="/contact"
+    className="flex justify-center w-full sm:w-auto"
+  >
+    <button className="px-5 py-2.5 md:px-6 md:py-3 bg-teal-500 hover:bg-teal-400 text-white text-sm md:text-base font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
+      Start Your Global Expansion <ArrowRight size={18} className="shrink-0" />
+    </button>
+  </Link>
+             
             </div>
           </motion.div>
         </div>

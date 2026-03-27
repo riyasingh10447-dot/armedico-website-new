@@ -623,11 +623,13 @@ From digital prescriptions to intelligent clinical workflows — everything in o
             </p>
             
            
-             <Link href="/contact">
-  <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2 mx-auto">
-    <Layout size={20} /> Partner With Us 
-  </button>
-</Link>
+            
+
+ <Link href="/contact">
+                  <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2 mx-auto">
+                   Partner With Us  
+                  </button>
+                </Link>
          </div>
       </section>
 

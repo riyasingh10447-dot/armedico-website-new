@@ -257,11 +257,12 @@ View and manage medical history easily."
           <p className="text-lg text-slate-300 mb-8">Start creating digital prescriptions and managing patients seamlessly with ARmedico.</p>
           
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="https://dashboard.armedico.com/">
-              <button className="px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full flex items-center gap-2">
-                <Layout size={20} /> Get Started on Web
-              </button>
-            </Link>
+           
+             <Link href="https://dashboard.armedico.com/signup">
+                  <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2">
+                    Get Started on Web <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+                  </button>
+                </Link>
             {/*
             <button onClick={handleComingSoon} className="px-8 py-4 border border-slate-600 hover:border-white text-white rounded-full flex items-center gap-2">
               <Smartphone size={18} /> Mobile App
