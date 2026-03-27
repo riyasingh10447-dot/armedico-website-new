@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LucideIcon } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { 
   Search, Lock, Clock, UploadCloud, Activity, UserCheck,
@@ -43,7 +42,7 @@ export default function PatientRecordsPage() {
   // --- DATA ---
   const faqs = [
     {
-      q: "How secure is the patient data stored on ARmedico?",
+      q: "How secure is the patient data stored on AR Medico?",
       a: "We use bank-grade 256-bit AES encryption to protect all data. Records are stored securely in the cloud with role-based access, ensuring only authorized staff can view sensitive information."
     },
     {
@@ -51,8 +50,8 @@ export default function PatientRecordsPage() {
       a: "Yes, you can upload photos or PDFs of prescriptions, lab reports, and X-rays directly using the Digital Document Vault from your phone or computer."
     },
     {
-      q: "Is ARmedico compliant with India's ABDM mission?",
-      a: "Yes, ARmedico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing."
+      q: "Is AR Medico compliant with India's ABDM mission?",
+      a: "Yes, AR Medico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing."
     },
     {
       q: "Can I find a patient if they forget their ID?",
@@ -81,7 +80,7 @@ export default function PatientRecordsPage() {
     {
       id: "timeline",
       title: "Visual Health Timeline",
-      desc: "View a patient’s complete medical journey in a clear, chronological timeline.",
+      desc: "View a patient's complete medical journey in a clear, chronological timeline.",
       icon: <Clock className="w-5 h-5" />,
       image: "/visual.webp"
     },
@@ -110,11 +109,11 @@ export default function PatientRecordsPage() {
       />
       
       {/* ================= HERO SECTION (Home Page Style) ================= */}
-      <section className="relative min-h-[550px] md:h-[85vh] flex items-center overflow-hidden py-12 md:py-0">
+      <section className="relative min-h-[5px] md:h-[85vh] flex items-center overflow-hidden py-12 md:py-0">
         <div className="absolute inset-0 z-0">
           <Image
             src="/herobg.jpg"
-            alt="ARmedico Patient Records"
+            alt="AR Medico Patient Records"
             fill
             className="object-cover"
             priority
@@ -152,13 +151,13 @@ export default function PatientRecordsPage() {
                   </button>
                 </Link>
 
-                <button
+                {/* <button
                   onClick={handleComingSoon}
                   className="px-5 py-2.5 md:px-6 md:py-3 bg-white/10 hover:bg-white/20 text-white text-sm md:text-base backdrop-blur-md border border-white/30 font-bold rounded-full transition-all flex items-center gap-2"
                 >
                   <Smartphone size={16} className="md:w-[18px]" />
                   Download App
-                </button>
+                </button> */}
               </div>
             </motion.div>
 
@@ -265,7 +264,7 @@ export default function PatientRecordsPage() {
                 >
                     <span className="text-teal-600 font-bold uppercase tracking-widest text-[10px] md:text-xs bg-teal-50 px-3 py-1 rounded-full">Interactive View</span>
                     <h2 className="text-2xl md:text-4xl font-bold text-slate-900">Complete Data at Your Fingertips</h2>
-                    <p className="text-sm md:text-base text-slate-600 leading-relaxed">Easily view and understand a patient’s complete medical history through structured and intuitive formats.</p>
+                    <p className="text-sm md:text-base text-slate-600 leading-relaxed">Easily view and understand a patient's complete medical history through structured and intuitive formats.</p>
                     
                     <div className="grid grid-cols-1 gap-3 pt-2">
                         {recordFeatures.map((feat) => (
@@ -340,7 +339,7 @@ export default function PatientRecordsPage() {
                 Ready for India's <br /> Digital Health Mission
               </h2>
               <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-                ARmedico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing with patient consent.
+                AR Medico is designed to support ABHA (Ayushman Bharat Health Account) integration, enabling secure health ID creation and seamless record sharing with patient consent.
               </p>
               
               <div className="grid grid-cols-2 gap-4 pt-4 md:pt-6 border-t border-slate-100 mt-4 md:mt-6">
@@ -420,15 +419,19 @@ export default function PatientRecordsPage() {
           <h2 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4">Ready to <span className="text-teal-400">Organize Patient Records?</span></h2>
           <p className="text-sm md:text-lg text-slate-300 mb-6 md:mb-8 max-w-2xl mx-auto">Join the digital revolution. Safe, secure, and smart patient record management is just a click away.</p>
           
-          <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
-            <Link href="https://dashboard.armedico.com/signup" className="w-full sm:w-auto">
-              <button className="w-full px-6 py-3 md:px-8 md:py-4 bg-teal-500 hover:bg-teal-400 text-white text-sm md:text-base font-bold rounded-full flex items-center justify-center gap-2 transition-all">
-                <FileText size={18} className="md:w-5 md:h-5" /> Start Managing Records
-              </button>
-            </Link>
-            <button onClick={handleComingSoon} className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 border border-slate-600 hover:border-white text-white text-sm md:text-base rounded-full flex items-center justify-center gap-2 transition-all">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
+  <Link 
+    href="https://dashboard.armedico.com/signup"
+    className="flex justify-center w-full sm:w-auto"
+  >
+    <button className="px-5 py-2.5 md:px-6 md:py-3 bg-teal-500 hover:bg-teal-400 text-white text-sm md:text-base font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
+      Start Managing Records
+    </button>
+  </Link>
+            
+            {/* <button onClick={handleComingSoon} className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 border border-slate-600 hover:border-white text-white text-sm md:text-base rounded-full flex items-center justify-center gap-2 transition-all">
               <Smartphone size={16} className="md:w-[18px]" /> Mobile App
-            </button>
+            </button> */}
           </div>
         </div>
       </section>
@@ -437,9 +440,9 @@ export default function PatientRecordsPage() {
   );
 }
 
-// Reusable Feature Card (Adapted to include description for this page)
+// Reusable Feature Card
 function FeatureCategoryCard({ icon, color, title, desc, items }: any) {
-  let textClass = color.replace('bg-', 'text-');
+  const textColor = color.replace('bg-', 'text-');
   return (
     <motion.div variants={fadeInUpScroll} className="bg-white p-6 md:p-8 rounded-2xl shadow-md border-t-4 border-slate-100 hover:border-t-teal-500 transition-all duration-300 group">
       <div className={`${color} w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6`}>{icon}</div>
@@ -450,7 +453,7 @@ function FeatureCategoryCard({ icon, color, title, desc, items }: any) {
       <ul className="space-y-2 md:space-y-3 mb-2 text-[11px] md:text-sm text-slate-600">
         {items.map((item: string, i: number) => (
           <li key={i} className="flex items-center gap-2 md:gap-3 font-medium">
-            <CheckCircle2 size={14} className={`${textClass} shrink-0`} /> {item}
+            <CheckCircle2 size={14} className={`${textColor} shrink-0`} /> {item}
           </li>
         ))}
       </ul>
