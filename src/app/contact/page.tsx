@@ -27,55 +27,15 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [fieldErrors, setFieldErrors] = useState({ email: "", phone: "" });
 
-  // ==================== AGGRESSIVE REAL-TIME VALIDATION ====================
-  
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const email = e.target.value;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    
-    // If empty, clear error. Otherwise, continuously validate on EVERY keystroke.
-    if (email === "") {
-      setFieldErrors(prev => ({ ...prev, email: "" }));
-    } else if (!emailRegex.test(email)) {
-      setFieldErrors(prev => ({ ...prev, email: "Please enter a valid email address." }));
-    } else {
-      setFieldErrors(prev => ({ ...prev, email: "" }));
-    }
-  };
-
-  const handleEmailBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    const email = e.target.value;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (email && !emailRegex.test(email)) {
-      setFieldErrors(prev => ({ ...prev, email: "Please enter a valid email address." }));
-    }
+  // Clear errors when user starts typing again
+  const handleEmailChange = () => {
+    if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: "" }));
   };
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // 1. Instantly strip any non-digit characters (letters, spaces, symbols)
-    let cleanedPhone = e.target.value.replace(/\D/g, '');
-    
-    // 2. Force the input field to display only the cleaned digits
-    e.target.value = cleanedPhone;
-
-    // 3. Exactly 10 digits regex
-    const phoneRegex = /^[0-9]{10}$/;
-    
-    if (cleanedPhone === "") {
-      setFieldErrors(prev => ({ ...prev, phone: "" }));
-    } else if (!phoneRegex.test(cleanedPhone)) {
-      setFieldErrors(prev => ({ ...prev, phone: "Please enter a valid 10-digit phone number." }));
-    } else {
-      setFieldErrors(prev => ({ ...prev, phone: "" }));
-    }
-  };
-
-  const handlePhoneBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    const cleanedPhone = e.target.value.replace(/\D/g, '');
-    const phoneRegex = /^[0-9]{10}$/;
-    if (cleanedPhone && !phoneRegex.test(cleanedPhone)) {
-      setFieldErrors(prev => ({ ...prev, phone: "Please enter a valid 10-digit phone number." }));
-    }
+    // Keep the limit to digits only
+    e.target.value = e.target.value.replace(/\D/g, '');
+    if (fieldErrors.phone) setFieldErrors(prev => ({ ...prev, phone: "" }));
   };
 
   // ==================== FORM SUBMISSION LOGIC ====================
@@ -83,13 +43,39 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    // Final safety check to prevent submission if errors exist
-    if (fieldErrors.email || fieldErrors.phone) return;
+    // Capture all form data automatically using standard HTML FormData
+     
+    const formData = new FormData(e.currentTarget);
+    
+    const email = (formData.get("email") as string) || "";
+    const phone = (formData.get("phone") as string) || "";
+
+    // VALIDATE ON SUBMIT ONLY
+    let isValid = true;
+    let newErrors = { email: "", phone: "" };
+
+// ✅ NEW: First & Last Name validation
+ 
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email && !emailRegex.test(email)) {
+      newErrors.email = "Please enter a valid email address.";
+      isValid = false;
+    }
+
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone)) {
+      newErrors.phone = "Please enter a valid 10-digit phone number.";
+      isValid = false;
+    }
+
+    // Set errors if validation fails
+    if (!isValid) {
+      setFieldErrors(newErrors);
+      return; // Stop submission
+    }
 
     setStatus("loading");
-    
-    // Capture all form data automatically using standard HTML FormData
-    const formData = new FormData(e.currentTarget);
     
     // Call the server action directly from the client component
     const result = await sendContactEmail(formData);
@@ -104,8 +90,6 @@ export default function Contact() {
       setTimeout(() => setStatus("idle"), 5000); // Hide error message after 5 seconds
     }
   };
-
-  const hasActiveErrors = !!fieldErrors.email || !!fieldErrors.phone;
 
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-800 overflow-x-hidden">
@@ -209,7 +193,8 @@ export default function Contact() {
                     <p className="text-sm md:text-lg text-slate-500 mt-2">Fill out the form below and our team will get back to you within 24 hours.</p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
+                {/* Added noValidate to stop default browser tooltips from blocking our red text! */}
+                <form onSubmit={handleSubmit} noValidate className="space-y-5 md:space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
                         <div className="space-y-2">
                             <label className="text-xs md:text-sm font-bold text-slate-700 ml-1 uppercase tracking-wide">First Name *</label>
@@ -239,7 +224,6 @@ export default function Contact() {
                             <input 
                                 name="email"
                                 type="email" 
-                                onBlur={handleEmailBlur}
                                 onChange={handleEmailChange}
                                 className={`w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-0 ${fieldErrors.email ? 'border-red-400 focus:border-red-500' : 'border-slate-100 focus:border-teal-500'}`} 
                                 placeholder="name@example.com" 
@@ -256,10 +240,9 @@ export default function Contact() {
                                 name="phone"
                                 type="tel" 
                                 maxLength={10}
-                                onBlur={handlePhoneBlur}
                                 onChange={handlePhoneChange}
                                 className={`w-full px-4 md:px-5 py-3 md:py-4 rounded-xl bg-slate-50 border-2 outline-none transition-all font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:ring-0 ${fieldErrors.phone ? 'border-red-400 focus:border-red-500' : 'border-slate-100 focus:border-teal-500'}`} 
-                                placeholder="9876543210" 
+                                placeholder="e.g. 9876543210" 
                             />
                             {fieldErrors.phone && (
                                 <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{fieldErrors.phone}</p>
@@ -291,12 +274,12 @@ export default function Contact() {
                     )}
 
                     <motion.button 
-                        whileHover={status !== "loading" && !hasActiveErrors ? { scale: 1.02 } : {}}
-                        whileTap={status !== "loading" && !hasActiveErrors ? { scale: 0.98 } : {}}
+                        whileHover={status !== "loading" ? { scale: 1.02 } : {}}
+                        whileTap={status !== "loading" ? { scale: 0.98 } : {}}
                         type="submit" 
-                        disabled={status === "loading" || hasActiveErrors}
+                        disabled={status === "loading"}
                         className={`w-full py-3 md:py-4 font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base md:text-lg mt-2 ${
-                            status === "loading" || hasActiveErrors
+                            status === "loading"
                                 ? "bg-slate-400 text-white cursor-not-allowed shadow-none" 
                                 : "bg-teal-600 hover:bg-teal-500 text-white shadow-teal-500/30"
                         }`}

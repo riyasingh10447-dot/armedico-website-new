@@ -119,7 +119,11 @@ const CORE_OBJECTIVES = [
 const MANAGEMENT_BOARD = [
   {
     name: "Romharshan",
-    role: "Founder",
+    role: [
+  "Founder",
+  "Solution Architect",
+  "20+ Years Industry Experience"
+],
     image: "/rh.png",
     bio: "Visionary leader focused on scaling AR/VR healthcare solutions and strategic tech partnerships."
   },
@@ -132,37 +136,56 @@ const MANAGEMENT_BOARD = [
 
   {
   name: "Ashwini Singh",
-  role: "Backend Developer",
+  role: [
+  "Senior Full Stack Developer",
+  "Backend & System Architecture",
+  "Cloud & Infrastructure Expertise"
+],
   image: "/Ashwini.png",
   bio: "Developing robust backend architecture that manage data and ensure smooth performance of the platform."
 },
  {
     name: "Jitendra Gaur ",
-    role: "Infrastructure Head",
+    role: [
+  "Infrastructure Head",
+  "Cybersecurity & IT Systems"
+],
     image: "/Jitendra Gaur.jpeg", 
     bio: "Optimizing cloud systems to support low-latency VR streaming and massive AI data processing."
   },
   {
     name: "Chaitali Karale",
-    role: "AI Data Analyst",
-    image: "/Chaitali.png", 
+   role: [
+  "Mobile & Web Developer",
+  "Data Analyst"
+],
+    image: "/Chaitali.jpeg", 
     bio: "Training machine learning models to improve the accuracy of digital diagnosis and predictive analytics."
   },
   {
     name: "Sakshi Singh",
-  role: "Full Stack Developer & Immersive UI Designer",
+ role: [
+  "Full Stack Developer",
+  "Immersive UI Designer"
+],
   image: "/Sakshi Singh.jpg", 
   bio: "Building robust full-stack architectures and 3D interfaces for AR/VR, dedicated to streamlining complex medical workflows and healthcare solutions."
   },
   {
     name: "Chaitanya Karale",
-    role: "Lead XR Developer",
+   role: [
+  "Mobile & Application Developer",
+  "AI & Machine Learning Engineer"
+],
     image: "/Chaitnya karale.jpg",
     bio: "Specializing in building high-performance AR and VR interfaces for next-gen medical visualization."
   },
    {
     name: "Pareeneeta",
-    role: "Cybersecurity Lead",
+    role: [
+  "Data Analyst",
+  "Data Research & Analytics"
+],
     image: "/paree.jpeg",
     bio: "Implementing AI-based threat detection to protect the digital prescription ecosystem from breaches."
   },
@@ -173,49 +196,77 @@ const MANAGEMENT_BOARD = [
 const ADVISORY_BOARD = [
   {
     name: "Dr. Shashikant P Chaudhary",
-    role: "Senior Consultant – Dermatology",
+    role: [
+  "MBBS, MD Dermatology",
+  "Professor & HOD Dermatology",
+  "N S Medical College, Patna, Bihar"
+],
     image: "/Dr. Shashikant P Chaudhary.jpeg",
     bio: "Professor & HOD, Dermatology at N S Medical College & Hospital, Patna. Expert in advanced skin care, clinical dermatology, and medical education."
   },
   {
     name: "Dr. Shashidhar Shreeniwas",
-    role: "Clinical Director – Nephrology & Transplant Medicine",
+    role: [
+  "MBBS, MD, DM Nephrology",
+  "Clinical Director",
+  "HOD Nephrology & Renal Transplant Medicine",
+  "Marengo Asia Hospitals, Gurugram, Haryana"
+],
     image: "/Dr. Shashidhar Shreeniwas.jpeg",
     bio: "Clinical Director & HOD, Nephrology at Marengo Asia Hospitals, Gurugram. Specialist in renal care, dialysis, and transplant medicine."
   },
   {
     name: "Dr. Srinjeeta Garg",
-    role: "Clinical Oncology Advisor", 
+   role: [
+  "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
+  "Assistant Professor, Head Neck Surgical Oncology",
+  "Homi Bhabha Cancer Hospital & Research Centre",
+  "Muzaffarpur, Bihar"
+],
     image: "/Dr. Srinjeeta Garg.jpeg",
     bio: "Assistant Professor at Homi Bhabha Cancer Hospital. Providing expert clinical insights for AI-driven oncology care and surgical precision."
   },
   {
     name: "Dr. Shashank Shourabh",
-    role: "Consultant – General Surgery",
+    role: "MBBS, DNB General Surgery",
     image: "/Dr. Shashank Shourabh.jpeg",
     bio: "Qualified General Surgeon (MBBS, DNB) with expertise in surgical procedures and patient care management."
   },
   {
     name: "Chaitanya Sharma",
-    role: "Strategic Management Consultant", 
+   role: [
+  "IIT Rourkie, IIM Kolkata",
+  "Management Consultant"
+],
     image: "/Chaitanya Sharma.jpg",
     bio: "IIT Roorkee & IIM Calcutta Alumnus. Advising on business scaling and technology adoption in healthcare markets."
   },
   {
     name: "Naveen Prakash",
-    role: "AI Advisor", 
+   role: [
+  "Electronics Engineer",
+  "Training & Development",
+  "30+ Years Industry Experience"
+],
     image: "/Naveen.jpeg",
     bio: "Providing strategic guidance on implementing AI-driven workflows, machine learning models, and smart prescription intelligence for the platform."
   },
   {
     name: "Shashi Mohan Sharma",
-    role: "Pharmaceutical Quality & Compliance",
+   role: [
+  "M.Sc. Organic Chemistry",
+  "Quality Head",
+  "Emami Ltd., Silvassa & Vapi, India"
+],
     image: "/Shashi Mohan Sharma.png",
     bio: "Ensuring all AI and AR medical solutions comply with strict pharmaceutical regulations and healthcare quality standards."
   },
   {
     name: "Uday Pratap Sing",
-    role: "Senior Advocate, Patna High Court",
+    role: [
+  "Senior Advocate",
+  "Patna High Court"
+],
     image: "/Uday Pratap Singh.jpeg",
     bio: "Advising on legal frameworks for AI healthcare and digital medical data regulations."
   },
@@ -248,7 +299,7 @@ export default function About() {
             variants={containerVariants}
           >
             <motion.span variants={itemVariants} className="inline-block py-1 px-4 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-sm font-bold tracking-widest mb-6">
-              THE FUTURE OF MEDICINE
+             SMART PRESCRIPTION SYSTEM
             </motion.span>
             
             <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
@@ -390,8 +441,6 @@ export default function About() {
 
 
      {/* ==================== ADVISORY BOARD ==================== */}
-    {/* ==================== ADVISORY BOARD ==================== */}
-    {/* ==================== ADVISORY PANEL (Blue Theme) ==================== */}
 {/* ==================== ADVISORY PANEL ==================== */}
 <section className="pt-24 pb-12 container mx-auto px-6">
   <div className="text-center max-w-3xl mx-auto mb-20">
@@ -401,8 +450,8 @@ export default function About() {
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <span className="text-emerald-500 font-bold uppercase tracking-[0.3em] text-[10px]">Strategic Insight</span>
-      <h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-2 mb-4 tracking-tighter">Honorary Advisory Panel</h2>
+      <span className="text-teal-600 font-bold uppercase tracking-widest text-sm"> Strategic Insight</span>
+                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6"> Honorary Advisory Panel</h2>
       <p className="text-slate-500 text-base max-w-xl mx-auto">
         Renowned medical experts ensuring our clinical tools align with reality.
       </p>
@@ -414,7 +463,7 @@ export default function About() {
     initial="hidden"
     whileInView="visible"
     viewport={{ once: true }}
-    className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-16 gap-x-12"
+    className="grid grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-12"
   >
     {ADVISORY_BOARD.map((member, idx) => (
       <motion.div 
@@ -422,23 +471,35 @@ export default function About() {
         variants={itemVariants}
         className="group flex flex-col items-center text-center"
       >
-        <div className="relative w-32 h-32 md:w-40 md:h-40 mb-6">
-          <div className="w-full h-full rounded-full overflow-hidden bg-slate-100 transition-all duration-500 group-hover:shadow-2xl">
-            <MemberPhoto 
-              src={member.image} 
-              fallback="/doctorplaceholder.png" 
-              alt={member.name}
-              className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-            />
-          </div>
+        {/* IMAGE */}
+        <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
+          
+          <MemberPhoto 
+            src={member.image}
+            fallback="/doctorplaceholder.png"
+            alt={member.name}
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+          />
+
         </div>
 
-        <h3 className="text-lg font-bold text-slate-900 transition-colors duration-300">
+        {/* NAME */}
+        <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
           {member.name}
         </h3>
-        <p className="text-emerald-600 font-bold uppercase tracking-widest text-[10px] mt-1">
-          {member.role}
-        </p>
+
+        {/* ROLE */}
+      <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+  {Array.isArray(member.role) ? (
+    member.role.map((line, i) => (
+      <span key={i} className="block">
+        {line}
+      </span>
+    ))
+  ) : (
+    <span>{member.role}</span>
+  )}
+</div>
       </motion.div>
     ))}
   </motion.div>
@@ -475,23 +536,39 @@ export default function About() {
         variants={itemVariants}
         className="group flex flex-col items-center text-center"
       >
-        <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg bg-slate-100">
+       <div className="group flex flex-col items-center text-center">
+  
+  {/* IMAGE */}
+  <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
+    
+    <MemberPhoto 
+      src={member.image}
+      fallback="/teamplaceholder.jpeg"
+      alt={member.name}
+      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+    />
 
-  <MemberPhoto 
-    src={member.image}
-    fallback="/teamplaceholder.jpeg"
-    alt={member.name}
-    className="w-full h-full object-cover object-center"
-  />
+  </div>
 
+  {/* NAME */}
+  <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+    {member.name}
+  </h3>
+
+  {/* ROLE */}
+ <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+  {Array.isArray(member.role) ? (
+    member.role.map((line: string, i: number) => (
+      <span key={i} className="block">
+        {line}
+      </span>
+    ))
+  ) : (
+    <span>{member.role}</span>
+  )}
 </div>
 
-        <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
-          {member.name}
-        </h3>
-        <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors">
-          {member.role}
-        </p>
+</div>
       </motion.div>
     ))}
   </motion.div>
@@ -567,6 +644,7 @@ export default function About() {
       </section>
 
       {/* ==================== VISION & MISSION ==================== */}
+      {/*
       <section className="py-24 bg-slate-50 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-100 -skew-x-12 z-0 opacity-50" />
         
@@ -615,7 +693,7 @@ Our goal is to bridge clinical decision-making with next-generation technology, 
           </motion.div>
         </div>
       </section>
-
+*/}
      {/* ==================== CTA SECTION ==================== */}
       <section className="py-20 bg-slate-900 text-white overflow-hidden relative">
          <div className="absolute top-0 left-0 w-full h-full opacity-20">
