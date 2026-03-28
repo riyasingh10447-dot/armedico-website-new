@@ -82,21 +82,21 @@ export default function PatientRecordsPage() {
       title: "Visual Health Timeline",
       desc: "View a patient's complete medical journey in a clear, chronological timeline.",
       icon: <Clock className="w-5 h-5" />,
-      image: "/visual.webp"
+      image: "/visual-timeline.jpeg"
     },
     {
       id: "documents",
       title: "Digital Document Vault",
       desc: "Store X-rays, lab reports, and past prescriptions securely in one centralized record.",
       icon: <FolderOpen className="w-5 h-5" />,
-      image: "/digital.webp"
+      image: "/digital.jpeg"
     },
     {
       id: "vitals",
       title: "Vitals Tracking",
       desc: "Track BP, sugar levels, weight, and pulse with clear visual trends over time.",
       icon: <Activity className="w-5 h-5" />,
-      image: "/vitals.webp"
+      image: "/vitals.jpeg"
     }
   ];
 
@@ -357,7 +357,7 @@ export default function PatientRecordsPage() {
             <motion.div variants={fadeInUpScroll} className="md:w-1/2 w-full">
               <div className="relative h-[220px] md:h-[300px] w-full rounded-xl md:rounded-2xl overflow-hidden shadow-lg border-2 md:border-4 border-white">
                 <Image
-                  src="/aboutus.png" 
+                  src="/patient-records.jpeg" 
                   alt="Compliance"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"

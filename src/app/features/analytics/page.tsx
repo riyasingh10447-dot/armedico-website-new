@@ -200,20 +200,14 @@ export default function AnalyticsReportsPage() {
                 </div>
 
                 <Image
-                  src="/herobg.jpg"
+                  src="/analytics.jpeg"
                   alt="Analytics Dashboard Preview"
                   fill
-                  className="object-cover opacity-80 mix-blend-overlay hover:scale-105 transition-transform duration-700 pt-8"
+                  className="object-cover  hover:scale-105 transition-transform duration-700 pt-8"
                 />
                 <div className="absolute inset-0 bg-teal-900/10"></div>
                 
-                {/* Bottom label overlay */}
-                <div className="absolute bottom-6 right-6 z-20">
-                  <div className="bg-slate-900/80 backdrop-blur-md rounded-xl p-3 border border-white/10 shadow-lg flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-teal-400" />
-                    <p className="text-white font-bold text-xs uppercase tracking-wider">Dashboard Snapshot</p>
-                  </div>
-                </div>
+               
               </div>
             </motion.div>
           </div>
