@@ -338,7 +338,7 @@ export default function About() {
           >
             <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
               <Image 
-                src="/aboutus.png" 
+                src="/about.jpeg" 
                 alt="AR Surgeon at Work" 
                 fill 
                 className="object-cover transition-transform duration-700 group-hover:scale-105" 

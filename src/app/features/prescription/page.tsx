@@ -395,7 +395,7 @@ export default function SmartPrescriptionPage() {
         </div>
       </section>
 
-      {/* ================= TESTIMONIALS ================= */}
+      {/* ================= TESTIMONIALS ================= 
       <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute -top-32 -right-32 w-72 h-72 md:w-96 md:h-96 bg-teal-600/30 rounded-full blur-3xl"></div>
@@ -420,7 +420,7 @@ export default function SmartPrescriptionPage() {
                       : "opacity-0 translate-x-10 scale-95"
                     }`}
                 >
-                  {/* Reduced md:p-14 to md:p-10 to tighten internal spacing */}
+                
                   <div className="bg-white/10 backdrop-blur-md p-6 md:p-10 rounded-2xl md:rounded-3xl border border-teal-700/50 max-w-3xl mx-auto">
                     <div className="flex justify-center mb-4 md:mb-6">
                       <Quote className="w-8 h-8 md:w-10 md:h-10 text-teal-400 opacity-50" />
@@ -475,7 +475,7 @@ export default function SmartPrescriptionPage() {
           </p>
         </div>
       </section>
-
+*/}
       {/* ================= FAQ SECTION ================= */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 max-w-3xl">

@@ -122,7 +122,7 @@ export default function Home() {
             <motion.div variants={fadeInUpScroll} className="md:w-1/2 w-full">
               <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white">
                 <Image
-                  src="/aboutus.png"
+                  src="/home.jpeg"
                   alt="About ARmedico"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700"
