@@ -58,25 +58,21 @@ const itemVariants: Variants = {
 
 // ==================== DATA CONFIGURATION ====================
 
-// Note: Removed 'className="text-teal-500"' from icons here to allow hover effects in the component
 const CORE_OBJECTIVES = [
   {
     title: "Smart Prescription Engine",
     description: "Create digital prescriptions with built-in safety checks, including drug-drug and drug–food interaction alerts.",
     icon: <BrainCircuit size={32} />, 
-   
   },
   {
     title: "Patient Management System",
     description: "Manage patient records, medical history, and treatment data in a structured and accessible way.",
     icon: <Eye size={32} />, 
-    
   },
   {
     title: "Digital Prescription Workflow",
     description: "Generate, store, print, and share prescriptions securely with real-time access across devices.",
     icon: <Stethoscope size={32} />, 
-    
   },
   {
     title: "Multi-Role Access Control",
@@ -120,113 +116,106 @@ const MANAGEMENT_BOARD = [
   {
     name: "Romharshan",
     role: [
-  "Founder",
-  "Solution Architect",
-  "20+ Years Industry Experience"
-],
+      "Founder",
+      "Solution Architect",
+      "20+ Years Industry Experience"
+    ],
     image: "/rh.png",
     bio: "Visionary leader focused on scaling AR/VR healthcare solutions and strategic tech partnerships."
   },
-   {
+  {
     name: "Rashmi A Kanchagar",
-    role: [
-  "Project Manager Advisor",
-  "Certified Scrum Master",
-  "15+ Years Industry Experience"
-],
+    role: "Project Manager",
     image: "/Rashmi A Kanchagar.jpeg", 
     bio: "Managing the development lifecycle of AI-driven prescription modules and cross-platform integration."
   },
-
   {
-  name: "Ashwini Singh",
-  role: [
-  "Senior Full Stack Developer",
-  "Backend & System Architecture",
-  "Cloud & Infrastructure Expertise"
-],
-  image: "/Ashwini.png",
-  bio: "Developing robust backend architecture that manage data and ensure smooth performance of the platform."
-},
- {
+    name: "Ashwini Singh",
+    role: [
+      "Senior Full Stack Developer",
+      "Backend & System Architecture",
+      "Cloud & Infrastructure Expertise"
+    ],
+    image: "/Ashwini.png",
+    bio: "Developing robust backend architecture that manage data and ensure smooth performance of the platform."
+  },
+  {
     name: "Jitendra Gaur ",
     role: [
-  "Infrastructure Head",
-  "Cybersecurity & IT Systems"
-],
+      "Infrastructure Head",
+      "Cybersecurity & IT Systems"
+    ],
     image: "/Jitendra Gaur.jpeg", 
     bio: "Optimizing cloud systems to support low-latency VR streaming and massive AI data processing."
   },
   {
     name: "Chaitali Karale",
-   role: [
-  "Mobile & Web Developer",
-  "Data Analyst"
-],
+    role: [
+      "Mobile & Web Developer",
+      "Data Analyst"
+    ],
     image: "/Chaitali.jpeg", 
     bio: "Training machine learning models to improve the accuracy of digital diagnosis and predictive analytics."
   },
   {
     name: "Sakshi Singh",
- role: [
-  "Full Stack Developer",
-  "Immersive UI Designer"
-],
-  image: "/Sakshi Singh.jpg", 
-  bio: "Building robust full-stack architectures and 3D interfaces for AR/VR, dedicated to streamlining complex medical workflows and healthcare solutions."
+    role: [
+      "Full Stack Developer",
+      "Immersive UI Designer"
+    ],
+    image: "/Sakshi Singh.jpg", 
+    bio: "Building robust full-stack architectures and 3D interfaces for AR/VR, dedicated to streamlining complex medical workflows and healthcare solutions."
   },
   {
     name: "Chaitanya Karale",
-   role: [
-  "Mobile & Application Developer",
-  "AI & Machine Learning Engineer"
-],
+    role: [
+      "Mobile & Application Developer",
+      "AI & Machine Learning Engineer"
+    ],
     image: "/Chaitnya karale.jpg",
     bio: "Specializing in building high-performance AR and VR interfaces for next-gen medical visualization."
   },
-   {
+  {
     name: "Pareeneeta",
     role: [
-  "Data Analyst",
-  "Data Research & Analytics"
-],
+      "Data Analyst",
+      "Data Research & Analytics"
+    ],
     image: "/paree.jpeg",
     bio: "Implementing AI-based threat detection to protect the digital prescription ecosystem from breaches."
   },
- 
- 
 ];
 
 const ADVISORY_BOARD = [
   {
     name: "Dr. Shashikant P Chaudhary",
     role: [
-  "MBBS, MD Dermatology",
-  "Professor & HOD Dermatology",
-  "N S Medical College, Patna, Bihar"
-],
+      "MBBS, MD Dermatology",
+      "Professor & HOD Dermatology",
+      "N S Medical College, Patna, Bihar"
+    ],
     image: "/Dr. Shashikant P Chaudhary.jpeg",
     bio: "Professor & HOD, Dermatology at N S Medical College & Hospital, Patna. Expert in advanced skin care, clinical dermatology, and medical education."
   },
   {
     name: "Dr. Shashidhar Shreeniwas",
     role: [
-  "MBBS, MD, DM Nephrology",
-  "Clinical Director",
-  "HOD Nephrology & Renal Transplant Medicine",
-  "Marengo Asia Hospitals, Gurugram, Haryana"
-],
+      "MBBS, MD, DM Nephrology",
+      "Clinical Director",
+      "HOD Nephrology & Renal Transplant Medicine",
+      "Marengo Asia Hospitals, Gurugram, Haryana"
+    ],
     image: "/Dr. Shashidhar Shreeniwas.jpeg",
     bio: "Clinical Director & HOD, Nephrology at Marengo Asia Hospitals, Gurugram. Specialist in renal care, dialysis, and transplant medicine."
   },
   {
     name: "Dr. Srinjeeta Garg",
-   role: [
-  "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
-  "Assistant Professor, Head Neck Surgical Oncology",
-  "Homi Bhabha Cancer Hospital & Research Centre",
-  "Muzaffarpur, Bihar"
-],
+    role: [
+      "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
+      "Assistant Professor, Head Neck Surgical Oncology",
+      "Homi Bhabha Cancer Hospital & Research Centre",
+      "Muzaffarpur, Bihar"
+    ],
     image: "/Dr. Srinjeeta Garg.jpeg",
     bio: "Assistant Professor at Homi Bhabha Cancer Hospital. Providing expert clinical insights for AI-driven oncology care and surgical precision."
   },
@@ -238,39 +227,39 @@ const ADVISORY_BOARD = [
   },
   {
     name: "Chaitanya Sharma",
-   role: [
-  "IIT Rourkie, IIM Kolkata",
-  "Management Consultant"
-],
+    role: [
+      "IIT Rourkie, IIM Kolkata",
+      "Management Consultant"
+    ],
     image: "/Chaitanya Sharma.jpg",
     bio: "IIT Roorkee & IIM Calcutta Alumnus. Advising on business scaling and technology adoption in healthcare markets."
   },
   {
     name: "Naveen Prakash",
-   role: [
-  "Electronics Engineer",
-  "Training & Development",
-  "30+ Years Industry Experience"
-],
+    role: [
+      "Electronics Engineer",
+      "Training & Development",
+      "30+ Years Industry Experience"
+    ],
     image: "/Naveen.jpeg",
     bio: "Providing strategic guidance on implementing AI-driven workflows, machine learning models, and smart prescription intelligence for the platform."
   },
   {
     name: "Shashi Mohan Sharma",
-   role: [
-  "M.Sc. Organic Chemistry",
-  "Quality Head",
-  "Emami Ltd., Silvassa & Vapi, India"
-],
+    role: [
+      "M.Sc. Organic Chemistry",
+      "Quality Head",
+      "Emami Ltd., Silvassa & Vapi, India"
+    ],
     image: "/Shashi Mohan Sharma.png",
     bio: "Ensuring all AI and AR medical solutions comply with strict pharmaceutical regulations and healthcare quality standards."
   },
   {
     name: "Uday Pratap Sing",
     role: [
-  "Senior Advocate",
-  "Patna High Court"
-],
+      "Senior Advocate",
+      "Patna High Court"
+    ],
     image: "/Uday Pratap Singh.jpeg",
     bio: "Advising on legal frameworks for AI healthcare and digital medical data regulations."
   },
@@ -281,7 +270,7 @@ const ADVISORY_BOARD = [
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-slate-50 font-sans text-slate-800">
+    <main className="min-h-screen bg-slate-50 font-sans text-slate-800 overflow-x-hidden">
       
       {/* ==================== HERO SECTION ==================== */}
       <section className="relative h-[65vh] flex items-center justify-center overflow-hidden">
@@ -296,17 +285,17 @@ export default function About() {
           <div className="absolute inset-0 bg-slate-900/90" />
         </div>
 
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto -mt-10">
+        <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto mt-0 md:-mt-10">
           <motion.div 
             initial="hidden" 
             animate="visible" 
             variants={containerVariants}
           >
-            <motion.span variants={itemVariants} className="inline-block py-1 px-4 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-sm font-bold tracking-widest mb-6">
+            <motion.span variants={itemVariants} className="inline-block py-1 px-4 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-xs md:text-sm font-bold tracking-widest mb-4 md:mb-6">
              SMART PRESCRIPTION SYSTEM
             </motion.span>
             
-            <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <motion.h1 variants={itemVariants} className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight">
              Smart Prescription <br className="hidden md:block" />
               <span className="text-teal-400">AI-Driven Care</span>
             </motion.h1>
@@ -315,12 +304,12 @@ export default function About() {
       </section>
 
      {/* ==================== STATS SECTION ==================== */}
-      <section className="relative z-20 -mt-20 mx-4 md:mx-auto max-w-5xl">
+      <section className="relative z-20 -mt-12 md:-mt-20 mx-4 md:mx-auto max-w-5xl">
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="bg-white rounded-3xl shadow-2xl border border-slate-100 p-8 grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-100 text-center"
+          className="bg-white rounded-3xl shadow-2xl border border-slate-100 p-4 sm:p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 divide-x divide-slate-100 text-center"
         >
           {[
             { label: "Access Control", value: "Multi-Role" },
@@ -329,25 +318,25 @@ export default function About() {
             { label: "Access Control", value: "Secure" },
           ].map((stat, idx) => (
             <div key={idx} className="p-2">
-              <h3 className="text-3xl md:text-4xl font-extrabold text-teal-600 mb-2">{stat.value}</h3>
-              <p className="text-slate-500 text-xs md:text-sm font-bold uppercase tracking-wider">{stat.label}</p>
+              <h3 className="text-xl sm:text-2xl md:text-4xl font-extrabold text-teal-600 mb-2">{stat.value}</h3>
+              <p className="text-slate-500 text-[10px] md:text-sm font-bold uppercase tracking-wider">{stat.label}</p>
             </div>
           ))}
         </motion.div>
       </section>
 
       {/* ==================== WHO WE ARE ==================== */}
-      <section className="pt-24 pb-12 container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
+        <div className="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
           
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative"
           >
-            <div className="relative h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
+            <div className="relative h-[300px] sm:h-[400px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white group">
               <Image 
                 src="/aboutus.png" 
                 alt="AR Surgeon at Work" 
@@ -356,7 +345,6 @@ export default function About() {
               />
               <div className="absolute inset-0 bg-teal-900/20 group-hover:bg-teal-900/10 transition-colors duration-500"></div>
             </div>
-           
           </motion.div>
 
           <motion.div 
@@ -364,10 +352,10 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:w-1/2 space-y-8"
+            className="w-full lg:w-1/2 space-y-6 md:space-y-8"
           >
             <div className="space-y-3">
-              <span className="text-teal-600 font-bold uppercase tracking-widest text-sm flex items-center gap-2">
+              <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm flex items-center gap-2">
                 <span className="w-8 h-0.5 bg-teal-600"></span> Leading Innovation
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-slate-900 leading-tight">
@@ -375,10 +363,10 @@ export default function About() {
               </h2>
             </div>
             
-            <p className="text-slate-600 text-lg leading-relaxed">
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">
              At ARmedico, we are building a smarter way to manage healthcare through digital prescriptions and intelligent safety checks. Our platform helps hospitals and clinics streamline patient records, prescriptions, and daily workflows while ensuring safer treatments with AI-based drug safety analysis.
             </p>
-            <p className="text-slate-600 text-lg leading-relaxed">
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">
               Our mission is to empower medical professionals with a reliable digital prescription system that enhances efficiency and accuracy in overall patient care. We focus on simplifying clinical workflows while maintaining secure and structured healthcare data.
             </p>
 
@@ -388,8 +376,8 @@ export default function About() {
                 "Secure digital prescription system",
                 "Structured patient record management"
               ].map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-slate-800 font-medium">
-                  <CheckCircle2 className="text-teal-500 flex-shrink-0 mt-1" size={20} />
+                <li key={idx} className="flex items-start gap-3 text-slate-800 font-medium text-sm md:text-base">
+                  <CheckCircle2 className="text-teal-500 flex-shrink-0 mt-0.5" size={20} />
                   {item}
                 </li>
               ))}
@@ -399,24 +387,25 @@ export default function About() {
       </section>
 
       {/* ==================== CORE CAPABILITIES ==================== */}
-      <section className="py-20 bg-slate-50">
-        <div className="container mx-auto px-6">
-            <div className="text-center max-w-3xl mx-auto mb-16">
+      <section className="py-16 md:py-20 bg-slate-50">
+        <div className="container mx-auto px-4 md:px-6">
+            <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Our Ecosystem</span>
-                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6">Core Platform Capabilities</h2>
-                    <p className="text-slate-500 text-lg">
+                    <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">Our Ecosystem</span>
+                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-4 md:mb-6">Core Platform Capabilities</h2>
+                    <p className="text-slate-500 text-base md:text-lg">
                     We specialize in high-impact medical technologies designed for the Next-gen healthcare facilities.
                     </p>
                 </motion.div>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Changed to grid-cols-1 on base mobile, sm:grid-cols-2 on large phones */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {CORE_OBJECTIVES.map((obj, idx) => (
                     <motion.div 
                         key={idx}
@@ -424,18 +413,14 @@ export default function About() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: idx * 0.1 }}
-                        className="bg-white p-8 rounded-3xl border border-slate-200 hover:border-teal-300 shadow-sm hover:shadow-xl transition-all duration-300 group"
+                        className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 hover:border-teal-300 shadow-sm hover:shadow-xl transition-all duration-300 group"
                     >
-                        {/* Icon Container Update:
-                           - Default: bg-teal-50, text-teal-500 (Green Icon on Light Green BG)
-                           - Hover: group-hover:bg-teal-500, group-hover:text-white (White Icon on Green BG)
-                        */}
                         <div className="mb-6 p-4 rounded-2xl w-fit bg-teal-50 text-teal-500 group-hover:bg-teal-500 group-hover:text-white transition-colors duration-300">
                              {obj.icon}
                         </div>
                         
-                        <h3 className="text-xl font-bold text-slate-900 mb-3">{obj.title}</h3>
-                        <p className="text-slate-600 leading-relaxed mb-4">{obj.description}</p>
+                        <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3">{obj.title}</h3>
+                        <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">{obj.description}</p>
                        
                     </motion.div>
                 ))}
@@ -443,149 +428,143 @@ export default function About() {
         </div>
       </section>
 
-
-     {/* ==================== ADVISORY BOARD ==================== */}
-{/* ==================== ADVISORY PANEL ==================== */}
-<section className="pt-24 pb-12 container mx-auto px-6">
-  <div className="text-center max-w-3xl mx-auto mb-20">
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <span className="text-teal-600 font-bold uppercase tracking-widest text-sm"> Strategic Insight</span>
-                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6"> Honorary Advisory Panel</h2>
-      <p className="text-slate-500 text-base max-w-xl mx-auto">
-        Renowned medical experts ensuring our clinical tools align with reality.
-      </p>
-    </motion.div>
-  </div>
-
-  <motion.div 
-    variants={containerVariants}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    className="grid grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-12"
-  >
-    {ADVISORY_BOARD.map((member, idx) => (
-      <motion.div 
-        key={idx} 
-        variants={itemVariants}
-        className="group flex flex-col items-center text-center"
-      >
-        {/* IMAGE */}
-        <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
-          
-          <MemberPhoto 
-            src={member.image}
-            fallback="/doctorplaceholder.png"
-            alt={member.name}
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-          />
-
+      {/* ==================== ADVISORY PANEL ==================== */}
+      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm"> Strategic Insight</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-4 md:mb-6"> Honorary Advisory Panel</h2>
+            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto">
+              Renowned medical experts ensuring our clinical tools align with reality.
+            </p>
+          </motion.div>
         </div>
 
-        {/* NAME */}
-        <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
-          {member.name}
-        </h3>
+        {/* Changed to 1 column on tiny phones, 2 on medium, 4 on desktop */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 md:gap-y-20 gap-x-6 md:gap-x-12"
+        >
+          {ADVISORY_BOARD.map((member, idx) => (
+            <motion.div 
+              key={idx} 
+              variants={itemVariants}
+              className="group flex flex-col items-center text-center"
+            >
+              {/* IMAGE */}
+              <div className="relative w-32 h-32 md:w-44 md:h-44 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
+                <MemberPhoto 
+                  src={member.image}
+                  fallback="/doctorplaceholder.png"
+                  alt={member.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
 
-        {/* ROLE */}
-      <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
-  {Array.isArray(member.role) ? (
-    member.role.map((line, i) => (
-      <span key={i} className="block">
-        {line}
-      </span>
-    ))
-  ) : (
-    <span>{member.role}</span>
-  )}
-</div>
-      </motion.div>
-    ))}
-  </motion.div>
-</section>
+              {/* NAME */}
+              <h3 className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+                {member.name}
+              </h3>
 
-{/* ==================== INNOVATION TEAM ==================== */}
-<section className="py-24 container mx-auto px-6 border-t border-slate-100">
-  <div className="text-center max-w-3xl mx-auto mb-20">
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
+              {/* ROLE */}
+              <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+                {Array.isArray(member.role) ? (
+                  member.role.map((line, i) => (
+                    <span key={i} className="block">
+                      {line}
+                    </span>
+                  ))
+                ) : (
+                  <span>{member.role}</span>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
 
-        <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">Tech Leadership</span>
-                    <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-6">Innovation Team</h2>
-      <p className="text-slate-500 text-base max-w-xl mx-auto">
-        The visionaries building the next frontier of digital medicine.
-      </p>
-    </motion.div>
-  </div>
+      {/* ==================== INNOVATION TEAM ==================== */}
+      <section className="py-16 md:py-24 container mx-auto px-4 md:px-6 border-t border-slate-100">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">Tech Leadership</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-4 md:mb-6">Innovation Team</h2>
+            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto">
+              The visionaries building the next frontier of digital medicine.
+            </p>
+          </motion.div>
+        </div>
 
-  <motion.div 
-    variants={containerVariants}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    className="grid grid-cols-2 lg:grid-cols-4 gap-y-20 gap-x-12"
-  >
-    {MANAGEMENT_BOARD.map((member, idx) => (
-      <motion.div 
-        key={idx} 
-        variants={itemVariants}
-        className="group flex flex-col items-center text-center"
-      >
-       <div className="group flex flex-col items-center text-center">
-  
-  {/* IMAGE */}
-  <div className="relative w-36 h-36 md:w-44 md:h-44 mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
-    
-    <MemberPhoto 
-      src={member.image}
-      fallback="/teamplaceholder.jpeg"
-      alt={member.name}
-      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-    />
+        {/* Changed to 1 column on tiny phones, 2 on medium, 4 on desktop */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 md:gap-y-20 gap-x-6 md:gap-x-12"
+        >
+          {MANAGEMENT_BOARD.map((member, idx) => (
+            <motion.div 
+              key={idx} 
+              variants={itemVariants}
+              className="group flex flex-col items-center text-center"
+            >
+              <div className="group flex flex-col items-center text-center">
+        
+                {/* IMAGE */}
+                <div className="relative w-32 h-32 md:w-44 md:h-44 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
+                  <MemberPhoto 
+                    src={member.image}
+                    fallback="/teamplaceholder.jpeg"
+                    alt={member.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                  />
+                </div>
 
-  </div>
+                {/* NAME */}
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+                  {member.name}
+                </h3>
 
-  {/* NAME */}
-  <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
-    {member.name}
-  </h3>
+                {/* ROLE */}
+                <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+                  {Array.isArray(member.role) ? (
+                    member.role.map((line: string, i: number) => (
+                      <span key={i} className="block">
+                        {line}
+                      </span>
+                    ))
+                  ) : (
+                    <span>{member.role}</span>
+                  )}
+                </div>
 
-  {/* ROLE */}
- <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[9px] mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
-  {Array.isArray(member.role) ? (
-    member.role.map((line: string, i: number) => (
-      <span key={i} className="block">
-        {line}
-      </span>
-    ))
-  ) : (
-    <span>{member.role}</span>
-  )}
-</div>
-
-</div>
-      </motion.div>
-    ))}
-  </motion.div>
-</section>
-
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </section>
 
       {/* ==================== WHY WE STARTED ==================== */}
-      <section className="py-20 bg-white border-y border-slate-200">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-teal-600 font-bold uppercase tracking-widest text-sm">The Evolution</span>
+      <section className="py-16 md:py-20 bg-white border-y border-slate-200">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">The Evolution</span>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3">Our Vision: AI & AR in Healthcare</h2>
-            <p className="text-slate-500 mt-4 text-lg">Overcoming the limitations of analog healthcare through deep technology.</p>
+            <p className="text-slate-500 mt-4 text-base md:text-lg">Overcoming the limitations of analog healthcare through deep technology.</p>
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-10">
@@ -593,21 +572,21 @@ export default function About() {
                initial={{ opacity: 0, x: -30 }}
                whileInView={{ opacity: 1, x: 0 }}
                viewport={{ once: true }}
-               className="bg-red-50 p-8 rounded-3xl border border-red-100 w-full md:w-1/2 lg:w-[45%] shadow-sm hover:shadow-md transition-all"
+               className="bg-red-50 p-6 md:p-8 rounded-3xl border border-red-100 w-full md:w-1/2 lg:w-[45%] shadow-sm hover:shadow-md transition-all"
             >
-               <h3 className="text-2xl font-bold text-red-900 mb-6 flex items-center gap-3">
-                 <XCircle className="text-red-500" /> Static Medicine
+               <h3 className="text-xl md:text-2xl font-bold text-red-900 mb-4 md:mb-6 flex items-center gap-3">
+                 <XCircle className="text-red-500 w-6 h-6 shrink-0" /> Static Medicine
                </h3>
                <ul className="space-y-4">
-                 <li className="flex gap-4 text-red-800/80">
+                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Manual prescription errors and limited interaction checks 
                  </li>
-                 <li className="flex gap-4 text-red-800/80">
+                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Fragmented patient records and workflows  
                  </li>
-                 <li className="flex gap-4 text-red-800/80">
+                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Limited visualization during complex procedures
                  </li>
@@ -623,21 +602,21 @@ export default function About() {
                initial={{ opacity: 0, x: 30 }}
                whileInView={{ opacity: 1, x: 0 }}
                viewport={{ once: true }}
-               className="bg-teal-50 p-8 rounded-3xl border border-teal-100 w-full md:w-1/2 lg:w-[45%] shadow-lg hover:shadow-xl transition-all"
+               className="bg-teal-50 p-6 md:p-8 rounded-3xl border border-teal-100 w-full md:w-1/2 lg:w-[45%] shadow-lg hover:shadow-xl transition-all"
             >
-               <h3 className="text-2xl font-bold text-teal-900 mb-6 flex items-center gap-3">
-                 <CheckCircle2 className="text-teal-600" /> The Intelligent Way
+               <h3 className="text-xl md:text-2xl font-bold text-teal-900 mb-4 md:mb-6 flex items-center gap-3">
+                 <CheckCircle2 className="text-teal-600 w-6 h-6 shrink-0" /> The Intelligent Way
                </h3>
                <ul className="space-y-4">
-                 <li className="flex gap-4 text-teal-900/80">
+                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                   Smart prescription systems with precise safety checks 
                  </li>
-                 <li className="flex gap-4 text-teal-900/80">
+                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                    Digital workflows replacing manual processes  
                  </li>
-                 <li className="flex gap-4 text-teal-900/80">
+                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                    AR-enabled medical visualization and AI-assisted healthcare
                  </li>
@@ -647,76 +626,22 @@ export default function About() {
         </div>
       </section>
 
-      {/* ==================== VISION & MISSION ==================== */}
-      {/*
-      <section className="py-24 bg-slate-50 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-100 -skew-x-12 z-0 opacity-50" />
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 gap-10"
-          >
-            <motion.div variants={itemVariants} className="group p-10 bg-white rounded-3xl border border-slate-200 hover:border-teal-200 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
-              <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shadow-sm mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                <Eye className="w-8 h-8" />
-              </div>
-              <h3 className="text-3xl font-bold text-slate-900 mb-4">The Future of AR in Healthcare</h3>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                We envision a future where human expertise is enhanced by intelligent systems — 
-where doctors are supported by AI insights and AR-assisted visualization helps 
-simplify complex medical understanding.
-
-Our goal is to bridge clinical decision-making with next-generation technology, creating a collaborative environment that enhances precision, clarity in patient care.
-              </p>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="group p-10 bg-slate-900 rounded-3xl border border-slate-800 text-white shadow-2xl hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-16 h-16 bg-slate-800 text-teal-400 rounded-2xl flex items-center justify-center shadow-inner mb-8 group-hover:bg-teal-500 group-hover:text-white transition-all">
-                <Target className="w-8 h-8" />
-              </div>
-              <h3 className="text-3xl font-bold mb-6">Our Technology Mission</h3>
-              <ul className="space-y-4 text-slate-300">
-                <li className="flex gap-4 items-center group-hover:translate-x-2 transition-transform">
-                  <span className="w-2 h-2 bg-teal-400 rounded-full"></span> 
-                 Build intelligent prescription systems with advanced safety checks
-                </li>
-                <li className="flex gap-4 items-center group-hover:translate-x-2 transition-transform delay-75">
-                  <span className="w-2 h-2 bg-teal-400 rounded-full"></span> 
-                 Enable future-ready AR/VR healthcare tools for better visualization  
-                </li>
-                <li className="flex gap-4 items-center group-hover:translate-x-2 transition-transform delay-100">
-                  <span className="w-2 h-2 bg-teal-400 rounded-full"></span> 
-                  Continuously improve clinical workflows through smart automation  
-                </li>
-              </ul>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-*/}
      {/* ==================== CTA SECTION ==================== */}
-      <section className="py-20 bg-slate-900 text-white overflow-hidden relative">
+      <section className="py-16 md:py-20 bg-slate-900 text-white overflow-hidden relative">
          <div className="absolute top-0 left-0 w-full h-full opacity-20">
             <Image src="/herobg.jpg" alt="bg" fill className="object-cover grayscale" />
          </div>
          
-         <div className="container mx-auto px-6 relative z-10 text-center">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">Innovate Your Practice</h2>
-            <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-10">
+         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Innovate Your Practice</h2>
+            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-8 md:mb-10">
                Build a smarter, faster, and more connected healthcare system.
 From digital prescriptions to intelligent clinical workflows — everything in one platform.
             </p>
             
-           
-            
-
- <Link href="/contact">
+            <Link href="/contact">
                   <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2 mx-auto">
-                   Partner With Us  
+                     Partner With Us  
                   </button>
                 </Link>
          </div>
