@@ -246,46 +246,81 @@ export default function PatientPortalPage() {
       </section>
 
       {/* ================= TELEMEDICINE HIGHLIGHT ================= */}
-      <section className="py-20 bg-white overflow-hidden border-y border-slate-100">
-          <div className="container mx-auto px-6">
-              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll} className="bg-slate-900 rounded-3xl p-8 md:p-16 relative overflow-hidden text-white shadow-2xl">
-                  {/* Background Elements */}
-                  <div className="absolute top-0 right-0 w-full md:w-1/2 h-full opacity-30">
-                       <Image src="/herobg.jpg" alt="Video Call" fill className="object-cover" />
-                  </div>
-                  {/* Strengthened gradient to prevent text bleeding */}
-                  <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-slate-900 via-slate-900/95 to-transparent z-10"></div>
-                  
-                  {/* Changed max-w-xl to max-w-lg to contain text strictly to the left */}
-                  <div className="relative z-20 max-w-lg">
-                      <div className="flex items-center gap-2 text-teal-400 font-bold mb-4 uppercase text-xs tracking-widest bg-teal-900/30 w-fit px-3 py-1 rounded-full border border-teal-500/30">
-                          <Video className="w-4 h-4" /> Built-in Telemedicine
-                      </div>
-                      <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">Consult Patients from Anywhere.</h2>
-                      <p className="text-slate-300 text-lg mb-8 leading-relaxed">
-                          Expand your practice beyond your city with secure HD video consultations and seamless payment collection before the session begins.
-                      </p>
-                      
-                      <div className="space-y-4">
-                          <div className="flex items-center gap-4">
-                              <div className="p-2 bg-slate-800 border border-slate-700 rounded-lg shrink-0"><ShieldCheck className="w-5 h-5 text-teal-400"/></div>
-                              <p className="text-sm text-slate-300">Payments settled directly to your bank account (T+1).</p>
-                          </div>
-                          <div className="flex items-center gap-4">
-                              <div className="p-2 bg-slate-800 border border-slate-700 rounded-lg shrink-0"><MessageCircle className="w-5 h-5 text-blue-400"/></div>
-                              <p className="text-sm text-slate-300">Share reports, images, and notes instantly during consultations.</p>
-                          </div>
-                      </div>
-                      
-                      <Link href="https://dashboard.armedico.com/signup" target="_blank" rel="noopener noreferrer">
-                        <button className="mt-10 px-8 py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2">
-                          Start Online Consultations <ArrowRight size={18} />
-                        </button>
-                      </Link>
-                  </div>
-              </motion.div>
+   <section className="py-14 md:py-20 bg-white overflow-hidden border-y border-slate-100">
+  <div className="container mx-auto px-4 md:px-6">
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeInUpScroll}
+      className="bg-slate-900 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 relative overflow-hidden text-white shadow-2xl flex items-center justify-center"
+    >
+      {/* Background */}
+      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full opacity-20 md:opacity-30">
+        <Image src="/herobg.jpg" alt="Video Call" fill className="object-cover" />
+      </div>
+
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-slate-900 via-slate-900/95 to-transparent z-10"></div>
+
+      {/* Subtle Glow (smaller on mobile) */}
+      <div className="absolute right-0 top-0 w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-teal-500/10 blur-3xl rounded-full"></div>
+
+      {/* Content */}
+      <div className="relative z-20 max-w-xl md:max-w-2xl mx-auto text-center">
+        
+        {/* Badge */}
+        <div className="flex items-center justify-center gap-2 text-teal-400 font-semibold mb-3 md:mb-4 uppercase text-[10px] md:text-xs tracking-widest bg-teal-900/30 w-fit px-3 py-1 rounded-full border border-teal-500/30 mx-auto">
+          <Video className="w-3 h-3 md:w-4 md:h-4" />
+          Built-in Telemedicine
+        </div>
+
+        {/* Heading */}
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight">
+          Consult Patients from Anywhere.
+        </h2>
+
+        {/* Description */}
+        <p className="text-slate-300 text-sm sm:text-base md:text-lg mb-6 md:mb-8 leading-relaxed px-2 md:px-0">
+          Expand your practice beyond your city with secure HD video consultations and seamless payment collection before the session begins.
+        </p>
+
+        {/* Features */}
+        <div className="space-y-3 md:space-y-4">
+          
+          <div className="flex items-start md:items-center gap-3 md:gap-4 justify-center text-left max-w-md mx-auto">
+            <div className="p-2 bg-slate-800 border border-slate-700 rounded-lg shrink-0">
+              <ShieldCheck className="w-4 h-4 md:w-5 md:h-5 text-teal-400" />
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Payments settled directly to your bank account (T+1).
+            </p>
           </div>
-      </section>
+
+          <div className="flex items-start md:items-center gap-3 md:gap-4 justify-center text-left max-w-md mx-auto">
+            <div className="p-2 bg-slate-800 border border-slate-700 rounded-lg shrink-0">
+              <MessageCircle className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Share reports, images, and notes instantly during consultations.
+            </p>
+          </div>
+
+        </div>
+
+        {/* CTA */}
+        <Link href="https://dashboard.armedico.com/signup">
+          <button className="mt-8 md:mt-10 px-6 md:px-8 py-3 md:py-4 bg-teal-500 hover:bg-teal-400 text-white font-bold text-sm md:text-base rounded-full transition-all shadow-lg flex items-center gap-2 mx-auto">
+            Start Online Consultations <ArrowRight size={16} className="md:w-[18px] md:h-[18px]" />
+          </button>
+        </Link>
+
+      </div>
+    </motion.div>
+  </div>
+</section>
+
+      
 
       {/* ================= FAQ SECTION ================= */}
       <section className="py-20 bg-slate-50">
