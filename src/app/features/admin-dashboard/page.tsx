@@ -207,62 +207,82 @@ export default function AdminDashboardPage() {
       </section>
 
       {/* ================= ANALYTICS PREVIEW ================= */}
-      <section className="py-20 bg-white border-y border-slate-100">
-        <div className="container mx-auto px-6">
-            <div className="flex flex-col lg:flex-row gap-16 items-center">
-                
-                <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInLeft} className="lg:w-1/3">
-                    <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-50 px-3 py-1 rounded-full border border-teal-100">Insights</span>
-                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-4 mb-6">Data that drives decisions.</h2>
-                    <p className="text-slate-600 leading-relaxed mb-8">
-                        Analyze patient footfall, peak hours, and treatment trends with real-time insights from your dashboard.
-                    </p>
-                    
-                    <div className="space-y-4">
-                        <div className="p-5 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-teal-200 hover:shadow-md transition-all flex items-center gap-4">
-                            <div className="p-3 bg-teal-50 text-teal-600 rounded-xl">
-                                <Download className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-slate-800">Export Data</h4>
-                                <p className="text-xs text-slate-500 leading-relaxed">Export reports in Excel, PDF, or CSV formats for easy analysis and sharing. </p>
-                            </div>
-                        </div>
-                        <div className="p-5 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-purple-200 hover:shadow-md transition-all flex items-center gap-4">
-                            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
-                                <Bell className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-slate-800">Smart Alerts</h4>
-                                <p className="text-xs text-slate-500 leading-relaxed">Get real-time alerts for low stock, cancellations, and important updates. </p>
-                            </div>
-                        </div>
-                    </div>
-                </motion.div>
+     <section className="py-20 bg-white border-y border-slate-100">
+  <div className="container mx-auto px-6">
+    <div className="flex flex-col lg:flex-row gap-16 items-center">
+      
+      {/* LEFT CONTENT */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeInLeft}
+        className="lg:w-1/2"
+      >
+        <span className="text-teal-600 font-bold uppercase tracking-widest text-xs bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
+          Insights
+        </span>
 
-                <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInRight} className="lg:w-2/3 w-full">
-                    <div className="relative aspect-video w-full bg-slate-900 rounded-2xl overflow-hidden p-4 md:p-8 flex items-end justify-between shadow-2xl border-4 border-white">
-                         <div className="absolute inset-0 opacity-20">
-                             <Image src="/herobg.jpg" alt="Graph BG" fill className="object-cover" />
-                             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
-                         </div>
-                         
-                         {/* CSS Bars for Graph */}
-                         <div className="relative z-10 w-full flex items-end justify-between h-4/5 gap-2">
-                             {[40, 65, 45, 80, 55, 90, 70].map((h, i) => (
-                                 <div key={i} className="w-full bg-teal-500 rounded-t-lg relative group transition-all duration-500 hover:bg-teal-400 shadow-[0_0_15px_rgba(20,184,166,0.3)]" style={{height: `${h}%`}}>
-                                     <div className="absolute -top-10 md:-top-12 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] md:text-xs font-bold px-2 md:px-3 py-1 md:py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
-                                         {h*10} Patients
-                                     </div>
-                                 </div>
-                             ))}
-                         </div>
-                    </div>
-                </motion.div>
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-4 mb-6">
+          Data that drives decisions.
+        </h2>
 
+        <p className="text-slate-600 leading-relaxed mb-8">
+          Analyze patient footfall, peak hours, and treatment trends with real-time insights from your dashboard.
+        </p>
+
+        <div className="space-y-4">
+          <div className="p-5 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-teal-200 hover:shadow-md transition-all flex items-center gap-4">
+            <div className="p-3 bg-teal-50 text-teal-600 rounded-xl">
+              <Download className="w-6 h-6" />
             </div>
+            <div>
+              <h4 className="font-bold text-slate-800">Export Data</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Export reports in Excel, PDF, or CSV formats for easy analysis and sharing.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-5 bg-white rounded-2xl shadow-sm border border-slate-100 hover:border-purple-200 hover:shadow-md transition-all flex items-center gap-4">
+            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+              <Bell className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-bold text-slate-800">Smart Alerts</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Get real-time alerts for low stock, cancellations, and important updates.
+              </p>
+            </div>
+          </div>
         </div>
-      </section>
+      </motion.div>
+
+      {/* RIGHT IMAGE */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeInRight}
+        className="lg:w-1/2 w-full flex justify-center"
+      >
+        <div className="relative w-full max-w-lg">
+          <Image
+            src="/analytics.png"
+            alt="Analytics Dashboard"
+            width={800}
+            height={500}
+            className="rounded-2xl shadow-xl border border-slate-100"
+          />
+
+          {/* Optional Glow Effect */}
+          <div className="absolute -z-10 top-10 right-10 w-[300px] h-[300px] bg-teal-400/10 blur-3xl rounded-full"></div>
+        </div>
+      </motion.div>
+
+    </div>
+  </div>
+</section>
 
       {/* ================= FAQ SECTION ================= */}
       <section className="py-20 bg-slate-50">

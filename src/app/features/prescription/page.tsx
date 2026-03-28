@@ -379,21 +379,19 @@ export default function SmartPrescriptionPage() {
               <div className="relative aspect-square md:aspect-video bg-slate-100 rounded-2xl md:rounded-3xl overflow-hidden shadow-xl md:shadow-2xl border-4 border-slate-200">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <Image
-                    src="/template.webp"
+                    src="/prescription.jpeg"
                     alt={activeTab}
                     fill
                     className="object-cover transition-opacity duration-500"
                   />
-                  <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 bg-white/90 backdrop-blur px-4 py-2 md:px-6 md:py-3 rounded-lg md:rounded-xl shadow-lg">
-                    <p className="font-bold text-slate-800 uppercase text-[10px] md:text-xs tracking-wider">Live Prescription Workflow</p>
-                    <p className="text-teal-600 font-bold text-sm md:text-lg capitalize">{activeTab.replace('-', ' ')} Templates Mode Active</p>
-                  </div>
+                  
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+      
 
       {/* ================= TESTIMONIALS ================= 
       <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
