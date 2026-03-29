@@ -9,14 +9,10 @@ import {
   ArrowRight,
   Zap,
   ShieldCheck,
-  FileText,
   Activity,
   Database,
-  BrainCircuit,
   Share2,
-  Printer,
   History,
-  AlertTriangle,
   Play,
   Plus,
   Minus,
@@ -34,6 +30,12 @@ const fadeInLeft: Variants = {
 const fadeInRight: Variants = {
   hidden: { opacity: 0, x: 40 },
   visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+// Added the missing animation variant here!
+const fadeInUpScroll: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
 };
 // ======================================================
 
@@ -109,22 +111,21 @@ export default function SmartPrescriptionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-teal-100 selection:text-teal-900">
+    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
       {/* ================= HERO SECTION ================= */}
-      <section className="relative flex items-center overflow-hidden py-16 md:py-24 bg-slate-900">
+      <section className="relative h-auto min-h-screen md:min-h-[600px] md:h-[85vh] md:flex md:items-center overflow-hidden pt-28 pb-16 md:pt-0 md:pb-0 bg-slate-900">
         <div className="absolute inset-0 z-0">
           <Image src="/herobg.jpg" alt="AR Medico Background" fill className="object-cover" priority />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-slate-900" />
         </div>
-        <div className="container relative z-10 mx-auto px-2 md:px-6 text-white">
+        <div className="container relative z-10 mx-auto px-4 md:px-6 text-white">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
 
-            {/* Adjusted space-y from 6 to 4/6 for better flow */}
             <motion.div initial="hidden" animate="visible" variants={fadeInLeft} className="space-y-4 md:space-y-6 text-center md:text-left">
               <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 text-[10px] md:text-xs font-bold tracking-widest uppercase">
                 <span className="w-2 h-2 bg-teal-400 rounded-full animate-pulse"></span>
@@ -141,7 +142,6 @@ export default function SmartPrescriptionPage() {
               </p>
 
               <div className="flex flex-row flex-wrap gap-3 md:gap-4 pt-2 justify-center md:justify-start">
-               
                 <Link href="https://dashboard.armedico.com/signup">
                   <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2">
                     Start Free Trial <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
@@ -149,27 +149,23 @@ export default function SmartPrescriptionPage() {
                 </Link>
 
                 <a 
-  href="/medico.mp4" 
-  target="_blank" 
-  rel="noopener noreferrer" 
-  className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold rounded-full transition-all flex items-center justify-center gap-2 text-sm md:text-base h-[48px]"
->
-  <Play className="w-4 h-4 md:w-5 md:h-5" /> 
-  Watch Demo
-</a>
-
-
-
-
+                  href="/medico.mp4" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold rounded-full transition-all flex items-center justify-center gap-2 text-sm md:text-base h-[48px]"
+                >
+                  <Play className="w-4 h-4 md:w-5 md:h-5" /> 
+                  Watch Demo
+                </a>
               </div>
 
               <div className="pt-2 md:pt-4 space-y-1">
                 <p className="text-xs text-slate-400">No credit card required • Setup in under 5 minutes</p>
-                <p className="text-xs sm:text-sm text-slate-300">⭐ ⭐ ⭐ ⭐ ⭐ Trusted by <strong className="text-white">10,000+</strong> doctors</p>
+               
               </div>
             </motion.div>
 
-            <motion.div initial="hidden" animate="visible" variants={fadeInRight} className="hidden md:flex justify-end items-center relative h-[400px] lg:h-[450px]">
+            <motion.div initial="hidden" animate="visible" variants={fadeInRight} className="flex justify-center md:justify-end items-center relative w-full mt-8 md:mt-0">
               <div className="bg-slate-800 rounded-2xl p-2 shadow-2xl border border-slate-700 transform lg:-rotate-2 hover:rotate-0 transition-all duration-500 w-full max-w-md">
                 <div className="bg-slate-900 rounded-xl overflow-hidden relative aspect-video md:aspect-[4/3]">
                   <Image src="/preshero.webp" alt="Smart Prescription Interface" fill priority className="object-cover opacity-90" />
@@ -187,6 +183,7 @@ export default function SmartPrescriptionPage() {
                 </div>
               </div>
             </motion.div>
+
           </div>
         </div>
       </section>
@@ -195,20 +192,20 @@ export default function SmartPrescriptionPage() {
       <section className="relative z-20 -mt-8 md:-mt-16 px-4 md:px-6">
         <div className="container mx-auto max-w-5xl">
           <div className="bg-white rounded-2xl md:rounded-3xl shadow-xl border border-slate-100 p-4 md:p-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-4 items-center">
-              <div className="text-center px-2 md:border-r border-slate-100 last:border-0">
+            <div className="grid grid-cols-2 md:grid-cols-4 items-center">
+              <div className="text-center py-4 md:py-0 px-2 border-b md:border-b-0 border-r border-slate-100">
                 <h3 className="text-xl md:text-3xl font-black text-teal-500 mb-1">30s</h3>
                 <p className="text-slate-500 text-[9px] md:text-xs font-bold uppercase tracking-wider">Avg. Time</p>
               </div>
-              <div className="text-center px-2 md:border-r border-slate-100 last:border-0 border-l border-slate-100 md:border-l-0">
+              <div className="text-center py-4 md:py-0 px-2 border-b md:border-b-0 md:border-r border-slate-100">
                 <h3 className="text-xl md:text-3xl font-black text-teal-500 mb-1">Always</h3>
                 <p className="text-slate-500 text-[9px] md:text-xs font-bold uppercase tracking-wider">Legible</p>
               </div>
-              <div className="text-center px-2 md:border-r border-slate-100 last:border-0 border-t border-slate-100 md:border-t-0 pt-2 md:pt-0">
+              <div className="text-center py-4 md:py-0 px-2 border-r border-slate-100">
                 <h3 className="text-xl md:text-3xl font-black text-teal-500 mb-1">20k+</h3>
                 <p className="text-slate-500 text-[9px] md:text-xs font-bold uppercase tracking-wider">Medicines</p>
               </div>
-              <div className="text-center px-2 border-l border-t border-slate-100 md:border-l-0 md:border-t-0 pt-2 md:pt-0">
+              <div className="text-center py-4 md:py-0 px-2">
                 <h3 className="text-xl md:text-3xl font-black text-teal-500 mb-1">AI Alerts</h3>
                 <p className="text-slate-500 text-[9px] md:text-xs font-bold uppercase tracking-wider">Interaction</p>
               </div>
@@ -218,10 +215,8 @@ export default function SmartPrescriptionPage() {
       </section>
 
       {/* ================= PROBLEM vs SOLUTION ================= */}
-      {/* Reduced top padding here since the stats box is pulled up */}
       <section className="pt-12 md:pt-16 pb-16 md:pb-24 bg-white">
         <div className="container mx-auto px-4">
-          {/* Reduced mb-20 to mb-12 to remove excess gap */}
           <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
             <h2 className="text-xs md:text-sm font-bold text-teal-600 uppercase tracking-widest mb-3">Why Upgrade?</h2>
             <h3 className="text-2xl md:text-4xl font-bold text-slate-900 mb-4 md:mb-6">Upgrade from Paper to Smart Prescriptions</h3>
@@ -240,15 +235,15 @@ export default function SmartPrescriptionPage() {
                 </h4>
                 <ul className="space-y-4 md:space-y-5 flex-grow">
                   <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                    <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+                    <span className="text-red-500 text-xl font-bold leading-none mt-0.5">×</span> 
                     <span>Hand-written errors increase patient risk. Handwritten prescriptions can be unclear or misinterpreted.</span>
                   </li>
                   <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                    <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+                    <span className="text-red-500 text-xl font-bold leading-none mt-0.5">×</span> 
                     <span>No structured access to patient medication history.</span>
                   </li>
                   <li className="flex items-start gap-3 text-sm md:text-base text-slate-600">
-                    <span className="text-red-500 text-xl font-bold leading-none">×</span> 
+                    <span className="text-red-500 text-xl font-bold leading-none mt-0.5">×</span> 
                     <span>Time wasted on repetitive manual writing.</span>
                   </li>
                 </ul>
@@ -328,20 +323,20 @@ export default function SmartPrescriptionPage() {
 
             <div className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 group">
               <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
-                <div className="p-2 md:p-3 bg-blue-100 text-blue-600 rounded-lg md:rounded-xl">
+                <div className="p-2 md:p-3 bg-blue-100 text-blue-600 rounded-lg md:rounded-xl flex-shrink-0">
                   <Database className="w-5 h-5 md:w-6 md:h-6" />
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-slate-800">20k+ Medicines Database</h3>
+                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-tight">20k+ Medicines Database</h3>
               </div>
               <p className="text-slate-500 text-xs md:text-sm">Access a comprehensive Indian drug database with brands, generics, dosages, and formulations.</p>
             </div>
 
             <div className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 group">
               <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
-                <div className="p-2 md:p-3 bg-teal-100 text-teal-600 rounded-lg md:rounded-xl">
+                <div className="p-2 md:p-3 bg-teal-100 text-teal-600 rounded-lg md:rounded-xl flex-shrink-0">
                   <Zap className="w-5 h-5 md:w-6 md:h-6" />
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-slate-800">Quick Presets & Favorites</h3>
+                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-tight">Quick Presets & Favorites</h3>
               </div>
               <p className="text-slate-500 text-xs md:text-sm">Save commonly used medicines and combinations for faster prescribing.</p>
             </div>
@@ -353,8 +348,8 @@ export default function SmartPrescriptionPage() {
       <section className="py-16 md:py-24 bg-white overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-8 md:gap-12 items-center">
-            <div className="lg:w-1/2 w-full text-center lg:text-left">
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4 md:mb-6">Prescribe Faster. <br className="hidden md:block" /> Manage Smarter.</h2>
+            <div className="w-full lg:w-1/2 text-center lg:text-left">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-6 md:mb-8">Prescribe Faster. <br className="hidden md:block" /> Manage Smarter.</h2>
               <div className="space-y-3 md:space-y-4 text-left">
                 {[
                   { id: "custom", label: "Custom Prescription Designs", desc: "Add your clinic logo, header, and footer to create professional, branded prescriptions." },
@@ -364,18 +359,18 @@ export default function SmartPrescriptionPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full text-left p-3 md:p-6 rounded-xl md:rounded-2xl transition-all duration-300 border ${activeTab === tab.id
+                    className={`w-full text-left p-4 md:p-6 rounded-xl md:rounded-2xl transition-all duration-300 border ${activeTab === tab.id
                         ? "bg-teal-50 border-teal-200 shadow-md"
                         : "bg-white border-transparent hover:bg-slate-50"
                       }`}
                   >
-                    <h4 className={`text-sm md:text-lg font-bold mb-1 ${activeTab === tab.id ? "text-teal-700" : "text-slate-700"}`}>{tab.label}</h4>
+                    <h4 className={`text-base md:text-lg font-bold mb-1 ${activeTab === tab.id ? "text-teal-700" : "text-slate-700"}`}>{tab.label}</h4>
                     <p className="text-slate-500 text-xs md:text-sm">{tab.desc}</p>
                   </button>
                 ))}
               </div>
             </div>
-            <div className="lg:w-1/2 w-full">
+            <div className="w-full lg:w-1/2">
               <div className="relative aspect-square md:aspect-video bg-slate-100 rounded-2xl md:rounded-3xl overflow-hidden shadow-xl md:shadow-2xl border-4 border-slate-200">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <Image
@@ -384,7 +379,6 @@ export default function SmartPrescriptionPage() {
                     fill
                     className="object-cover transition-opacity duration-500"
                   />
-                  
                 </div>
               </div>
             </div>
@@ -392,92 +386,9 @@ export default function SmartPrescriptionPage() {
         </div>
       </section>
       
-
-      {/* ================= TESTIMONIALS ================= 
-      <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute -top-32 -right-32 w-72 h-72 md:w-96 md:h-96 bg-teal-600/30 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 -left-32 w-72 h-72 md:w-96 md:h-96 bg-emerald-500/20 rounded-full blur-3xl"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4">
-            Trusted by Doctors across India
-          </h2>
-          <p className="text-sm md:text-base text-teal-200 max-w-2xl mx-auto mb-6 md:mb-8">
-            Thousands of doctors rely on ARMedico every day to prescribe faster, safer, and smarter.
-          </p>
-
-          <div className="max-w-4xl mx-auto relative">
-            <div className="overflow-hidden relative min-h-[300px] md:min-h-[250px] flex items-center justify-center">
-              {testimonials.map((t, index) => (
-                <div
-                  key={t.id}
-                  className={`absolute w-full px-2 transition-all duration-700 ease-in-out transform ${index === currentTestimonial
-                      ? "opacity-100 translate-x-0 scale-100"
-                      : "opacity-0 translate-x-10 scale-95"
-                    }`}
-                >
-                
-                  <div className="bg-white/10 backdrop-blur-md p-6 md:p-10 rounded-2xl md:rounded-3xl border border-teal-700/50 max-w-3xl mx-auto">
-                    <div className="flex justify-center mb-4 md:mb-6">
-                      <Quote className="w-8 h-8 md:w-10 md:h-10 text-teal-400 opacity-50" />
-                    </div>
-                    <p className="text-teal-50 text-base md:text-2xl leading-relaxed font-light mb-6 md:mb-8 italic">
-                      "{t.text}"
-                    </p>
-                    <div className="flex flex-col items-center">
-                      <div className="flex gap-1 mb-1 md:mb-2">
-                        {[1, 2, 3, 4, 5].map(i => (
-                          <span key={i} className="text-yellow-400 text-xs md:text-sm">★</span>
-                        ))}
-                      </div>
-                      <h5 className="text-white font-bold text-sm md:text-lg">{t.name}</h5>
-                      <p className="text-teal-300 text-xs md:text-sm">{t.role}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-center items-center gap-3 md:gap-4 mt-4 md:mt-8">
-              <button
-                onClick={() => setCurrentTestimonial(prev => (prev === 0 ? testimonials.length - 1 : prev - 1))}
-                className="p-1.5 md:p-2 rounded-full bg-teal-800 text-teal-200 hover:bg-teal-700 transition"
-              >
-                <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
-              </button>
-
-              <div className="flex gap-2">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentTestimonial(i)}
-                    className={`h-1.5 md:h-2 rounded-full transition-all duration-300 ${i === currentTestimonial ? "w-6 md:w-8 bg-teal-400" : "w-1.5 md:w-2 bg-teal-700"
-                      }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={() => setCurrentTestimonial(prev => (prev + 1) % testimonials.length)}
-                className="p-1.5 md:p-2 rounded-full bg-teal-800 text-teal-200 hover:bg-teal-700 transition"
-              >
-                <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
-              </button>
-            </div>
-          </div>
-
-          <p className="text-center text-teal-200 text-xs md:text-sm mt-6 md:mt-8">
-            ⭐ 4.9/5 average rating • Used by <strong>10,000+</strong> doctors across India
-          </p>
-        </div>
-      </section>
-*/}
       {/* ================= FAQ SECTION ================= */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 max-w-3xl">
-          {/* Reduced mb-16 to mb-12 to tighten gap between heading and questions */}
           <div className="text-center mb-8 md:mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-900">Frequently Asked Questions</h2>
             <p className="text-sm md:text-base text-slate-500 mt-2">Everything you need to know about the Prescription module.</p>
@@ -492,7 +403,7 @@ export default function SmartPrescriptionPage() {
               >
                 <button
                   onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between p-3 md:p-5 text-left focus:outline-none"
+                  className="w-full flex items-center justify-between p-4 md:p-5 text-left focus:outline-none"
                 >
                   <span className={`font-bold text-sm md:text-lg flex items-center gap-2 md:gap-3 pr-4 ${openFaqIndex === idx ? "text-teal-700" : "text-slate-800"
                     }`}>
@@ -505,10 +416,10 @@ export default function SmartPrescriptionPage() {
                 </button>
 
                 <div
-                  className={`overflow-hidden transition-all duration-500 ease-in-out ${openFaqIndex === idx ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
+                  className={`overflow-hidden transition-all duration-500 ease-in-out ${openFaqIndex === idx ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                     }`}
                 >
-                  <div className="p-3 pt-0 pl-8 md:p-5 md:pt-0 md:pl-10 text-xs md:text-base text-slate-600 leading-relaxed">
+                  <div className="p-4 pt-0 pl-8 md:p-5 md:pt-0 md:pl-10 text-sm md:text-base text-slate-600 leading-relaxed">
                     {faq.a}
                   </div>
                 </div>
@@ -518,45 +429,43 @@ export default function SmartPrescriptionPage() {
         </div>
       </section>
 
-      {/* ================= CTA FOOTER ================= */}
-      <section className="py-16 md:py-24 bg-slate-50">
-        <div className="container mx-auto px-4">
-          {/* Reduced padding from md:p-20 to md:p-12 lg:p-16 so it's not overly huge */}
-          <div className="bg-gradient-to-r from-teal-600 to-blue-600 rounded-3xl md:rounded-[3rem] p-8 md:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 left-0 w-full h-full opacity-70">
-              <Image src="/herobg.jpg" alt="BG" fill className="object-cover" />
+      {/* ================= CTA FOOTER (Dark Modern Tech Theme) ================= */}
+      <section className="py-20 relative overflow-hidden bg-slate-900 border-t border-slate-800">
+        <div className="absolute inset-0 z-0">
+          <Image src="/herobg.jpg" alt="CTA Background" fill className="object-cover opacity-20" />
+          <div className="absolute inset-0 bg-slate-900/90" />
+        </div>
+         
+        <div className="container mx-auto px-6 relative z-10 text-center text-white">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll} className="max-w-3xl mx-auto space-y-4 md:space-y-6">
+            <h2 className="text-3xl md:text-5xl font-bold leading-tight">
+              Ready to <span className="text-teal-400">modernize your clinic?</span>
+            </h2>
+            <p className="text-lg text-slate-300 px-2">
+              Join 10,000+ doctors who trust ARmedico for their daily practice. No credit card required for trial.
+            </p>
+            
+            {/* Adjusted buttons for mobile so they stay perfectly side by side */}
+            <div className="flex flex-row justify-center items-center gap-2 md:gap-4 mt-6 md:mt-8">
+              <Link href="https://dashboard.armedico.com/signup" className="w-auto">
+                <button className="px-4 py-3 md:px-6 md:py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-1 md:gap-2 text-xs md:text-base whitespace-nowrap">
+                  Start Free Trial <ArrowRight className="w-3 h-3 md:w-5 md:h-5" />
+                </button>
+              </Link>
+
+              <Link
+                href="/contact"
+                className="w-auto px-4 py-3 md:px-6 md:py-3 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/10 font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-1 md:gap-2 text-xs md:text-base whitespace-nowrap"
+              >
+                Talk To Us
+              </Link>
             </div>
 
-            {/* Reduced space-y from 8 to 6 */}
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4 md:space-y-6">
-              <h2 className="text-2xl md:text-5xl font-bold text-white leading-tight">Ready to modernize your clinic?</h2>
-              <p className="text-teal-100 text-xs md:text-lg px-2">Join 10,000+ doctors who trust ARmedico for their daily practice. No credit card required for trial.</p>
-
-              <div className="flex flex-row flex-wrap justify-center gap-2 md:gap-4 mt-4 md:mt-6">
-              <Link href="https://dashboard.armedico.com/signup">
-                  <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2">
-                    Start Free Trial <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
-                  </button>
-                </Link>
-
-
-<Link
-  href="/contact"
-  className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md  font-bold rounded-full transition-all shadow-lg flex items-center gap-2"
->
-  Talk To Us
-</Link>
-              </div>
-
-              <p className="text-[10px] md:text-sm text-teal-200/80 mt-2 md:mt-4">Full access to Prescription module • No hidden fees</p>
-            </div>
-          </div>
+            <p className="text-[10px] md:text-sm text-slate-400 mt-4 md:mt-6">Full access to Prescription module • No hidden fees</p>
+          </motion.div>
         </div>
       </section>
 
     </div>
   );
 }
-
-
- 

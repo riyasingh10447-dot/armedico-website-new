@@ -34,7 +34,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-slate-500 text-sm leading-relaxed max-w-sm">
-              Transforming healthcare with smart technology. A unified ecosystem for hospitals, clinics, and patients.
+              Transforming healthcare with smart technology. A unified ecosystem for hospitals, clinics and patients.
             </p>
           </div>
 

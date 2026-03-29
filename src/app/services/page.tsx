@@ -41,7 +41,7 @@ export default function ServicesPage() {
         <div className="container mx-auto px-6 relative z-10 text-center text-white mt-10">
           <motion.div 
             initial="hidden" animate="visible" variants={staggerContainer}
-            className="max-w-4xl mx-auto space-y-6"
+            className="max-w-4xl mx-auto space-y-6 -mt-10"
           >
             <motion.span variants={fadeInUpScroll} className="inline-block py-1 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-teal-300 text-xs font-bold uppercase tracking-widest">
               ALL IN ONE HEALTHCARE PLATFORM
@@ -255,14 +255,14 @@ export default function ServicesPage() {
            <DarkFeatureCard 
   icon={<MonitorSmartphone size={24} />}
   title="Multi Device Access"
-  desc="Access your clinic system across desktop, tablet, and mobile with a seamless and consistent experience."
+  desc="Access your clinic system across desktop, tablet and mobile with a seamless and consistent experience."
 />
 
             {/* 3. AR/VR */}
             <DarkFeatureCard 
   icon={<Brain size={24} />}
   title="AI Clinical Decision Support"
-  desc="Get real time treatment suggestions, drug interaction alerts, and clinical insights powered by intelligent models."
+  desc="Get real time treatment suggestions, drug interaction alerts and clinical insights powered by intelligent models."
 />
 
 
@@ -270,7 +270,7 @@ export default function ServicesPage() {
             <DarkFeatureCard 
               icon={<Lock size={24} />}
               title="Ethical Data & Research"
-              desc="Securely use anonymized data for insights, research, and population level analysis."
+              desc="Securely use anonymized data for insights, research and population level analysis."
             />
 
             {/* 5. Education */}
@@ -299,7 +299,7 @@ export default function ServicesPage() {
 <DarkFeatureCard 
   icon={<Bell size={24} />}
   title="Smart Notifications & Reminders"
-  desc="Send automated appointment reminders, follow ups, and alerts to patients via SMS or WhatsApp."
+  desc="Send automated appointment reminders, follow ups and alerts to patients via SMS or WhatsApp."
 />
 
 
@@ -308,7 +308,7 @@ export default function ServicesPage() {
        </section>
 
  <section className="py-12 md:py-20 bg-white relative overflow-hidden border-t border-slate-100">
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-6 relative z-10 -mt-2">
           <motion.div 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUpScroll}
             className="text-center max-w-2xl mx-auto mb-10"
@@ -324,19 +324,19 @@ export default function ServicesPage() {
             <SmallFeatureCard 
                 icon={<CreditCard size={28} />} 
                 title="Billing & Subscription" 
-                desc="Track plans, billing status, and payments with full transparency." 
+                desc="Track plans, billing status and payments with full transparency." 
                 color="teal"
             />
             <SmallFeatureCard 
                 icon={<BarChart3 size={28} />} 
                 title="Patient Reports" 
-                desc="Access detailed insights on patient history, trends, and outcomes." 
+                desc="Access detailed insights on patient history, trends and outcomes." 
                 color="blue"
             />
             <SmallFeatureCard 
                 icon={<Users size={28} />} 
                 title="Patient Portal" 
-                desc="Patients get their own dashboard to manage profiles, view history, and order medicines online." 
+                desc="Patients get their own dashboard to manage profiles, view history and order medicines online." 
                 color="purple"
             />
           </motion.div>
@@ -356,7 +356,7 @@ export default function ServicesPage() {
                 Ready to Modernize Your Practice?
               </h2>
               <p className="text-lg text-slate-300 mb-8">
-                Start managing patients, prescriptions, and operations in one powerful platform with no setup hassle.
+                Start managing patients, prescriptions and operations in one powerful platform with no setup hassle.
               </p>
               
              <div className="flex justify-center">

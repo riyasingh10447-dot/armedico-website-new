@@ -40,8 +40,8 @@ export default function Home() {
   return (
     <main className="min-h-screen font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
 
-      {/* HERO SECTION - Height reduced to h-[85vh] for better focus */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-center overflow-hidden">
+      {/* HERO SECTION - Removed min-h-[100vh] and adjusted padding/margins to reduce mobile gaps */}
+      <section className="relative h-auto md:min-h-[600px] md:h-[85vh] flex items-center overflow-hidden pt-28 pb-8 md:py-0 -mt-4">
         <div className="absolute inset-0 z-0">
           <Image
             src="/herobg.jpg"
@@ -54,7 +54,8 @@ export default function Home() {
         </div>
 
         <div className="container relative z-10 mx-auto px-6 text-white">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
+          {/* Reduced grid gap on mobile from gap-8 to gap-4 */}
+          <div className="grid md:grid-cols-2 gap-4 md:gap-8 items-center">
             {/* LEFT TEXT */}
             <motion.div
               initial="hidden"
@@ -90,12 +91,12 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* RIGHT IMAGE - Reduced height */}
+            {/* RIGHT IMAGE - Reduced mt-10 to mt-4 to pull the image closer to the button */}
             <motion.div
               initial="hidden"
               animate="visible"
               variants={fadeInRight}
-              className="hidden md:flex justify-end items-center relative h-[450px] lg:h-[550px]"
+              className="flex justify-center md:justify-end items-center relative h-[300px] sm:h-[380px] md:h-[450px] lg:h-[550px] w-full mt-4 md:mt-0"
             >
               <Image
                 src="/test.png"
@@ -120,7 +121,7 @@ export default function Home() {
             className="flex flex-col md:flex-row items-center gap-10"
           >
             <motion.div variants={fadeInUpScroll} className="md:w-1/2 w-full">
-              <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+              <div className="relative h-[300px] lg:h-[380px] w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white -mt-4">
                 <Image
                   src="/home.jpeg"
                   alt="About ARmedico"
@@ -137,7 +138,7 @@ export default function Home() {
                 Bridging Care with <br /> Intelligence
               </h2>
               <p className="text-slate-600 text-base leading-relaxed">
-                ARmedico is an all-in-one health-tech platform designed to simplify clinical workflows and digital prescription management. Whether you are a large hospital, a private clinic, or a patient seeking care, our system streamlines patient records, prescriptions, and day-to-day healthcare operations.
+                ARmedico is an all-in-one health-tech platform designed to simplify clinical workflows and digital prescription management. Whether you are a large hospital, a private clinic or a patient seeking care, our system streamlines patient records, prescriptions and day-to-day healthcare operations.
               </p>
               <div className="pt-2">
                 <Link href="/about" className="text-teal-600 font-bold flex items-center gap-2 hover:gap-4 transition-all group w-fit">
@@ -150,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES SECTION - Compact Grid */}
-      <section className="py-12 md:py-20 bg-white relative overflow-hidden" id="services">
+      <section className="py-12 md:py-20 bg-white relative overflow-hidden -mt-4" id="services">
         <div className="container mx-auto px-6 relative z-10">
           <motion.div
             initial="hidden"
@@ -175,8 +176,7 @@ export default function Home() {
                icon={<Layout size={28} />}
                title="Hospitals"
                category="HOSPITAL MANAGEMENT"
-               desc="Complete control for multi-specialty centers.
-Manage departments, doctors, and patient records."
+               desc="Complete control for multi-specialty centers. Manage departments, doctors and patient records."
                link="/services/healthcare-provider"
                color="teal"
             />
@@ -185,8 +185,7 @@ Manage departments, doctors, and patient records."
                icon={<Stethoscope size={28} />}
                title="Clinics"
                category="CLINIC MANAGEMENT"
-               desc="Optimized for private practice.
-Manage appointments, patients, and digital prescriptions."
+               desc="Optimized for private practice. Manage appointments, patients and digital prescriptions."
                link="/services/healthcare-provider"
                color="blue"
             />
@@ -195,8 +194,7 @@ Manage appointments, patients, and digital prescriptions."
                icon={<Pill size={28} />}
                title="Patients"
                category="PATIENT ACCESS"
-               desc="Access digital prescriptions and health records.
-View and manage medical history easily."
+               desc="Access digital prescriptions and health records. View and manage medical history easily."
                link="/services/order-medicine"
                color="purple"
             />
@@ -205,7 +203,7 @@ View and manage medical history easily."
       </section>
 
       {/* FEATURES SECTION - Optimized Spacing */}
-      <section className="py-16 bg-slate-50 relative" id="features">
+      <section className="py-16 bg-slate-50 relative" id="features" >
         <div className="container mx-auto px-6">
           <motion.div
             initial="hidden"
@@ -214,7 +212,7 @@ View and manage medical history easily."
             variants={fadeInUpScroll}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Powerful Capabilities</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 -mt-4">Powerful Capabilities</h2>
             <div className="h-1 w-16 bg-teal-500 mx-auto rounded-full"></div>
           </motion.div>
 
@@ -223,14 +221,14 @@ View and manage medical history easily."
               icon={<Activity className="text-white" size={24} />}
               color="bg-teal-600"
               title="Smart Healthcare Operations"
-              items={["Centralized Patient Management", "Multi-Role Access (Doctor, Receptionist, Admin)", "Custom Prescription Designs", "Appointment & Queue Management"]}
+              items={["Centralized Patient Management", "Multi-Role Access (Doctor, Receptionist and Admin)", "Custom Prescription Designs", "Appointment & Queue Management"]}
               link="/features"
             />
              <FeatureCategoryCard
               icon={<BarChart3 className="text-white" size={24} />}
               color="bg-blue-600"
               title="Smart Prescription"
-              items={["AI-assisted Prescription Suggestions", "Drug–Drug & Drug–Food Interaction Alerts", "Medicines Database (Brands & Generics)", "Digital, Printable & Shareable Rx  "]}
+              items={["AI-assisted Prescription Suggestions", "Drug–Drug & Drug–Food Interaction Alerts", "Medicines Database (Brands & Generics)", "Digital, Printable & Shareable Rx "]}
               link="/features"
             />
             <FeatureCategoryCard
@@ -257,7 +255,7 @@ View and manage medical history easily."
           <p className="text-lg text-slate-300 mb-8">Start creating digital prescriptions and managing patients seamlessly with ARmedico.</p>
           
           <div className="flex flex-wrap justify-center gap-4">
-           
+            
              <Link href="https://dashboard.armedico.com/signup">
                   <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2">
                     Get Started on Web <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />

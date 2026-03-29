@@ -108,8 +108,8 @@ export default function PatientRecordsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* ================= HERO SECTION (Home Page Style) ================= */}
-      <section className="relative min-h-[5px] md:h-[85vh] flex items-center overflow-hidden py-12 md:py-0">
+      {/* ================= HERO SECTION (Fixed Mobile View) ================= */}
+      <section className="relative h-auto min-h-screen md:min-h-[600px] md:h-[85vh] md:flex md:items-center overflow-hidden pt-32 pb-16 md:pt-0 md:pb-0">
         <div className="absolute inset-0 z-0">
           <Image
             src="/herobg.jpg"
@@ -121,7 +121,7 @@ export default function PatientRecordsPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/80 to-slate-900/40" />
         </div>
 
-        <div className="container relative z-10 mx-auto px-6 text-white">
+        <div className="container relative z-10 mx-auto px-4 md:px-6 text-white">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             
             {/* LEFT TEXT */}
@@ -140,7 +140,7 @@ export default function PatientRecordsPage() {
                 <span className="text-teal-400">One Secure Place.</span>
               </h1>
 
-              <p className="text-sm md:text-lg text-slate-200 leading-relaxed max-w-lg mx-auto md:mx-0 border-l-4 border-teal-500 pl-4 text-left">
+              <p className="text-sm md:text-lg text-slate-200 leading-relaxed max-w-lg mx-auto md:mx-0 border-l-0 md:border-l-4 border-teal-500 md:pl-4 text-center md:text-left">
                  Manage complete patient records, medical history, and treatment data securely, all in one centralized system.
               </p>
 
@@ -150,48 +150,41 @@ export default function PatientRecordsPage() {
                     Start for Free
                   </button>
                 </Link>
-
-                {/* <button
-                  onClick={handleComingSoon}
-                  className="px-5 py-2.5 md:px-6 md:py-3 bg-white/10 hover:bg-white/20 text-white text-sm md:text-base backdrop-blur-md border border-white/30 font-bold rounded-full transition-all flex items-center gap-2"
-                >
-                  <Smartphone size={16} className="md:w-[18px]" />
-                  Download App
-                </button> */}
               </div>
             </motion.div>
 
-            {/* RIGHT IMAGE */}
+            {/* RIGHT IMAGE - Removed 'hidden', added explicit responsive heights */}
             <motion.div
               initial="hidden"
               animate="visible"
               variants={fadeInRight}
-              className="hidden md:flex justify-end items-center relative h-[450px] lg:h-[550px]"
+              className="flex justify-center md:justify-end items-center relative w-full mt-8 md:mt-0"
             >
               <div className="bg-slate-900 rounded-2xl p-2 shadow-2xl border border-slate-700 transform lg:-rotate-2 hover:rotate-0 transition-transform duration-500 w-full max-w-lg">
-                  <div className="bg-slate-800 rounded-xl overflow-hidden relative aspect-[4/3]">
+                  <div className="bg-slate-800 rounded-xl overflow-hidden relative aspect-[4/3] w-full">
                       <Image src="/patient record.png" alt="Patient Records Interface" fill className="object-cover opacity-90" />
                       
-                      <div className="absolute top-6 left-6 bg-white p-3 rounded-xl shadow-xl max-w-[200px] animate-slide-in-left">
-                          <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 shrink-0">
-                                  <UserCheck className="w-4 h-4" />
+                      {/* Scaled down floating badges slightly for mobile to prevent clipping */}
+                      <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white p-2 md:p-3 rounded-xl shadow-xl max-w-[150px] md:max-w-[200px] animate-slide-in-left">
+                          <div className="flex items-center gap-2 md:gap-3">
+                              <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 shrink-0">
+                                  <UserCheck className="w-3 h-3 md:w-4 md:h-4" />
                               </div>
-                              <div>
-                                  <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Patient Found</p>
-                                  <p className="text-xs font-extrabold text-slate-800 truncate">John Doe</p>
+                              <div className="min-w-0">
+                                  <p className="text-[8px] md:text-[10px] text-slate-500 font-bold uppercase tracking-wider truncate">Patient Found</p>
+                                  <p className="text-[10px] md:text-xs font-extrabold text-slate-800 truncate">John Doe</p>
                               </div>
                           </div>
                       </div>
 
-                      <div className="absolute bottom-6 right-6 bg-white p-3 rounded-xl shadow-xl max-w-[200px] animate-slide-in-right delay-100">
-                          <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
-                                  <Activity className="w-4 h-4" />
+                      <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 bg-white p-2 md:p-3 rounded-xl shadow-xl max-w-[150px] md:max-w-[200px] animate-slide-in-right delay-100">
+                          <div className="flex items-center gap-2 md:gap-3">
+                              <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 shrink-0">
+                                  <Activity className="w-3 h-3 md:w-4 md:h-4" />
                               </div>
-                              <div>
-                                  <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Vitals Alert</p>
-                                  <p className="text-xs font-extrabold text-slate-800">BP: 120/80</p>
+                              <div className="min-w-0">
+                                  <p className="text-[8px] md:text-[10px] text-slate-500 font-bold uppercase tracking-wider truncate">Vitals Alert</p>
+                                  <p className="text-[10px] md:text-xs font-extrabold text-slate-800 truncate">BP: 120/80</p>
                               </div>
                           </div>
                       </div>
@@ -202,7 +195,7 @@ export default function PatientRecordsPage() {
         </div>
       </section>
 
-      {/* ================= FEATURE DEEP DIVE (Home Page Card Style) ================= */}
+      {/* ================= FEATURE DEEP DIVE ================= */}
       <section className="py-12 md:py-16 bg-slate-50 relative" id="features">
         <div className="container mx-auto px-6">
           <motion.div
@@ -249,7 +242,7 @@ export default function PatientRecordsPage() {
         </div>
       </section>
 
-      {/* ================= INTERACTIVE PREVIEW SECTION (Teal styling) ================= */}
+      {/* ================= INTERACTIVE PREVIEW SECTION ================= */}
       <section className="py-12 md:py-20 bg-white overflow-hidden border-y border-slate-100">
         <div className="container mx-auto px-6">
             <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
@@ -322,7 +315,7 @@ export default function PatientRecordsPage() {
         </div>
       </section>
 
-      {/* ================= ABDM COMPLIANCE (Blended with Home's who-we-are style) ================= */}
+      {/* ================= ABDM COMPLIANCE ================= */}
       <section className="py-12 md:py-16 bg-slate-50">
         <div className="container mx-auto px-6">
           <motion.div
@@ -394,12 +387,14 @@ export default function PatientRecordsPage() {
                       className={`border rounded-xl md:rounded-2xl bg-white transition-all duration-300 ${openFaqIndex === idx ? "border-teal-500 shadow-md" : "border-slate-200 hover:border-teal-300"}`}
                     >
                         <button onClick={() => toggleFaq(idx)} className="w-full flex items-center justify-between p-4 md:p-6 text-left focus:outline-none">
-                            <span className={`font-bold text-sm md:text-lg pr-4 ${openFaqIndex === idx ? "text-teal-700" : "text-slate-800"}`}>
-                                {faq.q}
+                            {/* Added the Q. formatting right here! */}
+                            <span className={`font-bold text-sm md:text-lg flex items-center gap-2 md:gap-3 pr-4 ${openFaqIndex === idx ? "text-teal-700" : "text-slate-800"}`}>
+                                <span className="text-teal-500 font-serif italic">Q.</span> {faq.q}
                             </span>
                             {openFaqIndex === idx ? <Minus className="text-teal-500 w-4 h-4 md:w-5 md:h-5 shrink-0"/> : <Plus className="text-slate-400 w-4 h-4 md:w-5 md:h-5 shrink-0"/>}
                         </button>
-                        <div className={`overflow-hidden transition-all duration-300 ${openFaqIndex === idx ? "max-h-52 opacity-100" : "max-h-0 opacity-0"}`}>
+                        
+                        <div className={`overflow-hidden transition-all duration-300 ${openFaqIndex === idx ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}>
                           <div className="p-4 md:p-6 pt-0 text-xs md:text-base text-slate-600 leading-relaxed border-t border-slate-50">{faq.a}</div>
                         </div>
                     </motion.div>
@@ -408,7 +403,7 @@ export default function PatientRecordsPage() {
         </div>
       </section>
 
-      {/* ================= CTA SECTION (Home Page Copy) ================= */}
+      {/* ================= CTA SECTION ================= */}
       <section className="py-12 md:py-20 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image src="/herobg.jpg" alt="CTA" fill className="object-cover opacity-20" />
@@ -420,18 +415,14 @@ export default function PatientRecordsPage() {
           <p className="text-sm md:text-lg text-slate-300 mb-6 md:mb-8 max-w-2xl mx-auto">Join the digital revolution. Safe, secure, and smart patient record management is just a click away.</p>
           
         <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
-  <Link 
-    href="https://dashboard.armedico.com/signup"
-    className="flex justify-center w-full sm:w-auto"
-  >
-    <button className="px-5 py-2.5 md:px-6 md:py-3 bg-teal-500 hover:bg-teal-400 text-white text-sm md:text-base font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
-      Start Managing Records
-    </button>
-  </Link>
-            
-            {/* <button onClick={handleComingSoon} className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 border border-slate-600 hover:border-white text-white text-sm md:text-base rounded-full flex items-center justify-center gap-2 transition-all">
-              <Smartphone size={16} className="md:w-[18px]" /> Mobile App
-            </button> */}
+          <Link 
+            href="https://dashboard.armedico.com/signup"
+            className="flex justify-center w-full sm:w-auto"
+          >
+            <button className="px-5 py-2.5 md:px-6 md:py-3 bg-teal-500 hover:bg-teal-400 text-white text-sm md:text-base font-bold rounded-full transition-all shadow-lg flex items-center justify-center gap-2">
+              Start Managing Records
+            </button>
+          </Link>
           </div>
         </div>
       </section>
@@ -442,7 +433,7 @@ export default function PatientRecordsPage() {
 
 // Reusable Feature Card
 function FeatureCategoryCard({ icon, color, title, desc, items }: any) {
-  const textColor = color.replace('bg-', 'text-');
+  const textColor = color.replace('bg-', 'text');
   return (
     <motion.div variants={fadeInUpScroll} className="bg-white p-6 md:p-8 rounded-2xl shadow-md border-t-4 border-slate-100 hover:border-t-teal-500 transition-all duration-300 group">
       <div className={`${color} w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6`}>{icon}</div>

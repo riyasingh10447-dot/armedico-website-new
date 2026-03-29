@@ -66,23 +66,23 @@ const CORE_OBJECTIVES = [
   },
   {
     title: "Patient Management System",
-    description: "Manage patient records, medical history, and treatment data in a structured and accessible way.",
+    description: "Manage patient records, medical history and treatment data in a structured and accessible way.",
     icon: <Eye size={32} />, 
   },
   {
     title: "Digital Prescription Workflow",
-    description: "Generate, store, print, and share prescriptions securely with real-time access across devices.",
+    description: "Generate, store, print and share prescriptions securely with real-time access across devices.",
     icon: <Stethoscope size={32} />, 
   },
   {
     title: "Multi-Role Access Control",
-    description: "Role-based dashboards for hospitals, clinics, doctors, and receptionists.",
+    description: "Role-based dashboards for hospitals, clinics, doctors and receptionists.",
     icon: <Globe2 size={32} />, 
     source_ref: "VR Simulation"
   },
   {
     title: "Custom Prescription Templates",
-    description: "Create personalized layouts with headers, branding, and clinical structure.",
+    description: "Create personalized layouts with headers, branding and clinical structure.",
     icon: <BarChart3 size={32} />, 
     source_ref: "AI Data Intelligence"
   },
@@ -364,7 +364,7 @@ export default function About() {
             </div>
             
             <p className="text-slate-600 text-base md:text-lg leading-relaxed">
-             At ARmedico, we are building a smarter way to manage healthcare through digital prescriptions and intelligent safety checks. Our platform helps hospitals and clinics streamline patient records, prescriptions, and daily workflows while ensuring safer treatments with AI-based drug safety analysis.
+             At ARmedico, we are building a smarter way to manage healthcare through digital prescriptions and intelligent safety checks. Our platform helps hospitals and clinics streamline patient records, prescriptions and daily workflows while ensuring safer treatments with AI-based drug safety analysis.
             </p>
             <p className="text-slate-600 text-base md:text-lg leading-relaxed">
               Our mission is to empower medical professionals with a reliable digital prescription system that enhances efficiency and accuracy in overall patient care. We focus on simplifying clinical workflows while maintaining secure and structured healthcare data.
@@ -429,7 +429,7 @@ export default function About() {
       </section>
 
       {/* ==================== ADVISORY PANEL ==================== */}
-      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
+      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6 -mt-16">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -503,7 +503,7 @@ export default function About() {
             <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">Tech Leadership</span>
             <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-4 md:mb-6">Innovation Team</h2>
             <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto">
-              The visionaries building the next frontier of digital medicine.
+              The visionaries building the next frontier of digital medicine
             </p>
           </motion.div>
         </div>
@@ -559,7 +559,7 @@ export default function About() {
       </section>
 
       {/* ==================== WHY WE STARTED ==================== */}
-      <section className="py-16 md:py-20 bg-white border-y border-slate-200">
+      <section className="py-16 md:py-20 bg-white border-y border-slate-200 -mt-16">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
             <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">The Evolution</span>
