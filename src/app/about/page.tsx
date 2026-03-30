@@ -214,7 +214,8 @@ const ADVISORY_BOARD = [
       "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
       "Assistant Professor, Head Neck Surgical Oncology",
       "Homi Bhabha Cancer Hospital & Research Centre",
-      "Muzaffarpur, Bihar"
+      "Muzaffarpur, Bihar",
+      "(A unit of Tata Memorial Centre, Mumbai)"
     ],
     image: "/Dr. Srinjeeta Garg.jpeg",
     bio: "Assistant Professor at Homi Bhabha Cancer Hospital. Providing expert clinical insights for AI-driven oncology care and surgical precision."
@@ -247,9 +248,8 @@ const ADVISORY_BOARD = [
   {
     name: "Shashi Mohan Sharma",
     role: [
-      "M.Sc. Organic Chemistry",
-      "Quality Head",
-      "Emami Ltd., Silvassa & Vapi, India"
+      "Quality and Regulatory Expert",
+      "30+ Years in Pharmaceutical Compliance & Manufacturing Excellence",
     ],
     image: "/Shashi Mohan Sharma.png",
     bio: "Ensuring all AI and AR medical solutions comply with strict pharmaceutical regulations and healthcare quality standards."
@@ -372,7 +372,7 @@ export default function About() {
 
             <ul className="space-y-3 pt-2">
               {[
-                "AI-based drug safety checks.",
+                "AI-based drug safety checks",
                 "Secure digital prescription system",
                 "Structured patient record management"
               ].map((item, idx) => (
@@ -428,8 +428,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* ==================== ADVISORY PANEL ==================== */}
-      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6 -mt-16">
+     {/* ==================== ADVISORY PANEL ==================== */}
+      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -440,12 +440,11 @@ export default function About() {
             <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm"> Strategic Insight</span>
             <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-3 mb-4 md:mb-6"> Honorary Advisory Panel</h2>
             <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto">
-              Renowned medical experts ensuring our clinical tools align with reality.
+              Renowned medical experts ensuring our clinical tools align with reality
             </p>
           </motion.div>
         </div>
 
-        {/* Changed to 1 column on tiny phones, 2 on medium, 4 on desktop */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -474,8 +473,8 @@ export default function About() {
                 {member.name}
               </h3>
 
-              {/* ROLE */}
-              <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+              {/* ROLE - Font styling updated here */}
+              <div className="text-slate-600 font-medium text-sm mt-2 group-hover:text-emerald-600 transition-colors duration-300 leading-relaxed">
                 {Array.isArray(member.role) ? (
                   member.role.map((line, i) => (
                     <span key={i} className="block">
@@ -508,7 +507,6 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Changed to 1 column on tiny phones, 2 on medium, 4 on desktop */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -539,8 +537,8 @@ export default function About() {
                   {member.name}
                 </h3>
 
-                {/* ROLE */}
-                <div className="text-slate-400 font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mt-2 group-hover:text-emerald-500 transition-colors duration-300 leading-relaxed">
+                {/* ROLE - Font styling updated here */}
+                <div className="text-slate-600 font-medium text-sm mt-2 group-hover:text-emerald-600 transition-colors duration-300 leading-relaxed">
                   {Array.isArray(member.role) ? (
                     member.role.map((line: string, i: number) => (
                       <span key={i} className="block">
@@ -564,7 +562,7 @@ export default function About() {
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
             <span className="text-teal-600 font-bold uppercase tracking-widest text-xs md:text-sm">The Evolution</span>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3">Our Vision: AI & AR in Healthcare</h2>
-            <p className="text-slate-500 mt-4 text-base md:text-lg">Overcoming the limitations of analog healthcare through deep technology.</p>
+            <p className="text-slate-500 mt-4 text-base md:text-lg">Overcoming the limitations of analog healthcare through deep technology</p>
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-10">

@@ -51,7 +51,7 @@ export default function ServicesPage() {
               <span className="text-teal-400">Digital Platform</span> for Modern Healthcare
             </motion.h1>
             <motion.p variants={fadeInUpScroll} className="text-base md:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
-              From hospitals to clinics, ARmedico unifies patient management, prescriptions, billing, and analytics in one platform.
+              From hospitals to clinics, ARmedico unifies patient management, prescriptions, billing, and analytics in one platform
             </motion.p>
           </motion.div>
         </div>
