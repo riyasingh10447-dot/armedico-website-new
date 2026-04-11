@@ -1,0 +1,257 @@
+{
+  "management": [
+    {
+      "slug": "romharshan",
+      "name": "Romharshan",
+      "gender": "male",
+      "role": [
+        "Founder",
+        "Solution Architect",
+        "20+ Years Industry Experience"
+      ],
+      "image": "/rh.png",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "rashmi-a-kanchagar",
+      "name": "Rashmi A Kanchagar",
+      "gender": "female",
+      "role": [
+        "Project Manager",
+        "Certified Scrum Master"
+      ],
+      "image": "/Rashmi A Kanchagar.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "ashwini-singh",
+      "name": "Ashwini Singh",
+      "gender": "female",
+      "role": [
+        "Senior Full Stack Developer",
+        "Backend & System Architecture",
+        "Cloud & Infrastructure Expertise"
+      ],
+      "image": "/Ashwini.png",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "jitendra-gaur",
+      "name": "Jitendra Gaur",
+      "gender": "male",
+      "role": [
+        "Infrastructure Head",
+        "Cybersecurity & IT Systems"
+      ],
+      "image": "/Jitendra Gaur.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "chaitali-karale",
+      "name": "Chaitali Karale",
+      "gender": "female",
+      "role": [
+        "Mobile & Web Developer",
+        "Data Analyst"
+      ],
+      "image": "/Chaitali.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "sakshi-singh",
+      "name": "Sakshi Singh",
+      "gender": "female",
+      "role": [
+        "Full Stack Developer",
+        "Immersive UI Designer"
+      ],
+      "image": "/Sakshi Singh.jpg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "chaitanya-karale",
+      "name": "Chaitanya Karale",
+      "gender": "male",
+      "role": [
+        "Mobile & Application Developer",
+        "AI & Machine Learning Engineer"
+      ],
+      "image": "/Chaitnya karale.jpg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "pareeneeta",
+      "name": "Pareeneeta",
+      "gender": "female",
+      "role": [
+        "Data Analyst",
+        "Data Research & Analytics"
+      ],
+      "image": "/paree.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    }
+  ],
+  "advisory": [
+    {
+      "slug": "dr-chandra-s-chaurasia",
+      "name": "Dr. Chandra S. Chaurasia",
+      "gender": "male",
+      "role": [
+        "Ph.D., RPh",
+        "Former Team Lead & Senior Clinical Pharmacologist",
+        "U.S. Food and Drug Administration (USFDA)"
+      ],
+      "image": "/dr chandra.jpeg",
+      "bio": "Distinguished pharmaceutical scientist and regulatory expert with decades of experience in clinical pharmacology, pharmacokinetics, clinical therapeutics, and drug evaluation.\n\nDr. Chaurasia continues to contribute to the global scientific community, offering insights into regulatory pathways, pharmaceutical policy, and the evolving landscape of healthcare.",
+      "cardDescription": ""
+    
+    },
+    {
+      "slug": "dr-shashikant-p-chaudhary",
+      "name": "Dr. Shashikant P Chaudhary",
+      "gender": "male",
+      "role": [
+        "MBBS, MD Dermatology",
+        "Professor & HOD Dermatology",
+        "N S Medical College & Hospital, Patna, Bihar"
+      ],
+      "image": "/Dr. Shashikant P Chaudhary.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "dr-shashidhar-shreeniwas",
+      "name": "Dr. Shashidhar Shreeniwas",
+      "gender": "male",
+      "role": [
+        "MBBS, MD, DM Nephrology",
+        "Clinical Director",
+        "HOD Nephrology & Renal Transplant Medicine",
+        "Marengo Asia Hospitals, Gurugram, Haryana"
+      ],
+      "image": "/Dr. Shashidhar Shreeniwas.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "dr-srinjeeta-garg",
+      "name": "Dr. Srinjeeta Garg",
+      "gender": "female",
+      "role": [
+        "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
+        "Assistant Professor, Head Neck Surgical Oncology",
+        "Homi Bhabha Cancer Hospital & Research Centre",
+        "Muzaffarpur, Bihar",
+        "(A unit of Tata Memorial Centre, Mumbai)"
+      ],
+      "image": "/Dr. Srinjeeta Garg.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "dr-shashank-shourabh",
+      "name": "Dr. Shashank Shourabh",
+      "gender": "male",
+      "role": [
+        "MBBS, DNB General Surgery",
+        "General Surgeon"
+      ],
+      "image": "/Dr. Shashank Shourabh.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "chaitanya-sharma",
+      "name": "Chaitanya Sharma",
+      "gender": "male",
+      "role": [
+        "IIT Roorkee, IIM Calcutta",
+        "Management Consultant"
+      ],
+      "image": "/Chaitanya Sharma.jpg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "naveen-prakash",
+      "name": "Naveen Prakash",
+      "gender": "male",
+      "role": [
+        "Electronics Engineer",
+        "Training & Development",
+        "30+ Years Industry Experience"
+      ],
+      "image": "/Naveen.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "shashi-mohan-sharma",
+      "name": "Shashi Mohan Sharma",
+      "gender": "male",
+      "role": [
+        "Quality and Regulatory Expert",
+        "30+ Years in Pharmaceutical Compliance & Manufacturing Excellence"
+      ],
+      "image": "/Shashi Mohan Sharma.png",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "uday-pratap-singh",
+      "name": "Uday Pratap Singh",
+      "gender": "male",
+      "role": [
+        "Senior Advocate",
+        "Patna High Court"
+      ],
+      "image": "/Uday Pratap Singh.jpeg",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "rohit-kumar",
+      "name": "Rohit Kumar",
+      "gender": "male",
+      "role": [
+        "Chartered Accountant"
+      ],
+      "image": "/Rohit-Kumar.png",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "sushmita-singh",
+      "name": "Sushmita Singh",
+      "gender": "female",
+      "role": [
+        "Company Secretary"
+      ],
+      "image": "/sushmita-singh.png",
+      "bio": "",
+      "cardDescription": ""
+    },
+    {
+      "slug": "dr-rajesh-kumar",
+      "name": "Dr. Rajesh Kumar",
+      "gender": "male",
+      "role": [
+        "B.D.S. (RGUHS), F.A.G.E. (Manipal)",
+        "Oral & Dental Surgeon",
+        "Sadar Hospital, Lohardaga"
+       
+      ],
+      "image": "/dr-rajesh-kumar.jpg",
+      "bio": "Ex. Consultant - Ram Krishna Mission Hospital, Ranchi\n\nEx. Lecturer - Hazaribagh College of Dental Science & Hospital,Hazaribagh\n\nEx. G. Faculty - Vinoba Bhave University, Hazaribagh",
+      "cardDescription": ""
+    }
+  ]
+}

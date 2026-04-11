@@ -5,13 +5,14 @@ import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 import { 
-  Target, Eye, Award, TrendingUp, CheckCircle2, XCircle, 
-  ArrowRight, ArrowDown, BrainCircuit, Stethoscope, Video, 
-  BarChart3, ShieldCheck, Globe2, Smartphone, Network, GraduationCap ,Layout,
+  Eye, BrainCircuit, Stethoscope, Video, BarChart3, 
+  ShieldCheck, Globe2, Network, GraduationCap, CheckCircle2, 
+  XCircle, ArrowRight, ArrowDown
 } from "lucide-react";
 
-// ==================== 1. TYPE DEFINITIONS ====================
+import teamData from "./team.json";
 
+// ==================== 1. TYPE DEFINITIONS ====================
 interface MemberPhotoProps {
   src: string;
   fallback: string;
@@ -20,7 +21,6 @@ interface MemberPhotoProps {
 }
 
 // ==================== 2. CUSTOM IMAGE COMPONENT ====================
-// Attempts to load 'src'. If it fails, switches to 'fallback'.
 const MemberPhoto = ({ src, fallback, alt, className }: MemberPhotoProps) => {
   const [imgSrc, setImgSrc] = useState(src);
 
@@ -43,21 +43,88 @@ const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.2 },
+    transition: { staggerChildren: 0.15 },
   },
 };
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.6, ease: "easeOut" } 
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-// ==================== DATA CONFIGURATION ====================
+// ==================== 3. ULTRA MODERN FLOATING TEAM CARD ====================
+const TeamCard = ({ member, fallbackImg }: { member: any, fallbackImg: string }) => {
+  // Roles ko separate karna: First line for Qualification (green), Rest for individual lines
+  const roles = Array.isArray(member.role) ? member.role : [member.role];
+  const qualification = roles[0] || "";
+  const designations = roles.slice(1); // Baaki saare points ek array me aa gaye
 
+  // ✅ नया लॉजिक: लड़कियों के लिए फीमेल फोटो, और लड़कों (male) के लिए हमेशा 'teamplaceholder.jpeg'
+  const finalFallback = member.gender === "female" ? "/female-placeholder.png" : "/teamplaceholder.jpeg";
+  
+  // अगर JSON में इमेज खाली ("") है, तो सीधा सही प्लेसहोल्डर लगाओ
+  const displayImage = member.image || finalFallback;
+
+  return (
+    <Link href={`/about/${member.slug}`} className="block h-full outline-none">
+      <motion.div 
+        variants={itemVariants}
+        className="group flex flex-col text-center bg-white rounded-[20px] border border-slate-100/60 shadow-[0_8px_24px_rgba(149,157,165,0.1)] hover:shadow-[0_20px_40px_rgba(20,184,166,0.12)] hover:-translate-y-2 transition-all duration-400 ease-out h-full overflow-hidden"
+      >
+        {/* Top Green Strip */}
+        <div className="h-28 w-full bg-gradient-to-br from-teal-500 to-emerald-400 relative overflow-hidden shrink-0">
+            <div className="absolute inset-0 bg-white/10 mix-blend-overlay"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+        </div>
+
+        {/* Profile Image Enhance */}
+        <div className="flex justify-center -mt-14 z-10 relative shrink-0">
+          <div className="relative w-28 h-28 rounded-full overflow-hidden border-[4px] border-white bg-white shadow-lg transition-transform duration-500 ease-out group-hover:scale-110">
+            <MemberPhoto 
+              src={displayImage}
+              fallback={finalFallback}
+              alt={member.name}
+              className="object-cover object-top w-full h-full"
+            />
+          </div>
+        </div>
+
+        {/* Spacing: Card Padding 24px */}
+        <div className="px-6 pb-6 pt-4 flex flex-col flex-1 items-center">
+          
+          <h3 className="text-[18px] md:text-[20px] font-bold text-slate-800 mb-1 group-hover:text-teal-600 transition-colors duration-300">
+            {member.name}
+          </h3>
+
+          <span className="text-[14px] font-semibold text-teal-600 tracking-wide mb-2">
+            {qualification}
+          </span>
+
+         {/* ✅ Naya Design: Line spacing kam ki aur max-height ke sath scroll laga diya */}
+          {designations.length > 0 && (
+            <div className="text-[12px] font-medium text-slate-500 leading-snug mt-1 mb-4 shrink-0 w-full space-y-0.5 max-h-[100px] overflow-y-auto pr-1">
+              {designations.map((line: string, index: number) => (
+                <span key={index} className="block w-full border-b border-slate-50/50 pb-0.5">{line}</span>
+              ))}
+            </div>
+          )}
+
+          {/* View Profile बटन */}
+          <div className="mt-auto w-full flex justify-center shrink-0 pb-1">
+            <span className="inline-flex items-center justify-center px-5 py-2 text-[12px] md:text-[13px] font-bold text-teal-600 bg-teal-50/50 border border-teal-100 rounded-full group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 shadow-sm">
+              View Profile 
+              <span className="ml-1.5 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+
+        </div>
+      </motion.div>
+    </Link>
+  );
+};
+
+
+// ==================== DATA CONFIGURATION ====================
 const CORE_OBJECTIVES = [
   {
     title: "Smart Prescription Engine",
@@ -78,193 +145,33 @@ const CORE_OBJECTIVES = [
     title: "Multi-Role Access Control",
     description: "Role-based dashboards for hospitals, clinics, doctors and receptionists.",
     icon: <Globe2 size={32} />, 
-    source_ref: "VR Simulation"
   },
   {
     title: "Custom Prescription Templates",
     description: "Create personalized layouts with headers, branding and clinical structure.",
     icon: <BarChart3 size={32} />, 
-    source_ref: "AI Data Intelligence"
   },
   {
     title: "Smart Prescription Intelligence",
     description: "Detect drug-drug interaction, contraindication, drug hypersensitivity, food interaction related issues in real-time to improve patient safety.",
     icon: <Network size={32} />, 
-    source_ref: "Interoperability"
   },
   {
     title: "Secure & Scalable Architecture",
     description: "Built with modern backend systems ensuring confidentiality, data security, encryption data integrity and performance.",
     icon: <GraduationCap size={32} />, 
-    source_ref: "Education & XR"
   },
   {
     title: "Voice-to-Prescription",
     description: "Converts dictations of patient-related data and info into structured prescriptions with minimal typing.",
     icon: <Video size={32} />, 
-    source_ref: "AI Voice Interface"
   },
   {
     title: "Offline-First System",
     description: "Continue working without internet. Sync data automatically when back online.",
     icon: <ShieldCheck size={32} />, 
-    source_ref: "Data Security"
   }
 ];
-
-const MANAGEMENT_BOARD = [
-  {
-    name: "Romharshan",
-    role: [
-      "Founder",
-      "Solution Architect",
-      "20+ Years Industry Experience"
-    ],
-    image: "/rh.png",
-    bio: "Visionary leader focused on scaling AR/VR healthcare solutions and strategic tech partnerships."
-  },
-  {
-    name: "Rashmi A Kanchagar",
-    role: "Project Manager",
-    image: "/Rashmi A Kanchagar.jpeg", 
-    bio: "Managing the development lifecycle of AI-driven prescription modules and cross-platform integration."
-  },
-  {
-    name: "Ashwini Singh",
-    role: [
-      "Senior Full Stack Developer",
-      "Backend & System Architecture",
-      "Cloud & Infrastructure Expertise"
-    ],
-    image: "/Ashwini.png",
-    bio: "Developing robust backend architecture that manage data and ensure smooth performance of the platform."
-  },
-  {
-    name: "Jitendra Gaur ",
-    role: [
-      "Infrastructure Head",
-      "Cybersecurity & IT Systems"
-    ],
-    image: "/Jitendra Gaur.jpeg", 
-    bio: "Optimizing cloud systems to support low-latency VR streaming and massive AI data processing."
-  },
-  {
-    name: "Chaitali Karale",
-    role: [
-      "Mobile & Web Developer",
-      "Data Analyst"
-    ],
-    image: "/Chaitali.jpeg", 
-    bio: "Training machine learning models to improve the accuracy of digital diagnosis and predictive analytics."
-  },
-  {
-    name: "Sakshi Singh",
-    role: [
-      "Full Stack Developer",
-      "Immersive UI Designer"
-    ],
-    image: "/Sakshi Singh.jpg", 
-    bio: "Building robust full-stack architectures and 3D interfaces for AR/VR, dedicated to streamlining complex medical workflows and healthcare solutions."
-  },
-  {
-    name: "Chaitanya Karale",
-    role: [
-      "Mobile & Application Developer",
-      "AI & Machine Learning Engineer"
-    ],
-    image: "/Chaitnya karale.jpg",
-    bio: "Specializing in building high-performance AR and VR interfaces for next-gen medical visualization."
-  },
-  {
-    name: "Pareeneeta",
-    role: [
-      "Data Analyst",
-      "Data Research & Analytics"
-    ],
-    image: "/paree.jpeg",
-    bio: "Implementing AI-based threat detection to protect the digital prescription ecosystem from breaches."
-  },
-];
-
-const ADVISORY_BOARD = [
-  {
-    name: "Dr. Shashikant P Chaudhary",
-    role: [
-      "MBBS, MD Dermatology",
-      "Professor & HOD Dermatology",
-      "N S Medical College, Patna, Bihar"
-    ],
-    image: "/Dr. Shashikant P Chaudhary.jpeg",
-    bio: "Professor & HOD, Dermatology at N S Medical College & Hospital, Patna. Expert in advanced skin care, clinical dermatology, and medical education."
-  },
-  {
-    name: "Dr. Shashidhar Shreeniwas",
-    role: [
-      "MBBS, MD, DM Nephrology",
-      "Clinical Director",
-      "HOD Nephrology & Renal Transplant Medicine",
-      "Marengo Asia Hospitals, Gurugram, Haryana"
-    ],
-    image: "/Dr. Shashidhar Shreeniwas.jpeg",
-    bio: "Clinical Director & HOD, Nephrology at Marengo Asia Hospitals, Gurugram. Specialist in renal care, dialysis, and transplant medicine."
-  },
-  {
-    name: "Dr. Srinjeeta Garg",
-    role: [
-      "MBBS, MS ENT, FHNO, IFHNOS GOLF Fellow",
-      "Assistant Professor, Head Neck Surgical Oncology",
-      "Homi Bhabha Cancer Hospital & Research Centre",
-      "Muzaffarpur, Bihar",
-      "(A unit of Tata Memorial Centre, Mumbai)"
-    ],
-    image: "/Dr. Srinjeeta Garg.jpeg",
-    bio: "Assistant Professor at Homi Bhabha Cancer Hospital. Providing expert clinical insights for AI-driven oncology care and surgical precision."
-  },
-  {
-    name: "Dr. Shashank Shourabh",
-    role: "MBBS, DNB General Surgery",
-    image: "/Dr. Shashank Shourabh.jpeg",
-    bio: "Qualified General Surgeon (MBBS, DNB) with expertise in surgical procedures and patient care management."
-  },
-  {
-    name: "Chaitanya Sharma",
-    role: [
-      "IIT Rourkie, IIM Kolkata",
-      "Management Consultant"
-    ],
-    image: "/Chaitanya Sharma.jpg",
-    bio: "IIT Roorkee & IIM Calcutta Alumnus. Advising on business scaling and technology adoption in healthcare markets."
-  },
-  {
-    name: "Naveen Prakash",
-    role: [
-      "Electronics Engineer",
-      "Training & Development",
-      "30+ Years Industry Experience"
-    ],
-    image: "/Naveen.jpeg",
-    bio: "Providing strategic guidance on implementing AI-driven workflows, machine learning models, and smart prescription intelligence for the platform."
-  },
-  {
-    name: "Shashi Mohan Sharma",
-    role: [
-      "Quality and Regulatory Expert",
-      "30+ Years in Pharmaceutical Compliance & Manufacturing Excellence",
-    ],
-    image: "/Shashi Mohan Sharma.png",
-    bio: "Ensuring all AI and AR medical solutions comply with strict pharmaceutical regulations and healthcare quality standards."
-  },
-  {
-    name: "Uday Pratap Sing",
-    role: [
-      "Senior Advocate",
-      "Patna High Court"
-    ],
-    image: "/Uday Pratap Singh.jpeg",
-    bio: "Advising on legal frameworks for AI healthcare and digital medical data regulations."
-  },
-];
-
 
 // ==================== COMPONENT ====================
 
@@ -404,7 +311,6 @@ export default function About() {
                 </motion.div>
             </div>
 
-            {/* Changed to grid-cols-1 on base mobile, sm:grid-cols-2 on large phones */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {CORE_OBJECTIVES.map((obj, idx) => (
                     <motion.div 
@@ -421,7 +327,6 @@ export default function About() {
                         
                         <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3">{obj.title}</h3>
                         <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">{obj.description}</p>
-                       
                     </motion.div>
                 ))}
             </div>
@@ -429,7 +334,7 @@ export default function About() {
       </section>
 
      {/* ==================== ADVISORY PANEL ==================== */}
-      <section className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
+     <section id="advisory" className="pt-16 md:pt-24 pb-12 container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -450,48 +355,16 @@ export default function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 md:gap-y-20 gap-x-6 md:gap-x-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 md:gap-x-8 gap-y-10 md:gap-y-14 px-2"
         >
-          {ADVISORY_BOARD.map((member, idx) => (
-            <motion.div 
-              key={idx} 
-              variants={itemVariants}
-              className="group flex flex-col items-center text-center"
-            >
-              {/* IMAGE */}
-              <div className="relative w-32 h-32 md:w-44 md:h-44 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
-                <MemberPhoto 
-                  src={member.image}
-                  fallback="/doctorplaceholder.png"
-                  alt={member.name}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-
-              {/* NAME */}
-              <h3 className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
-                {member.name}
-              </h3>
-
-              {/* ROLE - Font styling updated here */}
-              <div className="text-slate-600 font-medium text-sm mt-2 group-hover:text-emerald-600 transition-colors duration-300 leading-relaxed">
-                {Array.isArray(member.role) ? (
-                  member.role.map((line, i) => (
-                    <span key={i} className="block">
-                      {line}
-                    </span>
-                  ))
-                ) : (
-                  <span>{member.role}</span>
-                )}
-              </div>
-            </motion.div>
+          {teamData.advisory.map((member, idx) => (
+             <TeamCard key={idx} member={member} fallbackImg="/doctorplaceholder.png" />
           ))}
         </motion.div>
       </section>
 
       {/* ==================== INNOVATION TEAM ==================== */}
-      <section className="py-16 md:py-24 container mx-auto px-4 md:px-6 border-t border-slate-100">
+      <section id="management" className="py-16 md:py-24 container mx-auto px-4 md:px-6 border-t border-slate-100">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -512,46 +385,10 @@ export default function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 md:gap-y-20 gap-x-6 md:gap-x-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 md:gap-x-8 gap-y-10 md:gap-y-14 px-2"
         >
-          {MANAGEMENT_BOARD.map((member, idx) => (
-            <motion.div 
-              key={idx} 
-              variants={itemVariants}
-              className="group flex flex-col items-center text-center"
-            >
-              <div className="group flex flex-col items-center text-center">
-        
-                {/* IMAGE */}
-                <div className="relative w-32 h-32 md:w-44 md:h-44 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg transition-all duration-500">
-                  <MemberPhoto 
-                    src={member.image}
-                    fallback="/teamplaceholder.jpeg"
-                    alt={member.name}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                  />
-                </div>
-
-                {/* NAME */}
-                <h3 className="text-lg md:text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
-                  {member.name}
-                </h3>
-
-                {/* ROLE - Font styling updated here */}
-                <div className="text-slate-600 font-medium text-sm mt-2 group-hover:text-emerald-600 transition-colors duration-300 leading-relaxed">
-                  {Array.isArray(member.role) ? (
-                    member.role.map((line: string, i: number) => (
-                      <span key={i} className="block">
-                        {line}
-                      </span>
-                    ))
-                  ) : (
-                    <span>{member.role}</span>
-                  )}
-                </div>
-
-              </div>
-            </motion.div>
+          {teamData.management.map((member, idx) => (
+             <TeamCard key={idx} member={member} fallbackImg="/teamplaceholder.jpeg" />
           ))}
         </motion.div>
       </section>
@@ -570,21 +407,21 @@ export default function About() {
                initial={{ opacity: 0, x: -30 }}
                whileInView={{ opacity: 1, x: 0 }}
                viewport={{ once: true }}
-               className="bg-red-50 p-6 md:p-8 rounded-3xl border border-red-100 w-full md:w-1/2 lg:w-[45%] shadow-sm hover:shadow-md transition-all"
+               className="bg-red-50 p-6 md:p-8 rounded-[20px] border border-red-100 w-full md:w-1/2 lg:w-[45%] shadow-sm hover:shadow-md transition-all"
             >
                <h3 className="text-xl md:text-2xl font-bold text-red-900 mb-4 md:mb-6 flex items-center gap-3">
                  <XCircle className="text-red-500 w-6 h-6 shrink-0" /> Static Medicine
                </h3>
                <ul className="space-y-4">
-                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-red-800/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Manual prescription errors and limited interaction checks 
                  </li>
-                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-red-800/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Fragmented patient records and workflows  
                  </li>
-                 <li className="flex gap-4 text-red-800/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-red-800/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-red-400 rounded-full mt-2 shrink-0" />
                    Limited visualization during complex procedures
                  </li>
@@ -600,21 +437,21 @@ export default function About() {
                initial={{ opacity: 0, x: 30 }}
                whileInView={{ opacity: 1, x: 0 }}
                viewport={{ once: true }}
-               className="bg-teal-50 p-6 md:p-8 rounded-3xl border border-teal-100 w-full md:w-1/2 lg:w-[45%] shadow-lg hover:shadow-xl transition-all"
+               className="bg-teal-50 p-6 md:p-8 rounded-[20px] border border-teal-100 w-full md:w-1/2 lg:w-[45%] shadow-lg hover:shadow-xl transition-all"
             >
                <h3 className="text-xl md:text-2xl font-bold text-teal-900 mb-4 md:mb-6 flex items-center gap-3">
                  <CheckCircle2 className="text-teal-600 w-6 h-6 shrink-0" /> The Intelligent Way
                </h3>
                <ul className="space-y-4">
-                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-teal-900/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                   Smart prescription systems with precise safety checks 
                  </li>
-                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-teal-900/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                    Digital workflows replacing manual processes  
                  </li>
-                 <li className="flex gap-4 text-teal-900/80 text-sm md:text-base">
+                 <li className="flex gap-4 text-teal-900/80 text-[14px] md:text-[16px]">
                    <div className="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2 shrink-0" />
                    AR-enabled medical visualization and AI-assisted healthcare
                  </li>
@@ -632,16 +469,16 @@ export default function About() {
          
          <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Innovate Your Practice</h2>
-            <p className="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-8 md:mb-10">
+            <p className="text-slate-300 text-[15px] md:text-[17px] max-w-2xl mx-auto mb-8 md:mb-10">
                Build a smarter, faster, and more connected healthcare system.
-From digital prescriptions to intelligent clinical workflows — everything in one platform.
+               From digital prescriptions to intelligent clinical workflows — everything in one platform.
             </p>
             
             <Link href="/contact">
-                  <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2 mx-auto">
-                     Partner With Us  
-                  </button>
-                </Link>
+              <button className="px-6 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-full transition-all shadow-lg flex items-center gap-2 mx-auto">
+                 Partner With Us  
+              </button>
+            </Link>
          </div>
       </section>
 
