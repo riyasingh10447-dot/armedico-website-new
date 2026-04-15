@@ -40,7 +40,7 @@ export default function TeamMemberProfile({
   const isAdvisory = teamData.advisory.some((m) => m.slug.toLowerCase() === cleanSlug);
 
   // ✅ बदलाव: अपडेटेड JSON से मेंबर के जेंडर के आधार पर फ़ॉलबैक इमेज निर्धारित करें
-  const fallbackImg = member?.gender === "female" ? "/female-placeholder.png" : "/teamplaceholder.jpeg";
+  const fallbackImg = member?.gender === "female" ? "/female.png" : "/male.jpeg";
 
   if (!member) {
     return (
