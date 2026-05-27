@@ -41,6 +41,7 @@ const Header = () => {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
+    { name: "Blog", href: "/blog" },
   ];
 
   // Features Categories (Mega Menu content)
