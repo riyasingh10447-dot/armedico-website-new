@@ -41,7 +41,7 @@ const Header = () => {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
-    { name: "Blog", href: "/blog" },
+    
   ];
 
   // Features Categories (Mega Menu content)
@@ -149,6 +149,11 @@ const Header = () => {
 
             <Link href="/contact" className={`text-sm font-medium transition-colors ${pathname === "/contact" ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
               Contact
+              
+            </Link>
+            <Link href="/blog" className={`text-sm font-medium transition-colors ${pathname === "/contact" ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
+             Blog
+              
             </Link>
           </nav>
 
