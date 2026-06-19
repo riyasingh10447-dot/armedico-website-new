@@ -151,8 +151,12 @@ const Header = () => {
               Contact
               
             </Link>
-            <Link href="/blog" className={`text-sm font-medium transition-colors ${pathname === "/contact" ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
+            <Link href="/blog" className={`text-sm font-medium transition-colors ${pathname === "/blog" ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
              Blog
+              
+            </Link>
+            <Link href="/news" className={`text-sm font-medium transition-colors ${pathname === "/news" ? "text-teal-600 font-bold" : "text-gray-600 hover:text-teal-600"}`}>
+            News
               
             </Link>
           </nav>

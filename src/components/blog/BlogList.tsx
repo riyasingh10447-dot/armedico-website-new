@@ -25,7 +25,9 @@ export default function BlogList({ category, search }: { category: string, searc
   useEffect(() => {
     async function fetchArticles() {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/article`);
+        const res = await fetch(
+  `${process.env.NEXT_PUBLIC_BACKEND_URL}/article?type=ARTICLE`
+);
         const data = await res.json();
         let filtered = data;
         if (category !== "All Insights") {
